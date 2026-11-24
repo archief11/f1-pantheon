@@ -228,3 +228,6 @@ jolpica_cache/
 
 # Local numerical equivalence benchmarks
 benchmarks/
+
+# Local benchmark reconstruction notebook
+notebooks/Pantheon_R21_BENCHMARK_LOCAL.ipynb
