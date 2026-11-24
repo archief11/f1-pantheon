@@ -225,3 +225,6 @@ __pycache__/
 *.py[cod]
 # Generated API cache
 jolpica_cache/
+
+# Local numerical equivalence benchmarks
+benchmarks/
