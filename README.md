@@ -6,9 +6,9 @@ The F1 Pantheon is a statistical model for comparing Formula One drivers across 
 
 The final **Pantheon score** balances a driver's highest-performing seasons with sustained positive performance across their career.
 
-> **Current release:** Pantheon v2.2 LIVE - 2026 Round 15  
+> **Current release:** Pantheon v2.2 LIVE - 2026 Round 21  
 > **Coverage:** 1982-2026  
-> **2026 season exposure:** 15/23 Grands Prix (65.2%)
+> **2026 season exposure:** 21/23 Grands Prix (91.3%)
 
 ![F1 Pantheon dashboard](docs/assets/pantheon-dashboard.png)
 
@@ -17,15 +17,15 @@ The final **Pantheon score** balances a driver's highest-performing seasons with
 | Rank | Driver | Pantheon score |
 |---:|---|---:|
 | 1 | Ayrton Senna | 96.4 |
-| 2 | Michael Schumacher | 93.4 |
-| 3 | Max Verstappen | 77.4 |
-| 4 | Fernando Alonso | 65.9 |
-| 5 | Nigel Mansell | 62.6 |
-| 6 | Alain Prost | 62.1 |
-| 7 | Lewis Hamilton | 59.3 |
-| 8 | Nico Rosberg | 49.5 |
-| 9 | Rubens Barrichello | 46.0 |
-| 10 | Kimi Räikkönen | 45.3 |
+| 2 | Michael Schumacher | 93.3 |
+| 3 | Max Verstappen | 78.0 |
+| 4 | Fernando Alonso | 66.2 |
+| 5 | Nigel Mansell | 62.5 |
+| 6 | Alain Prost | 62.3 |
+| 7 | Lewis Hamilton | 59.1 |
+| 8 | Nico Rosberg | 49.2 |
+| 9 | Rubens Barrichello | 45.9 |
+| 10 | Kimi Räikkönen | 45.2 |
 
 The complete ranking, posterior uncertainty, season-by-season driver estimates, current driver and constructor rankings, teammate comparisons and interactive teammate network are available in the dashboard.
 
@@ -75,13 +75,13 @@ Peak measures performance across a driver's **best five seasons**.
 
 The incomplete 2026 season contributes only its completed fraction of a season.
 
-At the current Round 15 snapshot,
+At the current Round 21 snapshot,
 
 $$
-f_{2026}=\frac{15}{23}=0.6522.
+f_{2026}=\frac{21}{23}=0.9130.
 $$
 
-If 2026 enters a driver's five-season peak window, it therefore occupies 0.6522 of one season, with the remaining filled by the next-best completed season.
+If 2026 enters a driver's five-season peak window, it therefore occupies 0.9130 of one season, with the remaining filled by the next-best completed season.
 
 ### Career value
 
@@ -99,7 +99,7 @@ $$
 
 This prevents career length alone from overwhelming peak performance whilst still rewarding drivers who sustain positive performance over many seasons.
 
-For the incomplete 2026 season, positive career surplus is weighted by the same $15/23$ exposure factor.
+For the incomplete 2026 season, positive career surplus is weighted by the same $21/23$ exposure factor.
 
 Peak and Career value are independently normalised within every posterior draw before being combined.
 
@@ -207,13 +207,15 @@ This means career value - and potentially Peak - is truncated for drivers whose 
 
 ## LIVE 2026 release
 
-Pantheon v2.2 LIVE incorporates evidence from the first **15 of 23 scheduled Grands Prix** of the 2026 season.
+Pantheon v2.2 LIVE incorporates evidence from the first **21 of 23 scheduled Grands Prix** of the 2026 season.
 
-The 2026 latent driver state itself is **not shrunk by 15/23**. The model estimates the current 2026 driver state using all available evidence through Round 15, together with information propagated through the temporal model.
+The current snapshot contains 25 modelled driver-season states and 11 constructor-season states for 2026. The career leaderboard contains 98 eligible drivers.
 
-The $15/23$ factor is applied only when the incomplete season contributes to **Peak and Career value**, preventing a partial season from receiving the same career-ranking weight as a completed season.
+The 2026 latent driver state itself is **not shrunk by 21/23**. The model estimates the current 2026 driver state using all available evidence through Round 21, together with information propagated through the temporal model.
 
-The frozen **Pantheon v2.1 1982-2025** release remains the historical benchmark. LIVE releases do not overwrite it.
+The $21/23$ factor is applied only when the incomplete season contributes to **Peak and Career value**, preventing a partial season from receiving the same career-ranking weight as a completed season.
+
+The frozen **Pantheon v2.1 1982-2025** model remains the historical methodological benchmark. The published Round 15 LIVE release is preserved separately from Round 21.
 
 ---
 
@@ -221,26 +223,23 @@ The frozen **Pantheon v2.1 1982-2025** release remains the historical benchmark.
 
 ```text
 f1-pantheon/
+├── data/
+│   └── ergast_data/
 ├── docs/
 │   ├── index.html
 │   └── assets/
 │       └── pantheon-dashboard.png
-│
 ├── notebooks/
 │   ├── F1_Pantheon_v2_2_LIVE_PRODUCTION.ipynb
 │   └── archive/
 │       └── F1_Pantheon_VALIDATION_ARCHIVE.ipynb
-│
 ├── releases/
-│   └── v2.2-live-r15/
+│   ├── v2.2-live-r15/
+│   └── v2.2-live-r21/
 │       ├── *.csv
 │       ├── *_draws.npz
 │       └── *_manifest.json
-│
-├── src/
-│   └── pantheon/
-│       └── dashboard_base_stage20.py
-│
+├── dashboard_base_stage20.py
 ├── .gitignore
 └── README.md
 ```
@@ -264,16 +263,22 @@ For the current production fit:
 
 - zero divergent transitions were observed;
 - no $\hat{R}$ values exceeded 1.01;
-- the maximum $\hat{R}$ was approximately 1.006;
-- minimum bulk effective sample size exceeded 1,000.
+- the maximum $\hat{R}$ was approximately 1.00733;
+- minimum bulk effective sample size was 871.92;
+- minimum tail effective sample size was 1,375.85;
+- minimum BFMI was 0.671.
 
-The Round-15 release is identified by snapshot hash:
+The Round 21 release is identified by snapshot hash:
 
 ```text
-cf1f82aaab32
+eadad3c999d3
 ```
 
-Release artefacts are preserved under `releases/v2.2-live-r15/`.
+Round 21 release artefacts are preserved under `releases/v2.2-live-r21/`. The previous Round 15 snapshot (`cf1f82aaab32`) remains under `releases/v2.2-live-r15/`.
+
+The Round 21 posterior health gate passed. The partial-season scoring policy was audited; historical score stability against the frozen 1982-2025 leaderboard was not evaluated because the reference CSV was unavailable.
+
+To reproduce the analysis, clone the repository, install the notebook dependencies and run the production notebook in order. Historical Ergast inputs are bundled under `data/ergast_data/`; live data are retrieved by the notebook. The dashboard base source is included at the repository root. Enable the sampling and export switches when required. Generated caches and full posterior checkpoints are kept locally rather than committed. Live data can change, so a fresh run may produce a later snapshot than this release.
 
 ---
 
@@ -315,10 +320,10 @@ Current LIVE product incorporating the revised organisational-familiarity specif
 Current snapshot:
 
 ```text
-2026 Round 15
-15 / 23 Grands Prix
-65.2% season exposure
-cf1f82aaab32
+2026 Round 21
+21 / 23 Grands Prix
+91.3% season exposure
+eadad3c999d3
 ```
 
 ---

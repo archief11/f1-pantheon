@@ -1,0 +1,73 @@
+{
+  "product": "F1_Pantheon_1982_2026_LIVE",
+  "product_version": "v2_2",
+  "status": "LIVE_partial_season_snapshot",
+  "snapshot_tag": "through_r21_21gp_eadad3c999d3",
+  "snapshot_hash": "eadad3c999d3",
+  "source_trace": "model_outputs\\joint_driver_car_v2_1_1982_2026_LIVE\\joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_nutpie_jax_1000x1000_4chain.nc",
+  "source_trace_note": "Source checkpoint retains its historical v2_1 filename. The LIVE product is labelled v2.2 because organisational familiarity memory changes the model specification relative to the frozen 1982\u20132025 v2.1 model.",
+  "historical_window": {
+    "start_year": 1982,
+    "last_complete_year": 2025,
+    "live_year": 2026
+  },
+  "live_2026": {
+    "completed_grands_prix": 21,
+    "scheduled_grands_prix": 23,
+    "season_fraction": 0.9130434782608695,
+    "latest_completed_round": 21
+  },
+  "model": {
+    "familiarity_definition": "organisational familiarity",
+    "familiarity_decay": "exponential decay while away from organisational lineage",
+    "familiarity_half_life_missed_gp": 20,
+    "posterior_draws": 4000,
+    "chains": 4
+  },
+  "jaws": {
+    "peak_weight": 0.6,
+    "longevity_weight": 0.4,
+    "peak_definition": "posterior-draw mean ability over the best five equivalent season-units",
+    "complete_season_weight": 1.0,
+    "live_2026_season_weight": 0.9130434782608695,
+    "career_surplus_definition": "sum of positive completed-season alpha plus season_fraction * max(alpha_2026, 0)",
+    "longevity_transform": "sqrt(career_surplus)",
+    "normalisation": "peak and longevity independently normalised to 100 within every posterior draw"
+  },
+  "eligibility": {
+    "minimum_actual_starts": 35,
+    "minimum_unique_actual_start_teammates": 3,
+    "minimum_equivalent_modelled_seasons": 5.0,
+    "normalisation_pool_size": 99,
+    "eligible_driver_count": 98
+  },
+  "validation": {
+    "stage_32h_c_health_gate": "PASS",
+    "divergences": 0,
+    "max_rhat": 1.0073310491340817,
+    "min_bulk_ess": 871.9215485931197,
+    "min_tail_ess": 1375.84808747878,
+    "min_bfmi": 0.6709857519559069,
+    "stage_32h_e_historical_score_stability": {
+      "status": "NOT_EVALUATED",
+      "reason": "Frozen historical leaderboard unavailable",
+      "jaws_pearson": null,
+      "jaws_spearman": null,
+      "top10_set_identical": null,
+      "top10_order_identical": null,
+      "maximum_point_rank_movement": null
+    },
+    "stage_32h_f_partial_season_policy": {
+      "through_2025_vs_prorata_spearman": 0.9997449776536669,
+      "through_2025_vs_prorata_max_rank_move": 3,
+      "prorata_vs_full_2026_spearman": 0.9999872488826833,
+      "prorata_vs_full_2026_max_rank_move": 1
+    },
+    "max_jaws_reconstruction_error": 0.0,
+    "max_board_mean_error": 0.0
+  },
+  "files": {
+    "leaderboard_csv": "model_outputs\\joint_driver_car_v2_1_1982_2026_LIVE\\pantheon_jaws_1982_2026_LIVE_v2_2_through_r21_21gp_eadad3c999d3_21of23gp.csv",
+    "posterior_draw_archive": "model_outputs\\joint_driver_car_v2_1_1982_2026_LIVE\\pantheon_jaws_1982_2026_LIVE_v2_2_through_r21_21gp_eadad3c999d3_21of23gp_draws.npz"
+  }
+}
