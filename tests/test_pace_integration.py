@@ -1,4 +1,4 @@
-﻿from hashlib import sha256
+from hashlib import sha256
 from unittest.mock import patch
 
 import numpy as np
@@ -22,6 +22,10 @@ from pantheon.features.pace import (
     PACE_COLUMNS,
     build_base_pace,
     build_lap_relative_pace,
+)
+
+from pantheon.features.qualifying import (
+    build_base_qualifying,
 )
 
 
@@ -228,13 +232,11 @@ def reference_features():
 
 
 @pytest.fixture(scope="module")
-def base_quali(reference_features):
+def base_quali(raw, cfg):
 
-    return reference_features["df_quali"].drop(
-        columns=[
-            "tenure_raw",
-            "tenure_c",
-        ]
+    return build_base_qualifying(
+        raw,
+        cfg,
     )
 
 
