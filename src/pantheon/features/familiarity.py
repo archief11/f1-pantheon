@@ -1,3 +1,16 @@
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+
+from pantheon.config import (
+    LIVE_FAMILIARITY_SPEC,
+    LIVE_FAMILIARITY_HALF_LIFE_GP,
+)
+
+from pantheon.data.ergast import RawTables
+
+
 """Organisational familiarity features for the Pantheon model."""
 
 # ==========================================================
@@ -74,17 +87,6 @@ LINEAGE_RULES: tuple[tuple[str, int, int, str], ...] = (
     ("caterham", 2012, 2014, "TEAM_LOTUS_CATERHAM"),
 )
 
-from dataclasses import dataclass, field
-
-import numpy as np
-import pandas as pd
-
-from pantheon.config import (
-    LIVE_FAMILIARITY_SPEC,
-    LIVE_FAMILIARITY_HALF_LIFE_GP,
-)
-
-from pantheon.data.ergast import RawTables
 
 def lineage_from_ref_year(
     constructor_ref: str,
@@ -1151,3 +1153,99 @@ def build_familiarity_lookup(
         source_union=source_union,
         consistency=consistency,
     )
+
+def attach_centered_familiarity(
+    df: pd.DataFrame,
+    driver_event_cov: pd.DataFrame,
+    group_cols: str | list[str],
+    *,
+    label: str = "Observations",
+) -> pd.DataFrame:
+    """
+    Attach canonical familiarity and centre within observation groups.
+
+    Familiarity is matched at the driver/GP level using raceId
+    and driverId. Missing familiarity is treated as an error.
+
+    Centring uses the unweighted arithmetic mean within each
+    supplied group, preserving the final production methodology.
+
+    Typical grouping columns are:
+
+    - Race pace: raceId.
+    - Timed qualifying: raceId and session.
+    - Historical rankings: raceId.
+
+    Neither input DataFrame is modified.
+    """
+
+    existing = [
+        col
+        for col in ["tenure_raw", "tenure_c"]
+        if col in df.columns
+    ]
+
+    if existing:
+        raise ValueError(
+            f"{label}: familiarity columns already exist: "
+            f"{existing}."
+        )
+
+    out = df.merge(
+        driver_event_cov[
+            [
+                "raceId",
+                "driverId",
+                "tenure_raw",
+            ]
+        ],
+        on=[
+            "raceId",
+            "driverId",
+        ],
+        how="left",
+        validate="many_to_one",
+    )
+
+    missing_mask = out["tenure_raw"].isna()
+
+    missing = int(missing_mask.sum())
+
+    if missing:
+
+        diagnostic_cols = [
+            col
+            for col in [
+                "raceId",
+                "year",
+                "round",
+                "session",
+                "driverId",
+                "driver",
+                "constructorId",
+            ]
+            if col in out.columns
+        ]
+
+        missing_rows = (
+            out.loc[
+                missing_mask,
+                diagnostic_cols,
+            ]
+            .head(30)
+        )
+
+        raise RuntimeError(
+            f"{label}: familiarity lookup failed for "
+            f"{missing} observations.\n"
+            f"{missing_rows.to_string(index=False)}"
+        )
+
+    out["tenure_c"] = (
+        out["tenure_raw"]
+        - out.groupby(group_cols)["tenure_raw"].transform(
+            "mean"
+        )
+    )
+
+    return out

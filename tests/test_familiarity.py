@@ -1,4 +1,4 @@
-﻿from dataclasses import FrozenInstanceError
+from dataclasses import FrozenInstanceError
 from types import SimpleNamespace
 
 import numpy as np
@@ -19,6 +19,7 @@ from pantheon.features.familiarity import (
     prepare_observations,
     build_familiarity_model,
     build_familiarity_lookup,
+    attach_centered_familiarity,
 )
 
 # ==========================================================
@@ -986,3 +987,932 @@ def test_integrated_observation_only_lookup(
         len(entry["race_ord"])
         for entry in familiarity.history.values()
     ) == 5
+
+
+# ==========================================================
+# Shared familiarity attachment and centring
+# ==========================================================
+
+
+
+
+@pytest.fixture
+def centering_lookup():
+
+    return pd.DataFrame(
+        {
+            "raceId": [100, 100, 100, 101, 101],
+            "driverId": [1, 2, 3, 1, 2],
+            "tenure_raw": [0.0, 0.5, 1.0, 0.75, 0.25],
+        }
+    )
+
+
+@pytest.fixture
+def centering_observations():
+
+    return pd.DataFrame(
+        {
+            "raceId": [
+                100, 100, 100, 100,
+                100, 101, 101,
+            ],
+            "driverId": [
+                1, 2, 3, 2,
+                3, 1, 2,
+            ],
+            "session": [
+                "Q1", "Q1", "Q1", "Q2",
+                "Q2", "Q1", "Q1",
+            ],
+            "constructorId": [
+                10, 20, 30, 20,
+                30, 10, 20,
+            ],
+            "weight": [
+                1.4, 0.6, 0.8, 1.2,
+                0.6, 1.4, 0.6,
+            ],
+        }
+    )
+
+
+# ==========================================================
+# Output structure and lookup semantics
+# ==========================================================
+
+
+def test_centering_output_columns(
+    centering_observations,
+    centering_lookup,
+):
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    assert actual.columns.tolist() == (
+        centering_observations.columns.tolist()
+        + ["tenure_raw", "tenure_c"]
+    )
+
+
+def test_centering_preserves_observation_count(
+    centering_observations,
+    centering_lookup,
+):
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    assert len(actual) == len(
+        centering_observations
+    )
+
+
+def test_centering_preserves_base_observations(
+    centering_observations,
+    centering_lookup,
+):
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    pd.testing.assert_frame_equal(
+        actual[centering_observations.columns],
+        centering_observations,
+        check_exact=True,
+        check_dtype=True,
+    )
+
+
+def test_centering_exact_raw_values(
+    centering_observations,
+    centering_lookup,
+):
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    np.testing.assert_array_equal(
+        actual["tenure_raw"].to_numpy(),
+        np.array(
+            [0.0, 0.5, 1.0, 0.5, 1.0, 0.75, 0.25]
+        ),
+    )
+
+
+def test_centering_uses_driver_and_race_keys(
+    centering_observations,
+    centering_lookup,
+):
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    driver_one = actual.loc[
+        actual["driverId"].eq(1)
+    ]
+
+    np.testing.assert_array_equal(
+        driver_one["tenure_raw"].to_numpy(),
+        np.array([0.0, 0.75]),
+    )
+
+
+def test_centering_does_not_require_constructor_key(
+    centering_observations,
+    centering_lookup,
+):
+
+    obs = centering_observations.drop(
+        columns=["constructorId"]
+    )
+
+    actual = attach_centered_familiarity(
+        obs,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    assert len(actual) == len(obs)
+
+    assert actual["tenure_raw"].notna().all()
+
+
+def test_centering_ignores_lookup_metadata(
+    centering_observations,
+    centering_lookup,
+):
+
+    expected = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    extended_lookup = centering_lookup.copy()
+
+    extended_lookup["constructorId"] = 999
+
+    extended_lookup["extra_metadata"] = "unused"
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        extended_lookup,
+        ["raceId", "session"],
+    )
+
+    pd.testing.assert_frame_equal(
+        actual,
+        expected,
+        check_exact=True,
+        check_dtype=True,
+    )
+
+
+def test_centering_ignores_unused_lookup_rows(
+    centering_observations,
+    centering_lookup,
+):
+
+    expected = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    extra = pd.DataFrame(
+        {
+            "raceId": [999],
+            "driverId": [999],
+            "tenure_raw": [0.95],
+        }
+    )
+
+    extended_lookup = pd.concat(
+        [centering_lookup, extra],
+        ignore_index=True,
+    )
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        extended_lookup,
+        ["raceId", "session"],
+    )
+
+    pd.testing.assert_frame_equal(
+        actual,
+        expected,
+        check_exact=True,
+    )
+
+
+# ==========================================================
+# Arithmetic centring
+# ==========================================================
+
+
+def test_centering_exact_session_values(
+    centering_observations,
+    centering_lookup,
+):
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    expected = np.array(
+        [
+            -0.5, 0.0, 0.5,
+            -0.25, 0.25,
+            0.25, -0.25,
+        ]
+    )
+
+    np.testing.assert_array_equal(
+        actual["tenure_c"].to_numpy(),
+        expected,
+    )
+
+
+def test_centering_is_unweighted(
+    centering_observations,
+    centering_lookup,
+):
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    q1 = actual.loc[
+        actual["raceId"].eq(100)
+        & actual["session"].eq("Q1")
+    ]
+
+    arithmetic_mean = q1[
+        "tenure_raw"
+    ].mean()
+
+    weighted_mean = np.average(
+        q1["tenure_raw"],
+        weights=q1["weight"],
+    )
+
+    assert not np.isclose(
+        arithmetic_mean,
+        weighted_mean,
+    )
+
+    np.testing.assert_array_equal(
+        q1["tenure_c"].to_numpy(),
+        q1["tenure_raw"].to_numpy()
+        - arithmetic_mean,
+    )
+
+
+def test_centering_group_means_are_zero(
+    centering_observations,
+    centering_lookup,
+):
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    means = actual.groupby(
+        ["raceId", "session"]
+    )["tenure_c"].mean()
+
+    np.testing.assert_allclose(
+        means.to_numpy(),
+        np.zeros(len(means)),
+        rtol=0.0,
+        atol=1.0e-15,
+    )
+
+
+def test_centering_race_only(
+    centering_observations,
+    centering_lookup,
+):
+
+    obs = centering_observations.loc[
+        centering_observations["session"].eq("Q1")
+    ].reset_index(drop=True)
+
+    actual = attach_centered_familiarity(
+        obs,
+        centering_lookup,
+        ["raceId"],
+    )
+
+    np.testing.assert_array_equal(
+        actual["tenure_c"].to_numpy(),
+        np.array(
+            [-0.5, 0.0, 0.5, 0.25, -0.25]
+        ),
+    )
+
+
+def test_centering_string_and_list_grouping_equivalent(
+    centering_observations,
+    centering_lookup,
+):
+
+    actual_string = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        "raceId",
+    )
+
+    actual_list = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId"],
+    )
+
+    pd.testing.assert_frame_equal(
+        actual_string,
+        actual_list,
+        check_exact=True,
+        check_dtype=True,
+    )
+
+
+@pytest.mark.parametrize(
+    "raw_value",
+    [0.0, 0.25, 0.5, 0.75, 1.0],
+)
+def test_centering_singleton_group(raw_value):
+
+    obs = pd.DataFrame(
+        {
+            "raceId": [100],
+            "driverId": [1],
+        }
+    )
+
+    cov = obs.copy()
+
+    cov["tenure_raw"] = raw_value
+
+    actual = attach_centered_familiarity(
+        obs,
+        cov,
+        ["raceId"],
+    )
+
+    assert actual["tenure_raw"].iloc[0] == raw_value
+
+    assert actual["tenure_c"].iloc[0] == 0.0
+
+
+@pytest.mark.parametrize(
+    "raw_value",
+    [0.0, 0.5, 1.0],
+)
+def test_centering_constant_group(raw_value):
+
+    obs = pd.DataFrame(
+        {
+            "raceId": [100, 100, 100],
+            "driverId": [1, 2, 3],
+        }
+    )
+
+    cov = obs.copy()
+
+    cov["tenure_raw"] = raw_value
+
+    actual = attach_centered_familiarity(
+        obs,
+        cov,
+        ["raceId"],
+    )
+
+    np.testing.assert_array_equal(
+        actual["tenure_c"].to_numpy(),
+        np.zeros(3),
+    )
+
+
+def test_centering_repeated_driver_across_sessions(
+    centering_observations,
+    centering_lookup,
+):
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    rows = actual.loc[
+        actual["raceId"].eq(100)
+        & actual["driverId"].eq(2)
+    ]
+
+    np.testing.assert_array_equal(
+        rows["tenure_raw"].to_numpy(),
+        np.array([0.5, 0.5]),
+    )
+
+    np.testing.assert_array_equal(
+        rows["tenure_c"].to_numpy(),
+        np.array([0.0, -0.25]),
+    )
+
+
+def test_centering_uses_only_observed_group_members(
+    centering_lookup,
+):
+
+    obs = pd.DataFrame(
+        {
+            "raceId": [100, 100],
+            "driverId": [2, 3],
+        }
+    )
+
+    actual = attach_centered_familiarity(
+        obs,
+        centering_lookup,
+        ["raceId"],
+    )
+
+    np.testing.assert_array_equal(
+        actual["tenure_c"].to_numpy(),
+        np.array([-0.25, 0.25]),
+    )
+
+
+# ==========================================================
+# Validation and error handling
+# ==========================================================
+
+
+def test_centering_missing_lookup_key_rejected(
+    centering_observations,
+    centering_lookup,
+):
+
+    obs = centering_observations.copy()
+
+    obs.loc[0, "driverId"] = 999
+
+    with pytest.raises(
+        RuntimeError,
+        match="familiarity lookup failed",
+    ):
+
+        attach_centered_familiarity(
+            obs,
+            centering_lookup,
+            ["raceId", "session"],
+        )
+
+
+def test_centering_missing_lookup_error_contains_label(
+    centering_observations,
+    centering_lookup,
+):
+
+    obs = centering_observations.copy()
+
+    obs.loc[0, "driverId"] = 999
+
+    with pytest.raises(
+        RuntimeError,
+        match="Synthetic qualifying",
+    ):
+
+        attach_centered_familiarity(
+            obs,
+            centering_lookup,
+            ["raceId", "session"],
+            label="Synthetic qualifying",
+        )
+
+
+def test_centering_missing_lookup_error_contains_identifier(
+    centering_observations,
+    centering_lookup,
+):
+
+    obs = centering_observations.copy()
+
+    obs.loc[0, "driverId"] = 999
+
+    with pytest.raises(
+        RuntimeError,
+        match="999",
+    ):
+
+        attach_centered_familiarity(
+            obs,
+            centering_lookup,
+            ["raceId", "session"],
+        )
+
+
+def test_centering_missing_count_is_observation_count(
+    centering_observations,
+    centering_lookup,
+):
+
+    cov = centering_lookup.loc[
+        ~(
+            centering_lookup["raceId"].eq(100)
+            & centering_lookup["driverId"].eq(2)
+        )
+    ].copy()
+
+    # Driver 2 appears in both Q1 and Q2.
+
+    with pytest.raises(
+        RuntimeError,
+        match="2 observations",
+    ):
+
+        attach_centered_familiarity(
+            centering_observations,
+            cov,
+            ["raceId", "session"],
+        )
+
+
+def test_centering_null_familiarity_rejected(
+    centering_observations,
+    centering_lookup,
+):
+
+    cov = centering_lookup.copy()
+
+    cov.loc[0, "tenure_raw"] = np.nan
+
+    with pytest.raises(
+        RuntimeError,
+        match="familiarity lookup failed",
+    ):
+
+        attach_centered_familiarity(
+            centering_observations,
+            cov,
+            ["raceId", "session"],
+        )
+
+
+@pytest.mark.parametrize(
+    "conflicting",
+    [False, True],
+)
+def test_centering_duplicate_lookup_keys_rejected(
+    centering_observations,
+    centering_lookup,
+    conflicting,
+):
+
+    duplicate = centering_lookup.iloc[
+        [0]
+    ].copy()
+
+    if conflicting:
+
+        duplicate["tenure_raw"] = 0.99
+
+    cov = pd.concat(
+        [centering_lookup, duplicate],
+        ignore_index=True,
+    )
+
+    with pytest.raises(
+        pd.errors.MergeError
+    ):
+
+        attach_centered_familiarity(
+            centering_observations,
+            cov,
+            ["raceId", "session"],
+        )
+
+
+@pytest.mark.parametrize(
+    "existing_cols",
+    [
+        ["tenure_raw"],
+        ["tenure_c"],
+        ["tenure_raw", "tenure_c"],
+    ],
+)
+def test_centering_existing_columns_rejected(
+    centering_observations,
+    centering_lookup,
+    existing_cols,
+):
+
+    obs = centering_observations.copy()
+
+    for col in existing_cols:
+
+        obs[col] = 0.0
+
+    with pytest.raises(
+        ValueError,
+        match="familiarity columns already exist",
+    ):
+
+        attach_centered_familiarity(
+            obs,
+            centering_lookup,
+            ["raceId", "session"],
+        )
+
+
+def test_centering_empty_observations(
+    centering_observations,
+    centering_lookup,
+):
+
+    obs = centering_observations.iloc[
+        0:0
+    ].copy()
+
+    actual = attach_centered_familiarity(
+        obs,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    assert actual.empty
+
+    assert actual.columns.tolist() == (
+        obs.columns.tolist()
+        + ["tenure_raw", "tenure_c"]
+    )
+
+
+def test_centering_empty_lookup_rejected(
+    centering_observations,
+    centering_lookup,
+):
+
+    cov = centering_lookup.iloc[
+        0:0
+    ].copy()
+
+    with pytest.raises(
+        RuntimeError,
+        match="7 observations",
+    ):
+
+        attach_centered_familiarity(
+            centering_observations,
+            cov,
+            ["raceId", "session"],
+        )
+
+
+@pytest.mark.parametrize(
+    "missing_col",
+    ["raceId", "driverId", "tenure_raw"],
+)
+def test_centering_missing_lookup_column_rejected(
+    centering_observations,
+    centering_lookup,
+    missing_col,
+):
+
+    cov = centering_lookup.drop(
+        columns=[missing_col]
+    )
+
+    with pytest.raises(KeyError):
+
+        attach_centered_familiarity(
+            centering_observations,
+            cov,
+            ["raceId", "session"],
+        )
+
+
+def test_centering_unknown_group_column_rejected(
+    centering_observations,
+    centering_lookup,
+):
+
+    with pytest.raises(KeyError):
+
+        attach_centered_familiarity(
+            centering_observations,
+            centering_lookup,
+            ["unknown_group"],
+        )
+
+
+# ==========================================================
+# Ordering, determinism and mutation protection
+# ==========================================================
+
+
+def test_centering_preserves_observation_order(
+    centering_observations,
+    centering_lookup,
+):
+
+    obs = centering_observations.sample(
+        frac=1.0,
+        random_state=42,
+    ).reset_index(drop=True)
+
+    actual = attach_centered_familiarity(
+        obs,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    pd.testing.assert_frame_equal(
+        actual[obs.columns],
+        obs,
+        check_exact=True,
+        check_dtype=True,
+    )
+
+
+def test_centering_lookup_order_does_not_matter(
+    centering_observations,
+    centering_lookup,
+):
+
+    expected = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    shuffled_lookup = centering_lookup.sample(
+        frac=1.0,
+        random_state=42,
+    )
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        shuffled_lookup,
+        ["raceId", "session"],
+    )
+
+    pd.testing.assert_frame_equal(
+        actual,
+        expected,
+        check_exact=True,
+        check_dtype=True,
+    )
+
+
+def test_centering_repeat_build_is_exact(
+    centering_observations,
+    centering_lookup,
+):
+
+    first = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    second = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    pd.testing.assert_frame_equal(
+        first,
+        second,
+        check_exact=True,
+        check_dtype=True,
+    )
+
+
+def test_centering_does_not_mutate_observations(
+    centering_observations,
+    centering_lookup,
+):
+
+    before = centering_observations.copy(
+        deep=True
+    )
+
+    attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    pd.testing.assert_frame_equal(
+        centering_observations,
+        before,
+        check_exact=True,
+        check_dtype=True,
+    )
+
+
+def test_centering_does_not_mutate_lookup(
+    centering_observations,
+    centering_lookup,
+):
+
+    before = centering_lookup.copy(
+        deep=True
+    )
+
+    attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    pd.testing.assert_frame_equal(
+        centering_lookup,
+        before,
+        check_exact=True,
+        check_dtype=True,
+    )
+
+
+def test_centering_failure_does_not_mutate_inputs(
+    centering_observations,
+    centering_lookup,
+):
+
+    obs = centering_observations.copy()
+
+    obs.loc[0, "driverId"] = 999
+
+    obs_before = obs.copy(deep=True)
+
+    cov_before = centering_lookup.copy(
+        deep=True
+    )
+
+    with pytest.raises(RuntimeError):
+
+        attach_centered_familiarity(
+            obs,
+            centering_lookup,
+            ["raceId", "session"],
+        )
+
+    pd.testing.assert_frame_equal(
+        obs,
+        obs_before,
+        check_exact=True,
+        check_dtype=True,
+    )
+
+    pd.testing.assert_frame_equal(
+        centering_lookup,
+        cov_before,
+        check_exact=True,
+        check_dtype=True,
+    )
+
+
+def test_centering_output_familiarity_dtypes(
+    centering_observations,
+    centering_lookup,
+):
+
+    actual = attach_centered_familiarity(
+        centering_observations,
+        centering_lookup,
+        ["raceId", "session"],
+    )
+
+    assert actual["tenure_raw"].dtype == np.dtype(
+        "float64"
+    )
+
+    assert actual["tenure_c"].dtype == np.dtype(
+        "float64"
+    )
