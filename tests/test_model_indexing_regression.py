@@ -1,4 +1,4 @@
-﻿"""Round 21 numerical regression tests for model indexing."""
+"""Round 21 numerical regression tests for model indexing."""
 
 import hashlib
 import math
@@ -1193,3 +1193,143 @@ def test_end_to_end_total_table_cells(
     assert feature_cells == 849394
 
     assert raw_cells + feature_cells == 5321319
+
+
+# ==========================================================
+# Production centring operator integration
+# ==========================================================
+
+
+@pytest.mark.parametrize(
+    "keys_attribute, weights_attribute, filename",
+    [
+        (
+            "active_driver_years",
+            "dy_weight",
+            "P_driver.npz",
+        ),
+        (
+            "active_constructor_years",
+            "csy_weight",
+            "P_car.npz",
+        ),
+    ],
+    ids=["driver", "constructor"],
+)
+def test_end_to_end_production_centering_equivalence(
+    reconstructed,
+    keys_attribute,
+    weights_attribute,
+    filename,
+):
+    """Compare raw-data-derived production operators with frozen CSR."""
+
+    from pantheon.config import ProjectPaths
+    from pantheon.model.operators import weighted_centering_matrix
+
+    idx = reconstructed["idx"]
+    weights = reconstructed["weights"]
+
+    keys = getattr(idx, keys_attribute)
+    raw_weights = getattr(weights, weights_attribute)
+
+    keys_before = keys.copy()
+    weights_before = raw_weights.copy()
+
+    dense = weighted_centering_matrix(
+        keys,
+        raw_weights,
+    )
+
+    actual = sp.csr_matrix(
+        dense,
+        dtype=np.float64,
+    )
+
+    reference_path = (
+        ProjectPaths.discover().benchmarks_dir
+        / "v2.2-live-r21"
+        / "deterministic_inputs"
+        / "operators"
+        / filename
+    )
+
+    expected = sp.load_npz(reference_path)
+
+    assert actual.has_sorted_indices
+    assert actual.has_canonical_format
+
+    np.testing.assert_array_equal(
+        dense,
+        expected.toarray(),
+    )
+
+    assert_exact_csr(
+        actual,
+        expected,
+    )
+
+    assert keys == keys_before
+
+    np.testing.assert_array_equal(
+        raw_weights,
+        weights_before,
+    )
+
+
+@pytest.mark.parametrize(
+    "keys_attribute, weights_attribute",
+    [
+        ("active_driver_years", "dy_weight"),
+        ("active_constructor_years", "csy_weight"),
+    ],
+    ids=["driver", "constructor"],
+)
+def test_end_to_end_production_centering_independent_reference(
+    reconstructed,
+    keys_attribute,
+    weights_attribute,
+):
+    """Compare production centring with independent mean subtraction."""
+
+    from pantheon.model.operators import weighted_centering_matrix
+
+    idx = reconstructed["idx"]
+    weights = reconstructed["weights"]
+
+    keys = getattr(idx, keys_attribute)
+    raw_weights = getattr(weights, weights_attribute)
+
+    actual = weighted_centering_matrix(
+        keys,
+        raw_weights,
+    )
+
+    years = np.array(
+        [year for _, year in keys],
+        dtype=int,
+    )
+
+    rng = np.random.default_rng(42)
+
+    for _ in range(10):
+
+        x = rng.normal(size=len(keys))
+
+        expected = x.copy()
+
+        for year in np.unique(years):
+
+            ids = np.where(years == year)[0]
+
+            expected[ids] -= np.average(
+                x[ids],
+                weights=raw_weights[ids],
+            )
+
+        np.testing.assert_allclose(
+            actual @ x,
+            expected,
+            rtol=0,
+            atol=1e-12,
+        )
