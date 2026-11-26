@@ -1,4 +1,4 @@
-﻿"""Complete raw-only Round 21 feature reconstruction regression tests."""
+"""Complete raw-only Round 21 feature reconstruction regression tests."""
 
 from hashlib import sha256
 from unittest.mock import patch
@@ -10,15 +10,8 @@ import pytest
 from pantheon.config import ProjectPaths, live_config
 from pantheon.data.ergast import RawTables
 
-from pantheon.features.familiarity import (
-    build_familiarity_model,
-    attach_centered_familiarity,
-)
+from pantheon.features.builder import build_features_with_diagnostics
 
-from pantheon.features.pace import build_base_pace
-from pantheon.features.qualifying import build_base_qualifying
-from pantheon.features.observations import build_modern_observations
-from pantheon.features.historical import build_historical_rankings
 
 
 # ==========================================================
@@ -242,80 +235,21 @@ def raw():
 
 
 def reconstruct(raw, cfg):
+    """Adapt the production builder to the existing test contract."""
 
-    base_pace = build_base_pace(
-        raw,
-        cfg,
-    )
-
-    base_quali = build_base_qualifying(
-        raw,
-        cfg,
-    )
-
-    familiarity = build_familiarity_model(
-        raw
-    )
-
-    pace_obs = familiarity.prepare(
-        base_pace,
-        label="Race pace",
-    )
-
-    quali_obs = familiarity.prepare(
-        base_quali,
-        label="Timed qualifying",
-    )
-
-    lookup = familiarity.build_lookup(
-        pace_obs,
-        quali_obs,
-    )
-
-    cov = lookup.driver_event_cov
-
-    df_pace = attach_centered_familiarity(
-        base_pace,
-        cov,
-        ["raceId"],
-        label="Race pace",
-    )
-
-    df_quali = attach_centered_familiarity(
-        base_quali,
-        cov,
-        ["raceId", "session"],
-        label="Timed qualifying",
-    )
-
-    modern = build_modern_observations(
-        df_pace,
-        df_quali,
-    )
-
-    hist_quali, hist_race = (
-        build_historical_rankings(
+    features, diagnostics = (
+        build_features_with_diagnostics(
             raw,
-            cov,
             cfg,
         )
     )
 
-    features = {
-        "driver_event_cov": cov,
-        "df_pace": df_pace,
-        "df_quali": df_quali,
-        **modern,
-        "hist_quali": hist_quali,
-        "hist_race": hist_race,
-    }
-
     return {
-        "features": features,
-        "base_pace": base_pace,
-        "base_quali": base_quali,
-        "familiarity": familiarity,
-        "lookup": lookup,
+        "features": features.as_dict(),
+        "base_pace": diagnostics.base_pace,
+        "base_quali": diagnostics.base_quali,
+        "familiarity": diagnostics.familiarity,
+        "lookup": diagnostics.lookup,
     }
 
 
