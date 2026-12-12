@@ -239,12 +239,130 @@ f1-pantheon/
 │       ├── *.csv
 │       ├── *_draws.npz
 │       └── *_manifest.json
+├── src/
+│   └── pantheon/
+│       └── model/
+│           ├── builder.py
+│           ├── indexing.py
+│           ├── operators.py
+│           ├── rankings.py
+│           └── likelihoods.py
+├── tests/
+├── benchmarks/
+│   └── v2.2-live-r21/
+│       └── deterministic_inputs/
+├── pyproject.toml
 ├── dashboard_base_stage20.py
 ├── .gitignore
 └── README.md
 ```
 
 The production notebook contains the current LIVE execution path. The archive notebook preserves model-development experiments, sensitivity studies and validation work that are not required for an ordinary production run.
+
+### Modular model construction
+
+The `src/pantheon/` package contains the modular implementation
+being developed alongside the existing production notebook.
+The joint statistical model can now be constructed independently
+of the notebook from prepared statistical inputs.
+
+The model construction workflow separates:
+
+- feature preparation;
+- state indexing and observation indexing;
+- sparse driver drift and weighted centring operators;
+- historical ranking packs;
+- input validation and joint PyMC model construction.
+
+Given prepared `FeatureTables` (`features`) and an explicit model
+`Config` (`cfg`), the construction sequence is:
+
+```python
+from pantheon.model.builder import build_joint_model
+from pantheon.model.indexing import (
+    attach_model_indices,
+    build_centering_weights,
+    build_state_index,
+)
+from pantheon.model.operators import build_model_operators
+from pantheon.model.rankings import pack_rankings
+
+index = build_state_index(features)
+weights = build_centering_weights(features, index)
+observations = attach_model_indices(features, index)
+
+operators = build_model_operators(
+    index,
+    weights,
+    rho=cfg.rho_driver,
+)
+
+hist_q_pack = pack_rankings(observations.hist_quali)
+hist_race_pack = pack_rankings(observations.hist_race)
+
+model = build_joint_model(
+    observations,
+    index,
+    operators,
+    hist_q_pack,
+    hist_race_pack,
+    cfg=cfg,
+)
+```
+
+The builder validates its inputs before constructing the model.
+The same validation can be invoked independently through
+`pantheon.model.builder.validate_model_inputs`, using the same
+arguments.
+
+For standalone construction, call the builder outside an active
+PyMC model context. Nested construction follows ordinary PyMC
+context semantics and is not transactional. A construction
+failure does not guarantee rollback of parent registrations.
+
+Model construction does not perform posterior sampling, data
+retrieval, feature generation, explicit log-probability
+compilation or output persistence. The production notebook
+remains the current LIVE execution path; integration of modular
+inference and downstream production stages is separate work.
+
+### Deterministic regression tests
+
+The frozen Round 21 deterministic reference is stored under
+`benchmarks/v2.2-live-r21/deterministic_inputs/`.
+
+The permanent builder tests cover:
+
+- synthetic input validation and fail-fast construction;
+- reconstruction of frozen statistical inputs;
+- model registration, distributions, transforms and dependencies;
+- deterministic driver and constructor latent states;
+- initial points and independent model construction;
+- joint and component log-probabilities at five frozen points;
+- repeatability and caller-input preservation.
+
+Frozen latent-state comparisons use an absolute tolerance of
+`1e-12`; frozen log-probability comparisons use `1e-8`.
+Both use zero relative tolerance. Structural and initial-point
+regressions use exact comparisons where appropriate.
+
+From an environment with the package and test dependencies
+installed, run the complete test suite with:
+
+```bash
+python -m pytest
+```
+
+The builder-specific suites can be run independently:
+
+```bash
+python -m pytest tests/test_model_builder.py tests/test_model_builder_regression.py
+```
+
+These deterministic regression tests do not replace posterior
+health checks or scientific validation studies. They establish
+implementation equivalence against the frozen reference without
+requiring a new posterior fit.
 
 ---
 
