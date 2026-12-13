@@ -1,0 +1,338 @@
+[
+  {
+    "end_line": 47,
+    "name": "snapshot",
+    "source": "@pytest.fixture\ndef snapshot():\n    return LiveSnapshot(\n        2026,\n        (1169, 1170),\n        2,\n        \"0123456789ab\",\n    )",
+    "start_line": 40
+  },
+  {
+    "end_line": 58,
+    "name": "config",
+    "source": "@pytest.fixture\ndef config():\n    return SamplingConfig(\n        draws=3,\n        tune=2,\n        chains=2,\n        random_seed=123,\n        progressbar=False,\n    )",
+    "start_line": 50
+  },
+  {
+    "end_line": 67,
+    "name": "paths",
+    "source": "@pytest.fixture\ndef paths(tmp_path, snapshot, config):\n    return build_checkpoint_paths(\n        snapshot,\n        config=config,\n        directory=tmp_path / \"checkpoints\",\n    )",
+    "start_line": 61
+  },
+  {
+    "end_line": 127,
+    "name": "manifest",
+    "source": "@pytest.fixture\ndef manifest(snapshot, config):\n    return {\n        \"schema_version\": CHECKPOINT_SCHEMA_VERSION,\n        \"model\": \"joint_driver_car_v2_1_1982_2026_LIVE\",\n        \"status\": \"live_partial_2026\",\n        \"historical_start_year\": 1982,\n        \"modern_start_year\": 1996,\n        \"ceiling_year\": 2026,\n        \"completed_2026_races\": 2,\n        \"modelled_2026_race_ids\": [1169, 1170],\n        \"latest_completed_round\": 2,\n        \"snapshot_hash\": snapshot.snapshot_hash,\n        \"snapshot_tag\": snapshot.snapshot_tag,\n        \"familiarity_definition\": \"organisational_memory\",\n        \"familiarity_half_life_missed_gp\": 20,\n        \"sampling\": {\n            \"draws\": config.draws,\n            \"tune\": config.tune,\n            \"chains\": config.chains,\n            \"target_accept\": config.target_accept,\n            \"seed\": config.random_seed,\n            \"sampler\": config.sampler,\n            \"backend\": config.backend,\n        },\n        \"sampling_configuration\": {\n            \"draws\": config.draws,\n            \"tune\": config.tune,\n            \"chains\": config.chains,\n            \"random_seed\": config.random_seed,\n            \"target_accept\": config.target_accept,\n            \"sampler\": config.sampler,\n            \"backend\": config.backend,\n            \"gradient_backend\": config.gradient_backend,\n            \"cores\": config.cores,\n            \"progressbar\": config.progressbar,\n        },\n        \"statistical_configuration\": {\n            \"student_t_nu\": 4,\n            \"rho_driver\": 0.85,\n        },\n        \"likelihood_rows\": {\n            \"pace_contrast\": 5,\n            \"pace_level\": 5,\n            \"q_contrast\": 6,\n            \"q1_level\": 4,\n            \"historical_qualifying\": 3,\n            \"historical_race\": 2,\n        },\n        \"state_counts\": {\n            \"drivers\": 2,\n            \"driver_seasons\": 5,\n            \"constructor_seasons\": 3,\n        },\n        \"driver_transitions\": 3,\n        \"dependency_versions\": {\"xarray\": xr.__version__},\n        \"checkpoint_engine\": \"h5netcdf\",\n    }",
+    "start_line": 70
+  },
+  {
+    "end_line": 192,
+    "name": "posterior",
+    "source": "@pytest.fixture\ndef posterior(manifest):\n    rng = np.random.default_rng(42)\n\n    chains = manifest[\"sampling\"][\"chains\"]\n    draws = manifest[\"sampling\"][\"draws\"]\n\n    counts = {\n        **manifest[\"state_counts\"],\n        \"driver_transitions\": manifest[\"driver_transitions\"],\n    }\n\n    variables = {}\n\n    for name in SCALAR_POSTERIOR_VARIABLES:\n        variables[name] = (\n            (\"chain\", \"draw\"),\n            rng.uniform(0.1, 1.0, size=(chains, draws)),\n        )\n\n    for name, count in VECTOR_STATE_COUNTS.items():\n        variables[name] = (\n            (\"chain\", \"draw\", f\"{name}_dim_0\"),\n            rng.normal(size=(chains, draws, counts[count])),\n        )\n\n    samples = xr.Dataset(\n        variables,\n        coords={\n            \"chain\": np.arange(chains),\n            \"draw\": np.arange(draws),\n        },\n    )\n\n    stats = xr.Dataset(\n        {\n            \"diverging\": (\n                (\"chain\", \"draw\"),\n                np.zeros((chains, draws), dtype=bool),\n            ),\n            \"energy\": (\n                (\"chain\", \"draw\"),\n                rng.normal(size=(chains, draws)),\n            ),\n            \"divergence_energy_error\": (\n                (\"chain\", \"draw\"),\n                np.full((chains, draws), np.nan),\n            ),\n        },\n        coords={\n            \"chain\": np.arange(chains),\n            \"draw\": np.arange(draws),\n        },\n    )\n\n    return xr.DataTree.from_dict({\n        \"/posterior\": samples,\n        \"/sample_stats\": stats,\n        \"/constant_data\": xr.Dataset(),\n        \"/observed_data\": xr.Dataset({\n            \"example\": (\"observation\", np.arange(5.0)),\n        }),\n    })",
+    "start_line": 130
+  },
+  {
+    "end_line": 201,
+    "name": "replace_group",
+    "source": "def replace_group(tree, group, dataset):\n    return xr.DataTree.from_dict({\n        f\"/{name}\": (\n            dataset if name == group else node.to_dataset()\n        )\n        for name, node in tree.children.items()\n    })",
+    "start_line": 195
+  },
+  {
+    "end_line": 227,
+    "name": "test_production_checkpoint_names",
+    "source": "def test_production_checkpoint_names(tmp_path):\n    snapshot = LiveSnapshot(\n        2026,\n        tuple(range(1169, 1190)),\n        21,\n        \"eadad3c999d3\",\n    )\n\n    paths = build_checkpoint_paths(\n        snapshot,\n        config=SamplingConfig(),\n        directory=tmp_path,\n    )\n\n    stem = (\n        \"joint_driver_car_v2_1_1982_2026_LIVE_\"\n        \"through_r21_21gp_eadad3c999d3\"\n    )\n\n    assert paths.trace.name == (\n        stem + \"_nutpie_jax_1000x1000_4chain.nc\"\n    )\n\n    assert paths.manifest.name == stem + \"_manifest.json\"",
+    "start_line": 204
+  },
+  {
+    "end_line": 231,
+    "name": "test_path_construction_has_no_io",
+    "source": "def test_path_construction_has_no_io(paths):\n    assert not paths.trace.parent.exists()",
+    "start_line": 230
+  },
+  {
+    "end_line": 259,
+    "name": "test_sampling_run_paths_distinct",
+    "source": "@pytest.mark.parametrize(\n    \"change\",\n    [\n        {\"draws\": 4},\n        {\"tune\": 3},\n        {\"chains\": 3},\n        {\"random_seed\": 124},\n        {\"target_accept\": 0.95},\n        {\"cores\": 1},\n    ],\n)\ndef test_sampling_run_paths_distinct(\n    tmp_path, snapshot, config, change\n):\n    first = build_checkpoint_paths(\n        snapshot, config=config, directory=tmp_path\n    )\n\n    second = build_checkpoint_paths(\n        snapshot,\n        config=replace(config, **change),\n        directory=tmp_path,\n    )\n\n    assert first.trace != second.trace\n    assert first.manifest != second.manifest",
+    "start_line": 234
+  },
+  {
+    "end_line": 275,
+    "name": "test_progress_display_does_not_change_identity",
+    "source": "def test_progress_display_does_not_change_identity(\n    tmp_path, snapshot, config\n):\n    first = build_checkpoint_paths(\n        snapshot, config=config, directory=tmp_path\n    )\n\n    second = build_checkpoint_paths(\n        snapshot,\n        config=replace(config, progressbar=True),\n        directory=tmp_path,\n    )\n\n    assert first == second",
+    "start_line": 262
+  },
+  {
+    "end_line": 324,
+    "name": "test_frozen_manifest_construction",
+    "source": "def test_frozen_manifest_construction(\n    frozen_observations,\n    frozen_index,\n    frozen_config,\n    snapshot_races,\n):\n    snapshot = build_live_snapshot(\n        frozen_observations,\n        frozen_index,\n        snapshot_races,\n        cfg=frozen_config,\n    )\n\n    actual = build_checkpoint_manifest(\n        snapshot,\n        frozen_observations,\n        frozen_index,\n        cfg=frozen_config,\n        config=SamplingConfig(),\n    )\n\n    root = Path.cwd()\n    reference = (\n        root / \"benchmarks\" / \"v2.2-live-r21\"\n        / (\n            \"joint_driver_car_v2_1_1982_2026_LIVE_\"\n            \"through_r21_21gp_eadad3c999d3_manifest.json\"\n        )\n    )\n\n    legacy = json.loads(reference.read_text(encoding=\"utf-8\"))\n\n    validate_checkpoint_manifest(\n        legacy,\n        actual,\n        allow_legacy=True,\n    )\n\n    assert actual[\"driver_transitions\"] == 985\n    assert actual[\"state_counts\"][\"drivers\"] == 259\n    assert actual[\"state_counts\"][\"driver_seasons\"] == 1244\n    assert actual[\"state_counts\"][\"constructor_seasons\"] == 555\n\n    assert actual[\"snapshot_hash\"] == \"eadad3c999d3\"\n    assert actual[\"sampling_configuration\"][\"gradient_backend\"] == \"pytensor\"\n\n    print(\"Frozen R21 manifest core fields: exact match\")",
+    "start_line": 278
+  },
+  {
+    "end_line": 349,
+    "name": "test_manifest_rejects_incorrect_snapshot",
+    "source": "def test_manifest_rejects_incorrect_snapshot(\n    frozen_observations,\n    frozen_index,\n    frozen_config,\n    snapshot_races,\n):\n    snapshot = build_live_snapshot(\n        frozen_observations,\n        frozen_index,\n        snapshot_races,\n        cfg=frozen_config,\n    )\n\n    revised = replace(snapshot, snapshot_hash=\"000000000000\")\n\n    with pytest.raises(ValueError, match=\"model inputs\"):\n        build_checkpoint_manifest(\n            revised,\n            frozen_observations,\n            frozen_index,\n            cfg=frozen_config,\n            config=SamplingConfig(),\n        )",
+    "start_line": 327
+  },
+  {
+    "end_line": 356,
+    "name": "test_valid_posterior",
+    "source": "def test_valid_posterior(posterior, manifest):\n    assert validate_posterior(\n        posterior,\n        manifest=manifest,\n    ) is None",
+    "start_line": 352
+  },
+  {
+    "end_line": 365,
+    "name": "test_missing_posterior_variable",
+    "source": "@pytest.mark.parametrize(\"name\", REQUIRED_POSTERIOR_VARIABLES)\ndef test_missing_posterior_variable(posterior, manifest, name):\n    samples = posterior[\"posterior\"].to_dataset().drop_vars(name)\n    revised = replace_group(posterior, \"posterior\", samples)\n\n    with pytest.raises(CheckpointError, match=\"Missing posterior\"):\n        validate_posterior(revised, manifest=manifest)",
+    "start_line": 359
+  },
+  {
+    "end_line": 377,
+    "name": "test_nonfinite_posterior_variable",
+    "source": "@pytest.mark.parametrize(\"name\", REQUIRED_POSTERIOR_VARIABLES)\ndef test_nonfinite_posterior_variable(posterior, manifest, name):\n    samples = posterior[\"posterior\"].to_dataset().copy(deep=True)\n\n    samples[name].values.flat[0] = np.nan\n\n    revised = replace_group(posterior, \"posterior\", samples)\n\n    with pytest.raises(CheckpointError, match=\"non-finite\"):\n        validate_posterior(revised, manifest=manifest)",
+    "start_line": 368
+  },
+  {
+    "end_line": 389,
+    "name": "test_incorrect_vector_size",
+    "source": "@pytest.mark.parametrize(\"name\", tuple(VECTOR_STATE_COUNTS))\ndef test_incorrect_vector_size(posterior, manifest, name):\n    samples = posterior[\"posterior\"].to_dataset()\n    dim = f\"{name}_dim_0\"\n\n    samples = samples.isel({dim: slice(0, -1)})\n    revised = replace_group(posterior, \"posterior\", samples)\n\n    with pytest.raises(CheckpointError, match=\"state count\"):\n        validate_posterior(revised, manifest=manifest)",
+    "start_line": 380
+  },
+  {
+    "end_line": 401,
+    "name": "test_missing_required_group",
+    "source": "@pytest.mark.parametrize(\"group\", [\"posterior\", \"sample_stats\"])\ndef test_missing_required_group(posterior, manifest, group):\n    revised = xr.DataTree.from_dict({\n        f\"/{name}\": node.to_dataset()\n        for name, node in posterior.children.items()\n        if name != group\n    })\n\n    with pytest.raises(CheckpointError, match=\"Missing\"):\n        validate_posterior(revised, manifest=manifest)",
+    "start_line": 392
+  },
+  {
+    "end_line": 412,
+    "name": "test_wrong_sample_count",
+    "source": "@pytest.mark.parametrize(\"dimension\", [\"chain\", \"draw\"])\ndef test_wrong_sample_count(posterior, manifest, dimension):\n    samples = posterior[\"posterior\"].to_dataset()\n    samples = samples.isel({dimension: slice(0, -1)})\n\n    revised = replace_group(posterior, \"posterior\", samples)\n\n    with pytest.raises(CheckpointError, match=\"count mismatch\"):\n        validate_posterior(revised, manifest=manifest)",
+    "start_line": 404
+  },
+  {
+    "end_line": 422,
+    "name": "test_missing_divergence_statistic",
+    "source": "def test_missing_divergence_statistic(posterior, manifest):\n    stats = posterior[\"sample_stats\"].to_dataset()\n    stats = stats.drop_vars(\"diverging\")\n\n    revised = replace_group(posterior, \"sample_stats\", stats)\n\n    with pytest.raises(CheckpointError, match=\"diverging\"):\n        validate_posterior(revised, manifest=manifest)",
+    "start_line": 415
+  },
+  {
+    "end_line": 436,
+    "name": "test_invalid_divergence_statistic",
+    "source": "def test_invalid_divergence_statistic(posterior, manifest):\n    stats = posterior[\"sample_stats\"].to_dataset().copy(deep=True)\n\n    stats[\"diverging\"] = (\n        (\"chain\", \"draw\"),\n        np.full((2, 3), 2),\n    )\n\n    revised = replace_group(posterior, \"sample_stats\", stats)\n\n    with pytest.raises(CheckpointError, match=\"diverging\"):\n        validate_posterior(revised, manifest=manifest)",
+    "start_line": 425
+  },
+  {
+    "end_line": 445,
+    "name": "test_divergences_do_not_invalidate_structure",
+    "source": "def test_divergences_do_not_invalidate_structure(posterior, manifest):\n    stats = posterior[\"sample_stats\"].to_dataset().copy(deep=True)\n    stats[\"diverging\"].values[0, 0] = True\n\n    revised = replace_group(posterior, \"sample_stats\", stats)\n\n    validate_posterior(revised, manifest=manifest)",
+    "start_line": 439
+  },
+  {
+    "end_line": 457,
+    "name": "test_extra_posterior_variable_allowed",
+    "source": "def test_extra_posterior_variable_allowed(posterior, manifest):\n    samples = posterior[\"posterior\"].to_dataset()\n\n    samples = samples.assign(\n        extra=((\"chain\", \"draw\"), np.ones((2, 3)))\n    )\n\n    revised = replace_group(posterior, \"posterior\", samples)\n\n    validate_posterior(revised, manifest=manifest)",
+    "start_line": 448
+  },
+  {
+    "end_line": 467,
+    "name": "test_sample_coordinate_mismatch",
+    "source": "def test_sample_coordinate_mismatch(posterior, manifest):\n    stats = posterior[\"sample_stats\"].to_dataset()\n    stats = stats.assign_coords(chain=[10, 11])\n\n    revised = replace_group(posterior, \"sample_stats\", stats)\n\n    with pytest.raises(CheckpointError, match=\"coordinates disagree\"):\n        validate_posterior(revised, manifest=manifest)",
+    "start_line": 460
+  },
+  {
+    "end_line": 489,
+    "name": "test_manifest_incompatibility",
+    "source": "@pytest.mark.parametrize(\n    \"field,value\",\n    [\n        (\"snapshot_hash\", \"000000000000\"),\n        (\"snapshot_tag\", \"different\"),\n        (\"ceiling_year\", 2027),\n        (\"completed_2026_races\", 3),\n        (\"latest_completed_round\", 3),\n        (\"modelled_2026_race_ids\", [1169, 1171]),\n        (\"driver_transitions\", 4),\n        (\"schema_version\", 999),\n        (\"checkpoint_engine\", \"other\"),\n    ],\n)\ndef test_manifest_incompatibility(manifest, field, value):\n    revised = deepcopy(manifest)\n    revised[field] = value\n\n    with pytest.raises(CheckpointError, match=\"mismatch\"):\n        validate_checkpoint_manifest(revised, manifest)",
+    "start_line": 470
+  },
+  {
+    "end_line": 512,
+    "name": "test_nested_manifest_incompatibility",
+    "source": "@pytest.mark.parametrize(\n    \"field,key,value\",\n    [\n        (\"sampling\", \"seed\", 999),\n        (\"sampling\", \"draws\", 99),\n        (\"sampling\", \"target_accept\", 0.95),\n        (\"sampling_configuration\", \"cores\", 1),\n        (\"sampling_configuration\", \"gradient_backend\", \"other\"),\n        (\"statistical_configuration\", \"rho_driver\", 0.9),\n        (\"likelihood_rows\", \"pace_contrast\", 999),\n        (\"state_counts\", \"drivers\", 999),\n    ],\n)\ndef test_nested_manifest_incompatibility(\n    manifest, field, key, value\n):\n    revised = deepcopy(manifest)\n    revised[field][key] = value\n\n    with pytest.raises(CheckpointError, match=\"mismatch\"):\n        validate_checkpoint_manifest(revised, manifest)",
+    "start_line": 492
+  },
+  {
+    "end_line": 519,
+    "name": "test_manifest_progress_display_ignored",
+    "source": "def test_manifest_progress_display_ignored(manifest):\n    revised = deepcopy(manifest)\n    revised[\"sampling_configuration\"][\"progressbar\"] = True\n\n    validate_checkpoint_manifest(revised, manifest)",
+    "start_line": 515
+  },
+  {
+    "end_line": 569,
+    "name": "test_roundtrip",
+    "source": "def test_roundtrip(posterior, paths, manifest):\n    before = deepcopy(manifest)\n\n    saved = save_checkpoint(\n        posterior,\n        paths,\n        manifest=manifest,\n        sampling_wall_minutes=0.25,\n    )\n\n    assert manifest == before\n    assert saved[\"sampling_wall_minutes\"] == 0.25\n    assert saved[\"posterior_file\"][\"bytes\"] == paths.trace.stat().st_size\n    assert len(saved[\"posterior_file\"][\"sha256\"]) == 64\n\n    loaded, recovered = load_checkpoint(\n        paths,\n        expected_manifest=manifest,\n    )\n\n    assert recovered == saved\n\n    assert set(loaded.children) == set(posterior.children)\n\n    for name in posterior.children:\n        xr.testing.assert_identical(\n            loaded[name].to_dataset(),\n            posterior[name].to_dataset(),\n        )\n\n    assert set(paths.trace.parent.iterdir()) == {\n        paths.trace,\n        paths.manifest,\n    }\n\n    # On Windows this also checks that the loader released file handles.\n    paths.trace.unlink()\n    paths.manifest.unlink()\n\n    assert not paths.trace.exists()\n\n    # Returned arrays remain accessible after the file is removed.\n    xr.testing.assert_identical(\n        loaded[\"posterior\"].to_dataset(),\n        posterior[\"posterior\"].to_dataset(),\n    )\n\n    print(\"Synthetic NetCDF roundtrip: exact dataset equality\")",
+    "start_line": 522
+  },
+  {
+    "end_line": 582,
+    "name": "test_no_overwrite",
+    "source": "def test_no_overwrite(posterior, paths, manifest):\n    save_checkpoint(posterior, paths, manifest=manifest)\n\n    trace_before = paths.trace.read_bytes()\n    manifest_before = paths.manifest.read_bytes()\n\n    with pytest.raises(FileExistsError):\n        save_checkpoint(posterior, paths, manifest=manifest)\n\n    assert paths.trace.read_bytes() == trace_before\n    assert paths.manifest.read_bytes() == manifest_before",
+    "start_line": 572
+  },
+  {
+    "end_line": 591,
+    "name": "test_incomplete_checkpoint",
+    "source": "@pytest.mark.parametrize(\"member\", [\"trace\", \"manifest\"])\ndef test_incomplete_checkpoint(paths, manifest, member):\n    paths.trace.parent.mkdir(parents=True)\n    getattr(paths, member).write_bytes(b\"existing\")\n\n    with pytest.raises(CheckpointError, match=\"Incomplete\"):\n        load_checkpoint(paths, expected_manifest=manifest)",
+    "start_line": 585
+  },
+  {
+    "end_line": 606,
+    "name": "test_save_refuses_incomplete_pair",
+    "source": "@pytest.mark.parametrize(\"member\", [\"trace\", \"manifest\"])\ndef test_save_refuses_incomplete_pair(\n    posterior, paths, manifest, member\n):\n    paths.trace.parent.mkdir(parents=True)\n\n    existing = getattr(paths, member)\n    existing.write_bytes(b\"existing\")\n\n    with pytest.raises(FileExistsError):\n        save_checkpoint(posterior, paths, manifest=manifest)\n\n    assert existing.read_bytes() == b\"existing\"",
+    "start_line": 594
+  },
+  {
+    "end_line": 613,
+    "name": "test_missing_checkpoint",
+    "source": "def test_missing_checkpoint(paths, manifest):\n    with pytest.raises(FileNotFoundError):\n        load_checkpoint(paths, expected_manifest=manifest)\n\n    assert not paths.trace.parent.exists()",
+    "start_line": 609
+  },
+  {
+    "end_line": 622,
+    "name": "test_corrupted_manifest",
+    "source": "def test_corrupted_manifest(posterior, paths, manifest):\n    save_checkpoint(posterior, paths, manifest=manifest)\n\n    paths.manifest.write_text(\"{invalid\", encoding=\"utf-8\")\n\n    with pytest.raises(CheckpointError, match=\"Cannot read manifest\"):\n        load_checkpoint(paths, expected_manifest=manifest)",
+    "start_line": 616
+  },
+  {
+    "end_line": 632,
+    "name": "test_corrupted_trace_size",
+    "source": "def test_corrupted_trace_size(posterior, paths, manifest):\n    save_checkpoint(posterior, paths, manifest=manifest)\n\n    with paths.trace.open(\"ab\") as handle:\n        handle.write(b\"corruption\")\n\n    with pytest.raises(CheckpointError, match=\"size mismatch\"):\n        load_checkpoint(paths, expected_manifest=manifest)",
+    "start_line": 625
+  },
+  {
+    "end_line": 645,
+    "name": "test_corrupted_trace_checksum",
+    "source": "def test_corrupted_trace_checksum(posterior, paths, manifest):\n    save_checkpoint(posterior, paths, manifest=manifest)\n\n    with paths.trace.open(\"rb+\") as handle:\n        handle.seek(0)\n        original = handle.read(1)\n        handle.seek(0)\n        handle.write(bytes([original[0] ^ 1]))\n\n    with pytest.raises(CheckpointError, match=\"checksum mismatch\"):\n        load_checkpoint(paths, expected_manifest=manifest)",
+    "start_line": 635
+  },
+  {
+    "end_line": 655,
+    "name": "test_incompatible_load",
+    "source": "def test_incompatible_load(posterior, paths, manifest):\n    save_checkpoint(posterior, paths, manifest=manifest)\n\n    expected = deepcopy(manifest)\n    expected[\"sampling\"][\"seed\"] = 999\n\n    with pytest.raises(CheckpointError, match=\"sampling\"):\n        load_checkpoint(paths, expected_manifest=expected)",
+    "start_line": 648
+  },
+  {
+    "end_line": 671,
+    "name": "test_serialization_failure_cleanup",
+    "source": "def test_serialization_failure_cleanup(\n    posterior, paths, manifest, monkeypatch\n):\n    def fail(self, *args, **kwargs):\n        raise OSError(\"synthetic serialization failure\")\n\n    monkeypatch.setattr(xr.DataTree, \"to_netcdf\", fail)\n\n    with pytest.raises(OSError, match=\"synthetic\"):\n        save_checkpoint(posterior, paths, manifest=manifest)\n\n    assert not paths.trace.exists()\n    assert not paths.manifest.exists()\n    assert not list(paths.trace.parent.iterdir())",
+    "start_line": 658
+  },
+  {
+    "end_line": 692,
+    "name": "test_manifest_publication_failure_cleanup",
+    "source": "def test_manifest_publication_failure_cleanup(\n    posterior, paths, manifest, monkeypatch\n):\n    original_link = os.link\n\n    def fail_second(source, destination, *args, **kwargs):\n        if Path(destination) == paths.manifest:\n            raise OSError(\"synthetic publication failure\")\n\n        return original_link(source, destination, *args, **kwargs)\n\n    monkeypatch.setattr(os, \"link\", fail_second)\n\n    with pytest.raises(OSError, match=\"synthetic\"):\n        save_checkpoint(posterior, paths, manifest=manifest)\n\n    assert not paths.trace.exists()\n    assert not paths.manifest.exists()\n    assert not list(paths.trace.parent.iterdir())",
+    "start_line": 674
+  },
+  {
+    "end_line": 712,
+    "name": "test_publication_collision_does_not_overwrite",
+    "source": "def test_publication_collision_does_not_overwrite(\n    posterior, paths, manifest, monkeypatch\n):\n    original_link = os.link\n\n    def collide(source, destination, *args, **kwargs):\n        if Path(destination) == paths.manifest:\n            paths.manifest.write_bytes(b\"other writer\")\n\n        return original_link(source, destination, *args, **kwargs)\n\n    monkeypatch.setattr(os, \"link\", collide)\n\n    with pytest.raises(FileExistsError):\n        save_checkpoint(posterior, paths, manifest=manifest)\n\n    assert not paths.trace.exists()\n    assert paths.manifest.read_bytes() == b\"other writer\"",
+    "start_line": 695
+  },
+  {
+    "end_line": 722,
+    "name": "test_invalid_posterior_not_written",
+    "source": "def test_invalid_posterior_not_written(posterior, paths, manifest):\n    samples = posterior[\"posterior\"].to_dataset().drop_vars(\"theta_z\")\n    revised = replace_group(posterior, \"posterior\", samples)\n\n    with pytest.raises(CheckpointError):\n        save_checkpoint(revised, paths, manifest=manifest)\n\n    assert not paths.trace.parent.exists()",
+    "start_line": 715
+  },
+  {
+    "end_line": 738,
+    "name": "test_invalid_wall_time",
+    "source": "@pytest.mark.parametrize(\n    \"value\",\n    [-1, float(\"nan\"), float(\"inf\"), True, \"1.0\"],\n)\ndef test_invalid_wall_time(posterior, paths, manifest, value):\n    with pytest.raises(ValueError, match=\"wall time\"):\n        save_checkpoint(\n            posterior,\n            paths,\n            manifest=manifest,\n            sampling_wall_minutes=value,\n        )\n\n    assert not paths.trace.parent.exists()",
+    "start_line": 725
+  },
+  {
+    "end_line": 780,
+    "name": "test_legacy_checkpoint_requires_permission",
+    "source": "def test_legacy_checkpoint_requires_permission(\n    posterior, paths, manifest\n):\n    saved = save_checkpoint(posterior, paths, manifest=manifest)\n\n    legacy = deepcopy(saved)\n\n    for name in (\n        \"schema_version\",\n        \"snapshot_tag\",\n        \"sampling_configuration\",\n        \"statistical_configuration\",\n        \"driver_transitions\",\n        \"dependency_versions\",\n        \"checkpoint_engine\",\n        \"posterior_file\",\n        \"text_statistic_encoding\",\n    ):\n        legacy.pop(name)\n\n    paths.manifest.write_text(\n        json.dumps(legacy),\n        encoding=\"utf-8\",\n    )\n\n    with pytest.raises(CheckpointError, match=\"explicit permission\"):\n        load_checkpoint(paths, expected_manifest=manifest)\n\n    loaded, recovered = load_checkpoint(\n        paths,\n        expected_manifest=manifest,\n        allow_legacy=True,\n    )\n\n    assert recovered == legacy\n\n    xr.testing.assert_identical(\n        loaded[\"posterior\"].to_dataset(),\n        posterior[\"posterior\"].to_dataset(),\n    )",
+    "start_line": 741
+  },
+  {
+    "end_line": 793,
+    "name": "test_legacy_permission_does_not_bypass_identity",
+    "source": "def test_legacy_permission_does_not_bypass_identity(manifest):\n    legacy = deepcopy(manifest)\n    legacy.pop(\"schema_version\")\n    legacy[\"snapshot_hash\"] = \"000000000000\"\n\n    with pytest.raises(CheckpointError, match=\"snapshot_hash\"):\n        validate_checkpoint_manifest(\n            legacy,\n            manifest,\n            allow_legacy=True,\n        )",
+    "start_line": 783
+  },
+  {
+    "end_line": 812,
+    "name": "with_text_statistic",
+    "source": "def with_text_statistic(posterior, values, name=\"divergence_message\"):\n    stats = posterior[\"sample_stats\"].to_dataset()\n\n    stats = stats.assign({\n        name: xr.Variable(\n            (\"chain\", \"draw\"),\n            np.asarray(values, dtype=object).reshape(2, 3),\n            attrs={\"description\": \"Synthetic textual statistic\"},\n        )\n    })\n\n    return replace_group(posterior, \"sample_stats\", stats)",
+    "start_line": 801
+  },
+  {
+    "end_line": 836,
+    "name": "assert_numeric_tree_exact",
+    "source": "def assert_numeric_tree_exact(original, restored):\n    assert original.groups == restored.groups\n\n    for group in original.groups:\n        left = original[group].to_dataset()\n        right = restored[group].to_dataset()\n\n        assert set(left.variables) == set(right.variables)\n\n        for name in left.variables:\n            a = left[name]\n            b = right[name]\n\n            assert a.dims == b.dims, (group, name)\n            assert a.shape == b.shape, (group, name)\n            assert a.dtype == b.dtype, (group, name)\n            assert a.attrs == b.attrs, (group, name)\n\n            if a.dtype.kind in \"biufc\":\n                assert (\n                    a.values.tobytes() == b.values.tobytes()\n                ), (group, name)",
+    "start_line": 815
+  },
+  {
+    "end_line": 970,
+    "name": "test_schema2_text_roundtrip",
+    "source": "@pytest.mark.parametrize(\n    \"values,expected\",\n    [\n        (\n            [None] * 6,\n            [None] * 6,\n        ),\n        (\n            [float(\"nan\")] * 6,\n            [None] * 6,\n        ),\n        (\n            [\"message A\", None, \"\", None, \"message B\", \"\"],\n            [\"message A\", None, \"\", None, \"message B\", \"\"],\n        ),\n        (\n            [\"message A\", float(\"nan\"), \"\", None, \"message B\", \"\"],\n            [\"message A\", None, \"\", None, \"message B\", \"\"],\n        ),\n        (\n            [\"\", \"\", None, \"\", None, \"\"],\n            [\"\", \"\", None, \"\", None, \"\"],\n        ),\n        (\n            [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"],\n            [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"],\n        ),\n        (\n            [\"\", \"\", \"\", \"\", \"\", \"\"],\n            [\"\", \"\", \"\", \"\", \"\", \"\"],\n        ),\n        (\n            [\"\\u03a3\", \"\\u03bb\", None, \"\\u65e5\\u672c\", \"\", \"\\U0001f3ce\"],\n            [\"\\u03a3\", \"\\u03bb\", None, \"\\u65e5\\u672c\", \"\", \"\\U0001f3ce\"],\n        ),\n        (\n            [\"line 1\\nline 2\", \"  spaces  \", None, \"\", \"\\t\", \"A\"],\n            [\"line 1\\nline 2\", \"  spaces  \", None, \"\", \"\\t\", \"A\"],\n        ),\n    ],\n)\ndef test_schema2_text_roundtrip(\n    posterior, paths, manifest, values, expected\n):\n    revised = with_text_statistic(posterior, values)\n    before = revised.copy(deep=True)\n    manifest_before = deepcopy(manifest)\n\n    saved = save_checkpoint(\n        revised,\n        paths,\n        manifest=manifest,\n    )\n\n    assert saved[\"schema_version\"] == 2\n    assert manifest == manifest_before\n\n    mapping = saved[\"text_statistic_encoding\"]\n\n    assert set(mapping) == {\"divergence_message\"}\n\n    mask_name = mapping[\"divergence_message\"]\n\n    with xr.open_datatree(\n        paths.trace,\n        engine=\"h5netcdf\",\n    ) as raw:\n\n        raw.load()\n\n        stats = raw[\"sample_stats\"].to_dataset()\n\n        assert mask_name in stats.data_vars\n        assert stats[mask_name].dtype == np.dtype(bool)\n\n        np.testing.assert_array_equal(\n            stats[mask_name].values,\n            np.asarray(\n                [value is None for value in expected],\n                dtype=bool,\n            ).reshape(2, 3),\n        )\n\n    loaded, recovered = load_checkpoint(\n        paths,\n        expected_manifest=manifest,\n    )\n\n    assert recovered == saved\n\n    restored = loaded[\"sample_stats\"].to_dataset()\n    original = revised[\"sample_stats\"].to_dataset()\n\n    assert mask_name not in restored.variables\n\n    actual = restored[\"divergence_message\"]\n\n    assert actual.dtype == np.dtype(object)\n    assert actual.dims == (\"chain\", \"draw\")\n    assert actual.attrs == original[\"divergence_message\"].attrs\n\n    assert actual.values.ravel().tolist() == expected\n\n    assert_numeric_tree_exact(revised, loaded)\n\n    for group in revised.groups:\n        xr.testing.assert_identical(\n            revised[group].to_dataset(),\n            before[group].to_dataset(),\n        )\n\n    # assert_identical regards None and NaN as equivalent.\n    # Verify the original missing-value representations separately.\n    for actual_value, original_value in zip(\n        original[\"divergence_message\"].values.flat,\n        values,\n        strict=True,\n    ):\n        if original_value is None:\n            assert actual_value is None\n\n        elif isinstance(original_value, float) and np.isnan(original_value):\n            assert isinstance(actual_value, float)\n            assert np.isnan(actual_value)\n\n        else:\n            assert actual_value == original_value\n\n    paths.trace.unlink()\n    paths.manifest.unlink()\n\n    assert actual.values.ravel().tolist() == expected",
+    "start_line": 839
+  },
+  {
+    "end_line": 1009,
+    "name": "test_schema2_multiple_text_statistics",
+    "source": "def test_schema2_multiple_text_statistics(\n    posterior, paths, manifest\n):\n    revised = with_text_statistic(\n        posterior,\n        [\"A\", None, \"\", \"B\", None, \"\"],\n    )\n\n    revised = with_text_statistic(\n        revised,\n        [None, \"C\", \"\", None, \"D\", \"\"],\n        name=\"other_message\",\n    )\n\n    saved = save_checkpoint(\n        revised,\n        paths,\n        manifest=manifest,\n    )\n\n    mapping = saved[\"text_statistic_encoding\"]\n\n    assert len(mapping) == 2\n    assert len(set(mapping.values())) == 2\n\n    loaded, _ = load_checkpoint(\n        paths,\n        expected_manifest=manifest,\n    )\n\n    for group in revised.groups:\n        xr.testing.assert_identical(\n            revised[group].to_dataset(),\n            loaded[group].to_dataset(),\n        )\n\n    assert_numeric_tree_exact(revised, loaded)",
+    "start_line": 973
+  },
+  {
+    "end_line": 1040,
+    "name": "test_schema2_unsupported_text_content",
+    "source": "@pytest.mark.parametrize(\n    \"value\",\n    [\n        42,\n        1.5,\n        True,\n        b\"bytes\",\n        {\"unsupported\": 1},\n        float(\"inf\"),\n        \"embedded\\x00nul\",\n        \"\\ud800\",\n    ],\n)\ndef test_schema2_unsupported_text_content(\n    posterior, paths, manifest, value\n):\n    revised = with_text_statistic(\n        posterior,\n        [\"A\", None, \"\", \"B\", None, value],\n    )\n\n    with pytest.raises(CheckpointError):\n        save_checkpoint(\n            revised,\n            paths,\n            manifest=manifest,\n        )\n\n    assert not paths.trace.parent.exists()",
+    "start_line": 1012
+  },
+  {
+    "end_line": 1071,
+    "name": "test_schema2_reserved_mask_collision",
+    "source": "def test_schema2_reserved_mask_collision(\n    posterior, paths, manifest\n):\n    stats = posterior[\"sample_stats\"].to_dataset()\n\n    stats = stats.assign({\n        \"__pantheon_text_missing_0\": (\n            (\"chain\", \"draw\"),\n            np.zeros((2, 3), dtype=bool),\n        )\n    })\n\n    revised = replace_group(\n        posterior,\n        \"sample_stats\",\n        stats,\n    )\n\n    with pytest.raises(\n        CheckpointError,\n        match=\"Reserved textual encoding\",\n    ):\n        save_checkpoint(\n            revised,\n            paths,\n            manifest=manifest,\n        )\n\n    assert not paths.trace.parent.exists()",
+    "start_line": 1043
+  },
+  {
+    "end_line": 1090,
+    "name": "test_schema2_reserved_manifest_metadata",
+    "source": "def test_schema2_reserved_manifest_metadata(\n    posterior, paths, manifest\n):\n    revised = deepcopy(manifest)\n    revised[\"text_statistic_encoding\"] = {}\n\n    with pytest.raises(\n        CheckpointError,\n        match=\"reserved\",\n    ):\n        save_checkpoint(\n            posterior,\n            paths,\n            manifest=revised,\n        )\n\n    assert not paths.trace.parent.exists()",
+    "start_line": 1074
+  },
+  {
+    "end_line": 1135,
+    "name": "test_schema2_malformed_encoding_metadata",
+    "source": "@pytest.mark.parametrize(\n    \"metadata\",\n    [\n        None,\n        [],\n        \"invalid\",\n        {},\n        {\"divergence_message\": \"missing_mask\"},\n        {\"divergence_message\": \"__pantheon_text_missing_999\"},\n        {\"unknown\": \"__pantheon_text_missing_0\"},\n        {\"divergence_message\": 123},\n        {\n            \"divergence_message\": \"__pantheon_text_missing_0\",\n            \"energy\": \"__pantheon_text_missing_0\",\n        },\n    ],\n)\ndef test_schema2_malformed_encoding_metadata(\n    posterior, paths, manifest, metadata\n):\n    revised = with_text_statistic(\n        posterior,\n        [\"A\", None, \"\", \"B\", None, \"\"],\n    )\n\n    saved = save_checkpoint(\n        revised,\n        paths,\n        manifest=manifest,\n    )\n\n    saved[\"text_statistic_encoding\"] = metadata\n\n    paths.manifest.write_text(\n        json.dumps(saved),\n        encoding=\"utf-8\",\n    )\n\n    with pytest.raises(CheckpointError):\n        load_checkpoint(\n            paths,\n            expected_manifest=manifest,\n        )",
+    "start_line": 1093
+  },
+  {
+    "end_line": 1161,
+    "name": "test_schema2_missing_encoding_metadata",
+    "source": "def test_schema2_missing_encoding_metadata(\n    posterior, paths, manifest\n):\n    saved = save_checkpoint(\n        posterior,\n        paths,\n        manifest=manifest,\n    )\n\n    saved.pop(\"text_statistic_encoding\")\n\n    paths.manifest.write_text(\n        json.dumps(saved),\n        encoding=\"utf-8\",\n    )\n\n    with pytest.raises(\n        CheckpointError,\n        match=\"encoding metadata\",\n    ):\n        load_checkpoint(\n            paths,\n            expected_manifest=manifest,\n        )",
+    "start_line": 1138
+  },
+  {
+    "end_line": 1264,
+    "name": "test_schema2_corrupted_encoded_tree",
+    "source": "@pytest.mark.parametrize(\n    \"corruption\",\n    [\n        \"missing_mask\",\n        \"integer_mask\",\n        \"wrong_dimensions\",\n        \"unexpected_mask\",\n        \"invalid_text_dtype\",\n        \"nonempty_missing_payload\",\n    ],\n)\ndef test_schema2_corrupted_encoded_tree(\n    posterior, paths, manifest, corruption\n):\n    import hashlib\n\n    revised = with_text_statistic(\n        posterior,\n        [\"A\", None, \"\", \"B\", None, \"\"],\n    )\n\n    saved = save_checkpoint(\n        revised,\n        paths,\n        manifest=manifest,\n    )\n\n    mask_name = saved[\n        \"text_statistic_encoding\"\n    ][\"divergence_message\"]\n\n    with xr.open_datatree(\n        paths.trace,\n        engine=\"h5netcdf\",\n    ) as encoded:\n\n        encoded.load()\n        tree = encoded.copy(deep=True)\n\n    stats = tree[\"sample_stats\"].to_dataset()\n\n    if corruption == \"missing_mask\":\n        stats = stats.drop_vars(mask_name)\n\n    elif corruption == \"integer_mask\":\n        stats[mask_name] = (\n            (\"chain\", \"draw\"),\n            np.zeros((2, 3), dtype=np.int64),\n        )\n\n    elif corruption == \"wrong_dimensions\":\n        stats[mask_name] = (\n            (\"draw\", \"chain\"),\n            np.zeros((3, 2), dtype=bool),\n        )\n\n    elif corruption == \"unexpected_mask\":\n        stats[\"__pantheon_text_missing_extra\"] = (\n            (\"chain\", \"draw\"),\n            np.zeros((2, 3), dtype=bool),\n        )\n\n    elif corruption == \"invalid_text_dtype\":\n        stats[\"divergence_message\"] = (\n            (\"chain\", \"draw\"),\n            np.ones((2, 3), dtype=np.float64),\n        )\n\n    elif corruption == \"nonempty_missing_payload\":\n        stats[\"divergence_message\"] = (\n            (\"chain\", \"draw\"),\n            np.full((2, 3), \"not missing\"),\n        )\n\n    tree[\"sample_stats\"].dataset = stats\n\n    paths.trace.unlink()\n\n    tree.to_netcdf(\n        paths.trace,\n        engine=\"h5netcdf\",\n    )\n\n    # Refresh file metadata deliberately, so the test exercises\n    # decoding validation rather than the earlier checksum gate.\n    saved[\"posterior_file\"][\"bytes\"] = paths.trace.stat().st_size\n\n    saved[\"posterior_file\"][\"sha256\"] = hashlib.sha256(\n        paths.trace.read_bytes()\n    ).hexdigest()\n\n    paths.manifest.write_text(\n        json.dumps(saved),\n        encoding=\"utf-8\",\n    )\n\n    with pytest.raises(CheckpointError):\n        load_checkpoint(\n            paths,\n            expected_manifest=manifest,\n        )",
+    "start_line": 1164
+  },
+  {
+    "end_line": 1310,
+    "name": "test_schema1_backward_compatibility",
+    "source": "def test_schema1_backward_compatibility(\n    posterior, paths, manifest\n):\n    import hashlib\n\n    paths.trace.parent.mkdir(parents=True)\n\n    # Produce a genuine old-format representation directly,\n    # without the schema-2 encoder.\n    posterior.to_netcdf(\n        paths.trace,\n        engine=\"h5netcdf\",\n    )\n\n    old = deepcopy(manifest)\n    old[\"schema_version\"] = 1\n\n    old[\"posterior_file\"] = {\n        \"name\": paths.trace.name,\n        \"bytes\": paths.trace.stat().st_size,\n        \"sha256\": hashlib.sha256(\n            paths.trace.read_bytes()\n        ).hexdigest(),\n    }\n\n    paths.manifest.write_text(\n        json.dumps(old),\n        encoding=\"utf-8\",\n    )\n\n    loaded, recovered = load_checkpoint(\n        paths,\n        expected_manifest=manifest,\n    )\n\n    assert recovered == old\n\n    for group in posterior.groups:\n        xr.testing.assert_identical(\n            posterior[group].to_dataset(),\n            loaded[group].to_dataset(),\n        )\n\n    assert_numeric_tree_exact(posterior, loaded)",
+    "start_line": 1267
+  },
+  {
+    "end_line": 1329,
+    "name": "test_schema1_save_rejected",
+    "source": "def test_schema1_save_rejected(\n    posterior, paths, manifest\n):\n    old = deepcopy(manifest)\n    old[\"schema_version\"] = 1\n\n    with pytest.raises(\n        CheckpointError,\n        match=\"current manifest schema\",\n    ):\n        save_checkpoint(\n            posterior,\n            paths,\n            manifest=old,\n        )\n\n    assert not paths.trace.parent.exists()",
+    "start_line": 1313
+  },
+  {
+    "end_line": 1349,
+    "name": "test_schema_version_strictly_validated",
+    "source": "@pytest.mark.parametrize(\n    \"version\",\n    [0, 3, 999, True, False, 2.0, \"2\", None],\n)\ndef test_schema_version_strictly_validated(\n    manifest, version\n):\n    revised = deepcopy(manifest)\n    revised[\"schema_version\"] = version\n\n    with pytest.raises(\n        CheckpointError,\n        match=\"schema_version\",\n    ):\n        validate_checkpoint_manifest(\n            revised,\n            manifest,\n        )",
+    "start_line": 1332
+  },
+  {
+    "end_line": 1397,
+    "name": "test_schema2_numeric_bitwise_roundtrip",
+    "source": "def test_schema2_numeric_bitwise_roundtrip(\n    posterior, paths, manifest\n):\n    stats = posterior[\"sample_stats\"].to_dataset()\n\n    stats = stats.assign({\n        \"signed_zero\": (\n            (\"chain\", \"draw\"),\n            np.array([\n                [0.0, -0.0, 1.0],\n                [-1.0, -0.0, 0.0],\n            ]),\n        ),\n        \"float32_stat\": (\n            (\"chain\", \"draw\"),\n            np.arange(6, dtype=np.float32).reshape(2, 3),\n        ),\n        \"integer_stat\": (\n            (\"chain\", \"draw\"),\n            np.arange(6, dtype=np.int32).reshape(2, 3),\n        ),\n    })\n\n    revised = replace_group(\n        posterior,\n        \"sample_stats\",\n        stats,\n    )\n\n    revised = with_text_statistic(\n        revised,\n        [\"A\", None, \"\", \"B\", None, \"\"],\n    )\n\n    save_checkpoint(\n        revised,\n        paths,\n        manifest=manifest,\n    )\n\n    loaded, _ = load_checkpoint(\n        paths,\n        expected_manifest=manifest,\n    )\n\n    assert_numeric_tree_exact(revised, loaded)",
+    "start_line": 1352
+  }
+]

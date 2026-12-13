@@ -1,0 +1,148 @@
+{
+  "checkpoint_source_sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+  "comparisons": [
+    {
+      "arrays": 52,
+      "comparison": "historical_vs_current_legacy_loader",
+      "groups": 5,
+      "numeric_values": 14567810,
+      "text_values": 0
+    },
+    {
+      "arrays": 52,
+      "comparison": "historical_vs_current_schema2_loader",
+      "groups": 5,
+      "numeric_values": 14563810,
+      "text_values": 4000
+    },
+    {
+      "arrays": 52,
+      "comparison": "legacy_vs_modular_scientific_payload",
+      "groups": 5,
+      "numeric_values": 14563810,
+      "text_values": 4000
+    },
+    {
+      "arrays": 52,
+      "comparison": "schema2_input_vs_schema3_restored",
+      "groups": 5,
+      "numeric_values": 14563810,
+      "text_values": 4000
+    },
+    {
+      "arrays": 52,
+      "comparison": "historical_schema2_vs_schema3_restored",
+      "groups": 5,
+      "numeric_values": 14563810,
+      "text_values": 4000
+    },
+    {
+      "arrays": 52,
+      "comparison": "caller_tree_unchanged_after_schema3_save",
+      "groups": 5,
+      "numeric_values": 14563810,
+      "text_values": 4000
+    }
+  ],
+  "elapsed_seconds": 40.12909000000218,
+  "forbidden_call_counters": {
+    "nutpie_compile": 0,
+    "nutpie_sample": 0,
+    "pymc_sample": 0
+  },
+  "frozen_benchmark_payloads": 33,
+  "gates": {
+    "G4_A_accepted_fingerprints": "PASS",
+    "G4_B_legacy_permission_required": "PASS",
+    "G4_C_legacy_compatibility": "PASS",
+    "G4_D_schema2_compatibility": "PASS",
+    "G4_E_historical_loader_equivalence": "PASS",
+    "G4_F_schema3_production_roundtrip": "PASS",
+    "G4_G_exact_payload_preservation": "PASS",
+    "G4_H_embedded_storage_metadata": "PASS",
+    "G4_I_production_downgrade_rejection": "PASS",
+    "G4_J_integrity_preserved": "PASS",
+    "G4_K_no_guarded_execution": "PASS"
+  },
+  "git_state_unchanged": true,
+  "historical_schema2_source_sha256": "025343b079ab639d7db504a14d953e70d88f2811c85f19bcc7ea09fbd8011de9",
+  "legacy_summary": {
+    "chains": 4,
+    "draws": 1000,
+    "parameter_coordinates": 3608,
+    "posterior_values": 14432000,
+    "posterior_variables": 15,
+    "sampler_statistics": 20
+  },
+  "modular_manifest_sha256": "34d4aa16a9ef3488d6f9856976c5820871f032768d5c21e2752e774e97e0c642",
+  "modular_summary": {
+    "chains": 4,
+    "draws": 1000,
+    "parameter_coordinates": 3608,
+    "posterior_values": 14432000,
+    "posterior_variables": 15,
+    "sampler_statistics": 20
+  },
+  "modular_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "negative_checks": [
+    {
+      "check": "legacy_without_explicit_permission",
+      "exception": "CheckpointError",
+      "message": "Legacy checkpoint requires explicit permission."
+    },
+    {
+      "check": "schema3_manifest_downgrade_to_2",
+      "exception": "CheckpointError",
+      "message": "Checkpoint storage schema mismatch: schema-3 attributes in an older checkpoint."
+    },
+    {
+      "check": "schema3_manifest_downgrade_to_1",
+      "exception": "CheckpointError",
+      "message": "Checkpoint storage schema mismatch: schema-3 attributes in an older checkpoint."
+    },
+    {
+      "check": "schema3_manifest_downgrade_to_None",
+      "exception": "CheckpointError",
+      "message": "Checkpoint storage schema mismatch: schema-3 attributes in an older checkpoint."
+    }
+  ],
+  "original_manifest_sha256": "e201fa84ec8879db7c4a37772de69cd793d32ec005684330071ed1898caa7128",
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "phase": "5.8G.4",
+  "production_compatibility": "PASS",
+  "production_preflight_sha256": "8776138c33019d2d0a9e01f09582d5114f28310e1b1bd0344162838fd6157184",
+  "protected_external_files": 41,
+  "protected_repository_files": 112,
+  "regression_source_sha256": "c6f750384316fe2831e0db2cdecd8299480d0f035503d5b824a9ba89472cbe76",
+  "schema3_manifest_sha256": "06c61034c01bbb07aca72d7f61b0f6316949f91984152bca33bf2ca38ad37709",
+  "schema3_summary": {
+    "chains": 4,
+    "draws": 1000,
+    "parameter_coordinates": 3608,
+    "posterior_values": 14432000,
+    "posterior_variables": 15,
+    "sampler_statistics": 20
+  },
+  "schema3_trace_sha256": "bb7cd1790a48ee1e400fcb57401dcf5f7da732658edea02c338990fe4e3d4321",
+  "storage_metadata": {
+    "embedded_schema": 3,
+    "embedded_schema_type": "int64",
+    "embedded_text_encoding": "{\"divergence_message\":\"__pantheon_text_missing_0\"}",
+    "mask_dtype": "bool",
+    "mask_shape": [
+      4,
+      1000
+    ],
+    "missing_text_values": 4000,
+    "raw_empty_strings": 4000,
+    "text_encoding_mapping": {
+      "divergence_message": "__pantheon_text_missing_0"
+    }
+  },
+  "timings": {
+    "legacy_compatibility_seconds": 2.8967604000063147,
+    "schema2_compatibility_seconds": 2.801199400011683,
+    "schema3_load_seconds": 1.0051517999963835,
+    "schema3_save_seconds": 1.3463729999784846
+  }
+}

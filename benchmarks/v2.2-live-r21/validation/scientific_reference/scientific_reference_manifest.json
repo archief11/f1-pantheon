@@ -1,0 +1,73 @@
+{
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "payloads": {
+    "acceptance_specification.json": {
+      "bytes": 4844,
+      "sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1"
+    },
+    "constructor_state_mapping.csv": {
+      "bytes": 7003,
+      "rows": 555,
+      "sha256": "f1980d9b549721944c2b1f1b691024d3746f80065911955904eaacce5ea4ae45"
+    },
+    "driver_state_mapping.csv": {
+      "bytes": 23113,
+      "rows": 1244,
+      "sha256": "57d8374d7254c44481a481e8134b9c542818e1cd1d51c90b3c1a0b5f029da072"
+    },
+    "global_correlations.csv": {
+      "bytes": 2470,
+      "rows": 45,
+      "sha256": "41c34d5ec74ac2af22861545425cb4a4cbcbe51b50629badd4ae8ff05bf4de53"
+    },
+    "live_constructor_ranks.csv": {
+      "bytes": 2118,
+      "rows": 11,
+      "sha256": "c73e33003ad3011eff05e589a7a6b351f30dffe473803f2732bb4c102798b9c2"
+    },
+    "live_constructor_superiority.csv": {
+      "bytes": 1539,
+      "rows": 55,
+      "sha256": "614e9d427deac48fa6147ede9f527de2f569a3907d84b6698ce7bee2008d04b5"
+    },
+    "live_driver_ranks.csv": {
+      "bytes": 11867,
+      "rows": 25,
+      "sha256": "35520bea347d4f52996393d8417a55c4362a717956f1084e5e49a2a0e78c4ced"
+    },
+    "live_driver_superiority.csv": {
+      "bytes": 13289,
+      "rows": 300,
+      "sha256": "e116d9c0e7819bc1908bd22cf4122f894dc229308d42c73ab0317dc91c2739c4"
+    },
+    "scientific_contrasts.csv": {
+      "bytes": 6303026,
+      "rows": 22192,
+      "sha256": "0a38ee413c9ff24a7f7e8b9b2903df99e05353cf6a02e032f6a7996488287fb5"
+    },
+    "unique_driver_mapping.csv": {
+      "bytes": 3392,
+      "rows": 259,
+      "sha256": "f5424cba1f363550dfaebac02021553df3a50317199c360e4607a225a1ae6f42"
+    }
+  },
+  "phase": "5.8F.3a.2b",
+  "reference_manifest_sha256": "64c18d36d2d426e18f364dd357ad9bf4dd92f34180a727e5ab1677f46e175dbe",
+  "scientific_reference_counts": {
+    "constructor_superiority_pairs": 55,
+    "contrast_families": {
+      "constructor_evolution": 484,
+      "constructor_within_season": 3307,
+      "driver_evolution": 985,
+      "driver_within_season": 17416
+    },
+    "driver_superiority_pairs": 300,
+    "global_correlations": 45,
+    "live_constructors": 11,
+    "live_drivers": 25,
+    "total_contrasts": 22192
+  },
+  "semantic_state_mapping_verified": true,
+  "snapshot_hash": "eadad3c999d3",
+  "snapshot_tag": "through_r21_21gp_eadad3c999d3"
+}

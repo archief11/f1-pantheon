@@ -1,0 +1,391 @@
+{
+  "distinct_warning_messages": [
+    {
+      "category": "UserWarning",
+      "count": 3,
+      "message": "Loop fusion failed because the resulting node would exceed the kernel argument limit."
+    },
+    {
+      "category": "UserWarning",
+      "count": 43,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it."
+    }
+  ],
+  "phase": "5.8H.2b",
+  "phase_57_historical_warning_count": 46,
+  "warning_categories": {
+    "UserWarning": 46
+  },
+  "warning_count": 46,
+  "warnings": [
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pytensor\\tensor\\rewriting\\elemwise.py",
+      "lineno": 1004,
+      "message": "Loop fusion failed because the resulting node would exceed the kernel argument limit.",
+      "nodeid": "tests/test_model_builder_regression.py::test_frozen_joint_logp_output_contract[initial]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pytensor\\tensor\\rewriting\\elemwise.py",
+      "lineno": 1004,
+      "message": "Loop fusion failed because the resulting node would exceed the kernel argument limit.",
+      "nodeid": "tests/test_model_builder_regression.py::test_frozen_joint_logp_output_contract[initial]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1-q_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1-q_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1-q1_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1-q1_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-64-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-64-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-64-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-64-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-64-q_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-64-q_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-64-q1_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-64-q1_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1024-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1024-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1024-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1024-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1024-q_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1024-q_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1024-q1_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_reference[-0.5-0.1-1024-q1_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-1-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-1-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-1-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-1-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-64-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-64-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-64-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-64-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-1024-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-1024-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-1024-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_integer_nu[0.1-1024-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_extreme_weights[1e-06-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_extreme_weights[1e-06-pace_contrast]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_extreme_weights[1e-06-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihood_gradients.py::test_jax_modern_backend_extreme_weights[1e-06-pace_level]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pytensor\\tensor\\rewriting\\elemwise.py",
+      "lineno": 1004,
+      "message": "Loop fusion failed because the resulting node would exceed the kernel argument limit.",
+      "nodeid": "tests/test_model_likelihoods_regression.py::test_frozen_backend_default_gradient_structure[theta_z-initial]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihoods_regression.py::test_frozen_backend_gradient_structure[theta_z-initial-default]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihoods_regression.py::test_frozen_backend_gradient_structure[theta_z-initial-default]",
+      "when": "runtest"
+    },
+    {
+      "category": "UserWarning",
+      "filename": "C:\\Users\\archi\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py",
+      "lineno": 909,
+      "message": "Skipping Check{lam > 0, nu > 0} Op (assertion: lam > 0, nu > 0) as JAX tracing would remove it.",
+      "nodeid": "tests/test_model_likelihoods_regression.py::test_frozen_backend_gradient_structure[theta_z-initial-default]",
+      "when": "runtest"
+    }
+  ],
+  "warnings_suppressed_by_runner": false
+}

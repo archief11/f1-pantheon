@@ -1,0 +1,277 @@
+{
+  "acceptance_chain": {
+    "collection": {
+      "path": "finalization/full_collection/full_collection_acceptance.json",
+      "sha256": "20496ff72019ba4da1a76c16cdc48983ebed94e64fb5e0a822f48d3f2df6dd9b",
+      "verified_fields": {
+        "collected_modules": 41,
+        "collected_tests": 8831,
+        "collection_acceptance": "PASS",
+        "collection_errors": 0,
+        "collection_skips": 0,
+        "deselected_tests": 0,
+        "historical_tests_collected": 0,
+        "test_execution_attempts": 0
+      }
+    },
+    "documentation": {
+      "path": "finalization/documentation_verification/documentation_verification_acceptance.json",
+      "sha256": "c94fe447b9741ef49a4d584ec71b0ab1178a16605cdf4325bdce97ed69b27223",
+      "verified_fields": {
+        "documentation_acceptance": "PASS",
+        "phase_58H1_acceptance": "PASS",
+        "production_notebook_migrated": false,
+        "repository_unchanged": true,
+        "scientific_acceptance_criteria_unchanged": true
+      }
+    },
+    "full_regression": {
+      "path": "finalization/full_regression/full_regression_acceptance.json",
+      "sha256": "234a8cc3022a29aac97ddea00716dad1b0123fbd52d1710f4279098d3860c682",
+      "verified_fields": {
+        "collected_modules": 41,
+        "collected_tests": 8831,
+        "expected_tests": 8831,
+        "finished_tests": 8831,
+        "full_repository_regression": "PASS",
+        "passed_call_phases": 8831,
+        "passed_phase_reports": 26493,
+        "passed_setup_phases": 8831,
+        "passed_teardown_phases": 8831,
+        "passed_tests": 8831,
+        "phase_58H2_acceptance": "PASS",
+        "started_tests": 8831,
+        "unique_nodeids": 8831
+      }
+    },
+    "independent_regression_checks": {
+      "exact_collection_execution_identities": 8831,
+      "forbidden_execution_counters": {
+        "nutpie.compile_pymc_model": 0,
+        "nutpie.sample": 0,
+        "pymc.sample": 0
+      },
+      "junit_sha256": "dfc375c5cae4b2e6dee390d4a0d29d70859971717fa8986f7d677a6e1a6ca310",
+      "junit_testcases": 8831,
+      "junit_totals": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 8831
+      },
+      "module_counts": {
+        "tests/test_augmentation.py": 41,
+        "tests/test_complete_features_integration.py": 158,
+        "tests/test_config.py": 17,
+        "tests/test_corrections.py": 13,
+        "tests/test_ergast.py": 27,
+        "tests/test_familiarity.py": 149,
+        "tests/test_familiarity_integration.py": 32,
+        "tests/test_feature_builder.py": 141,
+        "tests/test_feature_utils.py": 31,
+        "tests/test_foundational_features_integration.py": 58,
+        "tests/test_historical.py": 149,
+        "tests/test_historical_integration.py": 98,
+        "tests/test_inference_checkpoint.py": 179,
+        "tests/test_inference_snapshot.py": 63,
+        "tests/test_jolpica.py": 48,
+        "tests/test_live.py": 63,
+        "tests/test_live_integration.py": 22,
+        "tests/test_local_benchmarks.py": 20,
+        "tests/test_model_builder.py": 1029,
+        "tests/test_model_builder_regression.py": 855,
+        "tests/test_model_drift.py": 318,
+        "tests/test_model_drift_regression.py": 242,
+        "tests/test_model_indexing.py": 80,
+        "tests/test_model_indexing_regression.py": 130,
+        "tests/test_model_likelihood_gradients.py": 849,
+        "tests/test_model_likelihoods.py": 661,
+        "tests/test_model_likelihoods_regression.py": 1232,
+        "tests/test_model_operator_assembly.py": 219,
+        "tests/test_model_operators.py": 180,
+        "tests/test_model_operators_regression.py": 503,
+        "tests/test_model_rankings.py": 264,
+        "tests/test_model_rankings_regression.py": 177,
+        "tests/test_modern_features_integration.py": 146,
+        "tests/test_observations.py": 172,
+        "tests/test_observations_integration.py": 108,
+        "tests/test_pace.py": 81,
+        "tests/test_pace_integration.py": 50,
+        "tests/test_qualifying.py": 93,
+        "tests/test_qualifying_integration.py": 60,
+        "tests/test_reference_release.py": 26,
+        "tests/test_transforms.py": 47
+      },
+      "passed_phase_reports": 26493,
+      "warning_count": 46
+    },
+    "production_compatibility": {
+      "path": "production_compatibility/production_compatibility_acceptance.json",
+      "sha256": "03ec4f725e4702354c71e7d75b81a653d047154a6b29936239b4f6050080aaa9",
+      "verified_fields": {
+        "checkpoint_source_sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+        "forbidden_call_counters": {
+          "nutpie_compile": 0,
+          "nutpie_sample": 0,
+          "pymc_sample": 0
+        },
+        "frozen_benchmark_payloads": 33,
+        "gates": {
+          "G4_A_accepted_fingerprints": "PASS",
+          "G4_B_legacy_permission_required": "PASS",
+          "G4_C_legacy_compatibility": "PASS",
+          "G4_D_schema2_compatibility": "PASS",
+          "G4_E_historical_loader_equivalence": "PASS",
+          "G4_F_schema3_production_roundtrip": "PASS",
+          "G4_G_exact_payload_preservation": "PASS",
+          "G4_H_embedded_storage_metadata": "PASS",
+          "G4_I_production_downgrade_rejection": "PASS",
+          "G4_J_integrity_preserved": "PASS",
+          "G4_K_no_guarded_execution": "PASS"
+        },
+        "git_state_unchanged": true,
+        "phase": "5.8G.4",
+        "production_compatibility": "PASS",
+        "production_compatibility_manifest_sha256": "daf63afa6e3f391c31d3956792e66a2ffcf6ac903d708110c90798295a60dc4e",
+        "regression_source_sha256": "c6f750384316fe2831e0db2cdecd8299480d0f035503d5b824a9ba89472cbe76"
+      }
+    },
+    "production_compatibility_schema_recovery": {
+      "acceptance_criteria_relaxed": false,
+      "comparisons_verified": 6,
+      "exact_gate_mapping": {
+        "G4_A_accepted_fingerprints": "PASS",
+        "G4_B_legacy_permission_required": "PASS",
+        "G4_C_legacy_compatibility": "PASS",
+        "G4_D_schema2_compatibility": "PASS",
+        "G4_E_historical_loader_equivalence": "PASS",
+        "G4_F_schema3_production_roundtrip": "PASS",
+        "G4_G_exact_payload_preservation": "PASS",
+        "G4_H_embedded_storage_metadata": "PASS",
+        "G4_I_production_downgrade_rejection": "PASS",
+        "G4_J_integrity_preserved": "PASS",
+        "G4_K_no_guarded_execution": "PASS"
+      },
+      "forbidden_call_counters": {
+        "nutpie_compile": 0,
+        "nutpie_sample": 0,
+        "pymc_sample": 0
+      },
+      "historical_evidence_modified": false,
+      "historical_summaries_exact": 3,
+      "incorrect_assumed_gates_type": "int",
+      "negative_checks_verified": 4,
+      "original_acceptance_sha256": "03ec4f725e4702354c71e7d75b81a653d047154a6b29936239b4f6050080aaa9",
+      "posterior_summaries_verified": 3,
+      "previous_failure": "Production compatibility acceptance mismatch",
+      "verified_historical_gates_type": "dict"
+    },
+    "publication_audit": {
+      "path": "finalization/publication_audit/final_publication_audit_acceptance.json",
+      "sha256": "83302dd9335dd1c63a58d35db0615ccaf232a0aa9967625f7c364b79333dcd88",
+      "verified_fields": {
+        "destination_collisions": 0,
+        "historical_metadata_snapshot_files": 2,
+        "proposed_existing_evidence_additions": 40,
+        "publication_audit": "PASS",
+        "repository_unchanged": true,
+        "source_evidence_files": 38
+      }
+    },
+    "scientific_and_engineering": {
+      "checkpoint_schema": 3,
+      "historical_manifest_anchors_verified": 4,
+      "permanent_inference_regressions": {
+        "acceptance": "PASS",
+        "collected": 242,
+        "passed": 242
+      },
+      "production_compatibility": {
+        "acceptance": "PASS",
+        "gates": {
+          "G4_A_accepted_fingerprints": "PASS",
+          "G4_B_legacy_permission_required": "PASS",
+          "G4_C_legacy_compatibility": "PASS",
+          "G4_D_schema2_compatibility": "PASS",
+          "G4_E_historical_loader_equivalence": "PASS",
+          "G4_F_schema3_production_roundtrip": "PASS",
+          "G4_G_exact_payload_preservation": "PASS",
+          "G4_H_embedded_storage_metadata": "PASS",
+          "G4_I_production_downgrade_rejection": "PASS",
+          "G4_J_integrity_preserved": "PASS",
+          "G4_K_no_guarded_execution": "PASS"
+        }
+      },
+      "runtime_smoke_acceptance": "PASS",
+      "scientific_gates": {
+        "gate_A": "PASS",
+        "gate_B": "PASS",
+        "gate_C": "PASS",
+        "gate_D": "PASS",
+        "gate_E": "PASS"
+      }
+    }
+  },
+  "attempt": "R1",
+  "baseline_commit": "6a0977432674b5df560b7451118fff9197c2afd3",
+  "historical_anchors": {
+    "consolidation_history/acceptance_summary.json": "797cbe56d421ce02f5bee57d3da8ffc8f7a88ccff1b41a2728e3b7265f540f08",
+    "consolidation_history/validation_manifest.json": "8fc4927c8296078530fabe887aacecbfd10840fb629583cbf51aa672e14521df",
+    "finalization/documentation_verification/documentation_verification_acceptance.json": "c94fe447b9741ef49a4d584ec71b0ab1178a16605cdf4325bdce97ed69b27223",
+    "finalization/full_regression/full_regression_acceptance.json": "234a8cc3022a29aac97ddea00716dad1b0123fbd52d1710f4279098d3860c682",
+    "finalization/full_regression/full_regression_manifest.json": "5a8e35c74f33e20472967a9930c8babbdf7d543a4879bb28a6e721c740a3a24e",
+    "finalization/pre_finalization/acceptance_summary.json": "2e7df2c3eb80b6e7637a3def18d1feafcef0f5ce6643c32041eb8f324500f1ac",
+    "finalization/pre_finalization/validation_manifest.json": "42694e80ec79ad026b081e534ad4fed3c79cfcd970f17cee190abb2f96c4758c",
+    "finalization/publication_audit/final_publication_audit_acceptance.json": "83302dd9335dd1c63a58d35db0615ccaf232a0aa9967625f7c364b79333dcd88",
+    "finalization/publication_audit/final_publication_audit_manifest.json": "af5b1acd88d8b42fb59c85e79f894d6127eb05b8e90fc592a79422a1e626d3ea",
+    "finalization/publication_audit/final_publication_plan.json": "c80eaa4447ad3db8437bd6936be32c58ebf67b362eaba5102f7e0d008f698f2e",
+    "finalization/publication_audit/final_publication_protected_inventory.json": "3b808e26aa23d4c60b1040d93851b62b43955dcd270bf98ae270a1a92cf0f0a6",
+    "independent_verification/independent_verification_manifest.json": "6f460e963ccac4b401df1f55339ad5da0a2dc8aa56c22435ba82d51db0ff0cc6",
+    "production_compatibility/production_compatibility_acceptance.json": "03ec4f725e4702354c71e7d75b81a653d047154a6b29936239b4f6050080aaa9",
+    "production_compatibility/production_compatibility_manifest.json": "daf63afa6e3f391c31d3956792e66a2ffcf6ac903d708110c90798295a60dc4e",
+    "regression_acceptance/regression_acceptance_manifest.json": "1d8bee02c95ae5930955cb67c1eab7cbf0d4545c1244c873e1140f9e58e6413f",
+    "scientific_equivalence/scientific_equivalence_manifest.json": "6d1cc0d3d61b734f500665a4c294a9acd6274a8fcc49f1001426a2ee14a9ac88"
+  },
+  "phase": "5.8H.3c.1",
+  "receipt_anchors": {
+    "finalization_publication_acceptance.json": "80d0be3d0f5cbc4ff8921549a3aac2eb0bb994634895d467e65907c532d18d72",
+    "finalization_publication_manifest.json": "c62d4fce88edd74310cd66416a706b8eb7d3b0db22f591d88662ec4adf0802ba",
+    "finalization_publication_protection.json": "627c7b30850ecc2a243aa96ff962713fb4b83424bb58bcace242e23ce0eda227",
+    "published_finalization_inventory.json": "7514fcfa81be1b2b55bd9822b7fe300c9a18098cf3af6d749c01568558aaa1f4"
+  },
+  "recovery": {
+    "acceptance_criteria_relaxed": false,
+    "correction": "Verify exact historical gate mapping rather than integer count",
+    "historical_acceptance_evidence_modified": false,
+    "historical_summary_mappings_verified": 3,
+    "negative_rejection_checks_verified": 4,
+    "original_G4_acceptance_verified": true,
+    "posterior_summaries_verified": 3,
+    "previous_attempt": "5.8H.3c.1",
+    "previous_failure": "Production compatibility acceptance mismatch",
+    "production_comparisons_verified": 6,
+    "production_compatibility_gates_verified": 11
+  },
+  "root_anchors": {
+    "acceptance_summary.json": "d44964cfbf5dafd526e1f7a809456baf6fb89c7cd66b12020ca7f18b698e3a18",
+    "finalization/finalization_acceptance.json": "cc7a86a2aeef3560cbd607b7714a4eb37f51156482bf974a4749b2ece4aa7224",
+    "validation_manifest.json": "c210499ab8f4e32835fe3626d9335a13e7cafdfcbaa29429d337e8d53e8333fd"
+  },
+  "source_anchors": {
+    ".gitignore": "950cd3849e130c63b8e76e4fb952f3367d0bdfc08e3c39ae946b8eb6dbf2c6ef",
+    "README.md": "b4bc6f00cd692dd012ac5c930c773154c7a8894aed5039c6b5b7e6164cbaef6b",
+    "docs/checkpoints.md": "387124ddcea19e27a5d6139d8cb4489080979acd3b444fe59e5aa3581d18c61d",
+    "docs/inference.md": "4620863a93cf32fba220269644a097a068c7fab726b464f65097ac167cc0802b",
+    "docs/validation.md": "62925009344932a1f65ea16498903b0551a3cd47a6aa2b393e20568b1e567265",
+    "notebooks/F1_Pantheon_v2_2_LIVE_PRODUCTION.ipynb": "2be6c9384411cfc96516e60683709cd2b683d3dcd9de4855e2cef2f15106264a",
+    "pyproject.toml": "66dba03a55232e1123d522d47ed9c197b951822e5c9a83c418070abb6932318a",
+    "src/pantheon/inference/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pantheon/inference/checkpoint.py": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+    "src/pantheon/inference/sampling.py": "ed3e5a64cffcb7b3980fc2e6c0a921efb369c28d7c2c1a3577a00cbce87e9085",
+    "src/pantheon/inference/settings.py": "adbb6c1909a613f97632dac3d83e7bd54f41c39e99e6f1aec22928613d6547d9",
+    "src/pantheon/inference/snapshot.py": "181247ac2f277c3097e01305c3402902a5ee4493990785f2a550270537860e3f",
+    "src/pantheon/model/builder.py": "939a348e763345613a3c2a180de4d59afa9b0c0517bb403dce8cbca5752c5b7d",
+    "tests/test_inference_checkpoint.py": "c6f750384316fe2831e0db2cdecd8299480d0f035503d5b824a9ba89472cbe76",
+    "tests/test_inference_snapshot.py": "7ec3a383382133e91fb74002b97ce5fef0778f224bb3248bb8fcce6467e5530b"
+  }
+}

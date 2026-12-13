@@ -1,0 +1,688 @@
+{
+  "inference_import_sites": [
+    {
+      "import": "from pantheon.inference.settings import SamplingConfig",
+      "line": 24,
+      "path": "src/pantheon/inference/checkpoint.py"
+    },
+    {
+      "import": "from pantheon.inference.snapshot import LiveSnapshot, compute_snapshot_hash",
+      "line": 25,
+      "path": "src/pantheon/inference/checkpoint.py"
+    },
+    {
+      "import": "from pantheon.inference.settings import SamplingConfig",
+      "line": 10,
+      "path": "src/pantheon/inference/sampling.py"
+    },
+    {
+      "import": "from pantheon.inference.checkpoint import CHECKPOINT_SCHEMA_VERSION, CheckpointError, CheckpointPaths, REQUIRED_POSTERIOR_VARIABLES, SCALAR_POSTERIOR_VARIABLES, VECTOR_STATE_COUNTS, build_checkpoint_manifest, build_checkpoint_paths, load_checkpoint, save_checkpoint, validate_checkpoint_manifest, validate_posterior",
+      "line": 13,
+      "path": "tests/test_inference_checkpoint.py"
+    },
+    {
+      "import": "from pantheon.inference.settings import SamplingConfig",
+      "line": 27,
+      "path": "tests/test_inference_checkpoint.py"
+    },
+    {
+      "import": "from pantheon.inference.snapshot import LiveSnapshot, build_live_snapshot",
+      "line": 28,
+      "path": "tests/test_inference_checkpoint.py"
+    },
+    {
+      "import": "from pantheon.inference.snapshot import LiveSnapshot, MODERN_TABLE_NAMES, SNAPSHOT_TABLE_NAMES, _update_dataframe_hash, build_live_snapshot, compute_snapshot_hash",
+      "line": 14,
+      "path": "tests/test_inference_snapshot.py"
+    }
+  ],
+  "modules": {
+    "__init__.py": {
+      "assignments": [],
+      "classes": [],
+      "functions": [],
+      "imports": [],
+      "lines": 0,
+      "module_docstring": null,
+      "path": "src/pantheon/inference/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checkpoint.py": {
+      "assignments": [
+        {
+          "line": 32,
+          "source": "CHECKPOINT_SCHEMA_VERSION = 3"
+        },
+        {
+          "line": 33,
+          "source": "_SUPPORTED_CHECKPOINT_SCHEMAS = (1, 2, 3)"
+        },
+        {
+          "line": 34,
+          "source": "_TEXT_MASK_PREFIX = \"__pantheon_text_missing_\""
+        },
+        {
+          "line": 35,
+          "source": "_TEXT_ENCODING_FIELD = \"text_statistic_encoding\""
+        },
+        {
+          "line": 36,
+          "source": "_STORAGE_SCHEMA_ATTR = \"__pantheon_checkpoint_schema\""
+        },
+        {
+          "line": 37,
+          "source": "_STORAGE_ENCODING_ATTR = \"__pantheon_text_encoding\""
+        },
+        {
+          "line": 38,
+          "source": "CHECKPOINT_ENGINE = \"h5netcdf\""
+        },
+        {
+          "line": 40,
+          "source": "SCALAR_POSTERIOR_VARIABLES = (\n    \"sigma_driver_base\",\n    \"sigma_driver_drift\",\n    \"sigma_car\",\n    \"gamma_tenure\",\n    \"sigma_pace_contrast\",\n    \"sigma_pace_level\",\n    \"sigma_q_contrast\",\n    \"sigma_q_level\",\n    \"tau_hist_quali\",\n    \"tau_hist_race\",\n)"
+        },
+        {
+          "line": 53,
+          "source": "VECTOR_STATE_COUNTS = {\n    \"theta_z\": \"drivers\",\n    \"drift_z\": \"driver_transitions\",\n    \"alpha_dy\": \"driver_seasons\",\n    \"car_z\": \"constructor_seasons\",\n    \"car_csy\": \"constructor_seasons\",\n}"
+        },
+        {
+          "line": 61,
+          "source": "REQUIRED_POSTERIOR_VARIABLES = (\n    *SCALAR_POSTERIOR_VARIABLES,\n    *VECTOR_STATE_COUNTS,\n)"
+        },
+        {
+          "line": 66,
+          "source": "LIKELIHOOD_TABLES = {\n    \"pace_contrast\": \"pace_contrast\",\n    \"pace_level\": \"pace_level\",\n    \"q_contrast\": \"q_contrast\",\n    \"q1_level\": \"q1_level\",\n    \"historical_qualifying\": \"hist_quali\",\n    \"historical_race\": \"hist_race\",\n}"
+        }
+      ],
+      "classes": [
+        {
+          "bases": [
+            "RuntimeError"
+          ],
+          "decorators": [],
+          "docstring": "Invalid, incompatible or incomplete posterior checkpoint.",
+          "fields": [],
+          "line_end": 77,
+          "line_start": 76,
+          "methods": [],
+          "name": "CheckpointError",
+          "source": "class CheckpointError(RuntimeError):\n    \"\"\"Invalid, incompatible or incomplete posterior checkpoint.\"\"\""
+        },
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Paths belonging to one checkpoint pair.",
+          "fields": [
+            {
+              "annotation": "Path",
+              "default": null,
+              "name": "trace"
+            },
+            {
+              "annotation": "Path",
+              "default": null,
+              "name": "manifest"
+            }
+          ],
+          "line_end": 101,
+          "line_start": 81,
+          "methods": [
+            {
+              "decorators": [],
+              "docstring": null,
+              "line_end": 101,
+              "line_start": 87,
+              "name": "__post_init__",
+              "signature": "def __post_init__(self) -> None",
+              "source": "def __post_init__(self) -> None:\n        if not isinstance(self.trace, Path):\n            raise TypeError(\"trace must be a Path.\")\n\n        if not isinstance(self.manifest, Path):\n            raise TypeError(\"manifest must be a Path.\")\n\n        if self.trace.suffix != \".nc\":\n            raise ValueError(\"trace must have a .nc suffix.\")\n\n        if self.manifest.suffix != \".json\":\n            raise ValueError(\"manifest must have a .json suffix.\")\n\n        if self.trace.parent != self.manifest.parent:\n            raise ValueError(\"Checkpoint files must share a directory.\")"
+            }
+          ],
+          "name": "CheckpointPaths",
+          "source": "class CheckpointPaths:\n    \"\"\"Paths belonging to one checkpoint pair.\"\"\"\n\n    trace: Path\n    manifest: Path\n\n    def __post_init__(self) -> None:\n        if not isinstance(self.trace, Path):\n            raise TypeError(\"trace must be a Path.\")\n\n        if not isinstance(self.manifest, Path):\n            raise TypeError(\"manifest must be a Path.\")\n\n        if self.trace.suffix != \".nc\":\n            raise ValueError(\"trace must have a .nc suffix.\")\n\n        if self.manifest.suffix != \".json\":\n            raise ValueError(\"manifest must have a .json suffix.\")\n\n        if self.trace.parent != self.manifest.parent:\n            raise ValueError(\"Checkpoint files must share a directory.\")"
+        }
+      ],
+      "functions": [
+        {
+          "decorators": [],
+          "docstring": null,
+          "line_end": 111,
+          "line_start": 104,
+          "name": "_canonical_json",
+          "signature": "def _canonical_json(value) -> str",
+          "source": "def _canonical_json(value) -> str:\n    return json.dumps(\n        value,\n        sort_keys=True,\n        separators=(\",\", \":\"),\n        ensure_ascii=True,\n        allow_nan=False,\n    )"
+        },
+        {
+          "decorators": [],
+          "docstring": null,
+          "line_end": 121,
+          "line_start": 114,
+          "name": "_sha256",
+          "signature": "def _sha256(path: Path) -> str",
+          "source": "def _sha256(path: Path) -> str:\n    digest = hashlib.sha256()\n\n    with path.open(\"rb\") as handle:\n        for chunk in iter(lambda: handle.read(1024 * 1024), b\"\"):\n            digest.update(chunk)\n\n    return digest.hexdigest()"
+        },
+        {
+          "decorators": [],
+          "docstring": null,
+          "line_end": 125,
+          "line_start": 124,
+          "name": "_model_name",
+          "signature": "def _model_name(year: int) -> str",
+          "source": "def _model_name(year: int) -> str:\n    return f\"joint_driver_car_v2_1_1982_{year}_LIVE\""
+        },
+        {
+          "decorators": [],
+          "docstring": null,
+          "line_end": 137,
+          "line_start": 128,
+          "name": "_sampling_metadata",
+          "signature": "def _sampling_metadata(config: SamplingConfig) -> dict",
+          "source": "def _sampling_metadata(config: SamplingConfig) -> dict:\n    return {\n        \"draws\": config.draws,\n        \"tune\": config.tune,\n        \"chains\": config.chains,\n        \"target_accept\": config.target_accept,\n        \"seed\": config.random_seed,\n        \"sampler\": config.sampler,\n        \"backend\": config.backend,\n    }"
+        },
+        {
+          "decorators": [],
+          "docstring": "Exclude progress display from the sampling-run identity.",
+          "line_end": 147,
+          "line_start": 140,
+          "name": "_sampling_identity",
+          "signature": "def _sampling_identity(config: SamplingConfig) -> dict",
+          "source": "def _sampling_identity(config: SamplingConfig) -> dict:\n    \"\"\"Exclude progress display from the sampling-run identity.\"\"\"\n\n    return {\n        **_sampling_metadata(config),\n        \"gradient_backend\": config.gradient_backend,\n        \"cores\": config.cores,\n    }"
+        },
+        {
+          "decorators": [],
+          "docstring": null,
+          "line_end": 160,
+          "line_start": 150,
+          "name": "_run_suffix",
+          "signature": "def _run_suffix(config: SamplingConfig) -> str",
+          "source": "def _run_suffix(config: SamplingConfig) -> str:\n    identity = _sampling_identity(config)\n\n    if identity == _sampling_identity(SamplingConfig()):\n        return \"\"\n\n    digest = hashlib.sha256(\n        _canonical_json(identity).encode(\"utf-8\")\n    ).hexdigest()[:16]\n\n    return f\"_run_{digest}\""
+        },
+        {
+          "decorators": [],
+          "docstring": "Resolve paths without creating directories or files.",
+          "line_end": 198,
+          "line_start": 163,
+          "name": "build_checkpoint_paths",
+          "signature": "def build_checkpoint_paths(snapshot: LiveSnapshot, *, config: SamplingConfig, directory: Path) -> CheckpointPaths",
+          "source": "def build_checkpoint_paths(\n    snapshot: LiveSnapshot,\n    *,\n    config: SamplingConfig,\n    directory: Path,\n) -> CheckpointPaths:\n    \"\"\"Resolve paths without creating directories or files.\"\"\"\n\n    if not isinstance(snapshot, LiveSnapshot):\n        raise TypeError(\"snapshot must be a LiveSnapshot.\")\n\n    if not isinstance(config, SamplingConfig):\n        raise TypeError(\"config must be a SamplingConfig.\")\n\n    if not isinstance(directory, Path):\n        raise TypeError(\"directory must be a Path.\")\n\n    stem = (\n        f\"{_model_name(snapshot.year)}_\"\n        f\"{snapshot.snapshot_tag}\"\n    )\n\n    run_suffix = _run_suffix(config)\n\n    trace_name = (\n        f\"{stem}_{config.sampler}_{config.backend}_\"\n        f\"{config.draws}x{config.tune}_{config.chains}chain\"\n        f\"{run_suffix}.nc\"\n    )\n\n    manifest_name = f\"{stem}{run_suffix}_manifest.json\"\n\n    return CheckpointPaths(\n        trace=directory / trace_name,\n        manifest=directory / manifest_name,\n    )"
+        },
+        {
+          "decorators": [],
+          "docstring": "Record configuration fields other than filesystem paths.\n\nFail explicitly if a new configuration field cannot be represented\nas JSON rather than silently omitting it.",
+          "line_end": 218,
+          "line_start": 201,
+          "name": "_statistical_configuration",
+          "signature": "def _statistical_configuration(cfg: Config) -> dict",
+          "source": "def _statistical_configuration(cfg: Config) -> dict:\n    \"\"\"Record configuration fields other than filesystem paths.\n\n    Fail explicitly if a new configuration field cannot be represented\n    as JSON rather than silently omitting it.\n    \"\"\"\n\n    result = {}\n\n    for field in fields(cfg):\n        value = getattr(cfg, field.name)\n\n        if field.name == \"paths\" or isinstance(value, Path):\n            continue\n\n        result[field.name] = value\n\n    return json.loads(_canonical_json(result))"
+        },
+        {
+          "decorators": [],
+          "docstring": null,
+          "line_end": 245,
+          "line_start": 221,
+          "name": "_dependency_versions",
+          "signature": "def _dependency_versions() -> dict",
+          "source": "def _dependency_versions() -> dict:\n    names = (\n        \"numpy\",\n        \"pandas\",\n        \"scipy\",\n        \"pymc\",\n        \"pytensor\",\n        \"nutpie\",\n        \"jax\",\n        \"jaxlib\",\n        \"arviz\",\n        \"xarray\",\n        \"h5netcdf\",\n        \"h5py\",\n    )\n\n    versions = {}\n\n    for name in names:\n        try:\n            versions[name] = importlib.metadata.version(name)\n        except importlib.metadata.PackageNotFoundError:\n            versions[name] = None\n\n    return versions"
+        },
+        {
+          "decorators": [],
+          "docstring": "Construct a new manifest with legacy-compatible core fields.",
+          "line_end": 310,
+          "line_start": 248,
+          "name": "build_checkpoint_manifest",
+          "signature": "def build_checkpoint_manifest(snapshot: LiveSnapshot, observations: IndexedObservations, index: StateIndex, *, cfg: Config, config: SamplingConfig) -> dict",
+          "source": "def build_checkpoint_manifest(\n    snapshot: LiveSnapshot,\n    observations: IndexedObservations,\n    index: StateIndex,\n    *,\n    cfg: Config,\n    config: SamplingConfig,\n) -> dict:\n    \"\"\"Construct a new manifest with legacy-compatible core fields.\"\"\"\n\n    if not isinstance(snapshot, LiveSnapshot):\n        raise TypeError(\"snapshot must be a LiveSnapshot.\")\n\n    if not isinstance(observations, IndexedObservations):\n        raise TypeError(\"observations must be IndexedObservations.\")\n\n    if not isinstance(index, StateIndex):\n        raise TypeError(\"index must be a StateIndex.\")\n\n    if not isinstance(cfg, Config):\n        raise TypeError(\"cfg must be a Config.\")\n\n    if not isinstance(config, SamplingConfig):\n        raise TypeError(\"config must be a SamplingConfig.\")\n\n    if snapshot.year != cfg.ceiling_year:\n        raise ValueError(\"Snapshot and configuration years disagree.\")\n\n    if compute_snapshot_hash(observations, index) != snapshot.snapshot_hash:\n        raise ValueError(\"Snapshot does not match the supplied model inputs.\")\n\n    year = snapshot.year\n\n    return {\n        \"schema_version\": CHECKPOINT_SCHEMA_VERSION,\n        \"model\": _model_name(year),\n        \"status\": f\"live_partial_{year}\",\n        \"historical_start_year\": 1982,\n        \"modern_start_year\": 1996,\n        \"ceiling_year\": year,\n        f\"completed_{year}_races\": snapshot.completed_races,\n        f\"modelled_{year}_race_ids\": list(snapshot.race_ids),\n        \"latest_completed_round\": snapshot.latest_round,\n        \"snapshot_hash\": snapshot.snapshot_hash,\n        \"snapshot_tag\": snapshot.snapshot_tag,\n        \"familiarity_definition\": \"organisational_memory\",\n        \"familiarity_half_life_missed_gp\": 20,\n        \"sampling\": _sampling_metadata(config),\n        \"sampling_configuration\": asdict(config),\n        \"statistical_configuration\": _statistical_configuration(cfg),\n        \"likelihood_rows\": {\n            label: len(getattr(observations, name))\n            for label, name in LIKELIHOOD_TABLES.items()\n        },\n        \"state_counts\": {\n            \"drivers\": index.n_drivers,\n            \"driver_seasons\": index.n_driver_years,\n            \"constructor_seasons\": index.n_constructor_years,\n        },\n        \"driver_transitions\": index.n_driver_transitions,\n        \"dependency_versions\": _dependency_versions(),\n        \"checkpoint_engine\": CHECKPOINT_ENGINE,\n    }"
+        },
+        {
+          "decorators": [],
+          "docstring": null,
+          "line_end": 317,
+          "line_start": 313,
+          "name": "_positive_integer",
+          "signature": "def _positive_integer(value, label: str) -> int",
+          "source": "def _positive_integer(value, label: str) -> int:\n    if type(value) is not int or value <= 0:\n        raise CheckpointError(f\"{label} must be a positive integer.\")\n\n    return value"
+        },
+        {
+          "decorators": [],
+          "docstring": null,
+          "line_end": 339,
+          "line_start": 320,
+          "name": "_posterior_contract",
+          "signature": "def _posterior_contract(manifest: dict) -> tuple[int, int, dict]",
+          "source": "def _posterior_contract(manifest: dict) -> tuple[int, int, dict]:\n    try:\n        sampling = manifest[\"sampling\"]\n        counts = dict(manifest[\"state_counts\"])\n\n        chains = _positive_integer(sampling[\"chains\"], \"chains\")\n        draws = _positive_integer(sampling[\"draws\"], \"draws\")\n\n        counts[\"driver_transitions\"] = manifest.get(\n            \"driver_transitions\",\n            counts[\"driver_seasons\"] - counts[\"drivers\"],\n        )\n\n        for name in VECTOR_STATE_COUNTS.values():\n            counts[name] = _positive_integer(counts[name], name)\n\n    except (KeyError, TypeError) as exc:\n        raise CheckpointError(\"Invalid posterior manifest contract.\") from exc\n\n    return chains, draws, counts"
+        },
+        {
+          "decorators": [],
+          "docstring": "Validate structural integrity, not convergence.\n\nRequired posterior variables must be finite floating-point arrays.\nOptional sampler statistics are not subjected to a blanket finite\ncheck because some are legitimately undefined without divergences.",
+          "line_end": 446,
+          "line_start": 342,
+          "name": "validate_posterior",
+          "signature": "def validate_posterior(posterior: xr.DataTree, *, manifest: dict) -> None",
+          "source": "def validate_posterior(\n    posterior: xr.DataTree,\n    *,\n    manifest: dict,\n) -> None:\n    \"\"\"Validate structural integrity, not convergence.\n\n    Required posterior variables must be finite floating-point arrays.\n    Optional sampler statistics are not subjected to a blanket finite\n    check because some are legitimately undefined without divergences.\n    \"\"\"\n\n    if not isinstance(posterior, xr.DataTree):\n        raise TypeError(\"posterior must be an xarray.DataTree.\")\n\n    if not isinstance(manifest, dict):\n        raise TypeError(\"manifest must be a dictionary.\")\n\n    chains, draws, counts = _posterior_contract(manifest)\n\n    for group in (\"posterior\", \"sample_stats\"):\n        if group not in posterior.children:\n            raise CheckpointError(f\"Missing {group} group.\")\n\n        dataset = posterior[group].to_dataset()\n\n        if dataset.sizes.get(\"chain\") != chains:\n            raise CheckpointError(f\"{group} chain count mismatch.\")\n\n        if dataset.sizes.get(\"draw\") != draws:\n            raise CheckpointError(f\"{group} draw count mismatch.\")\n\n        for dim in (\"chain\", \"draw\"):\n            if dim in dataset.coords:\n                values = np.asarray(dataset.coords[dim].values)\n\n                if len(np.unique(values)) != len(values):\n                    raise CheckpointError(\n                        f\"{group} contains duplicate {dim} coordinates.\"\n                    )\n\n    samples = posterior[\"posterior\"].to_dataset()\n    stats = posterior[\"sample_stats\"].to_dataset()\n\n    missing = set(REQUIRED_POSTERIOR_VARIABLES) - set(samples.data_vars)\n\n    if missing:\n        raise CheckpointError(\n            f\"Missing posterior variables: {sorted(missing)}\"\n        )\n\n    for name in REQUIRED_POSTERIOR_VARIABLES:\n        variable = samples[name]\n\n        if not {\"chain\", \"draw\"}.issubset(variable.dims):\n            raise CheckpointError(f\"{name} is missing sample dimensions.\")\n\n        state_dims = [\n            dim for dim in variable.dims\n            if dim not in (\"chain\", \"draw\")\n        ]\n\n        if name in SCALAR_POSTERIOR_VARIABLES:\n            if state_dims:\n                raise CheckpointError(\n                    f\"{name} must be scalar per posterior draw.\"\n                )\n\n        else:\n            expected = counts[VECTOR_STATE_COUNTS[name]]\n\n            if len(state_dims) != 1:\n                raise CheckpointError(\n                    f\"{name} must have one state dimension.\"\n                )\n\n            if variable.sizes[state_dims[0]] != expected:\n                raise CheckpointError(f\"{name} state count mismatch.\")\n\n        if not np.issubdtype(variable.dtype, np.floating):\n            raise CheckpointError(f\"{name} must be floating point.\")\n\n        if not np.isfinite(variable.values).all():\n            raise CheckpointError(f\"{name} contains non-finite values.\")\n\n    if \"diverging\" not in stats.data_vars:\n        raise CheckpointError(\"Missing diverging sampler statistic.\")\n\n    diverging = stats[\"diverging\"]\n\n    if set(diverging.dims) != {\"chain\", \"draw\"}:\n        raise CheckpointError(\"Invalid diverging dimensions.\")\n\n    if not np.isin(diverging.values, (0, 1)).all():\n        raise CheckpointError(\"Invalid diverging values.\")\n\n    for dim in (\"chain\", \"draw\"):\n        if dim in samples.coords and dim in stats.coords:\n            if not np.array_equal(\n                samples.coords[dim].values,\n                stats.coords[dim].values,\n            ):\n                raise CheckpointError(\n                    f\"Posterior and sampler {dim} coordinates disagree.\"\n                )"
+        },
+        {
+          "decorators": [],
+          "docstring": null,
+          "line_end": 451,
+          "line_start": 449,
+          "name": "_compare_manifest_value",
+          "signature": "def _compare_manifest_value(actual, expected, label: str) -> None",
+          "source": "def _compare_manifest_value(actual, expected, label: str) -> None:\n    if _canonical_json(actual) != _canonical_json(expected):\n        raise CheckpointError(f\"Manifest mismatch: {label}\")"
+        },
+        {
+          "decorators": [],
+          "docstring": "Compare a stored manifest with the requested model and run.\n\nLegacy compatibility must be explicitly enabled because the old\nformat does not encode all modern provenance fields.",
+          "line_end": 562,
+          "line_start": 454,
+          "name": "validate_checkpoint_manifest",
+          "signature": "def validate_checkpoint_manifest(actual: dict, expected: dict, *, allow_legacy: bool=False) -> None",
+          "source": "def validate_checkpoint_manifest(\n    actual: dict,\n    expected: dict,\n    *,\n    allow_legacy: bool = False,\n) -> None:\n    \"\"\"Compare a stored manifest with the requested model and run.\n\n    Legacy compatibility must be explicitly enabled because the old\n    format does not encode all modern provenance fields.\n    \"\"\"\n\n    if not isinstance(actual, dict) or not isinstance(expected, dict):\n        raise TypeError(\"Manifests must be dictionaries.\")\n\n    if type(allow_legacy) is not bool:\n        raise TypeError(\"allow_legacy must be Boolean.\")\n\n    legacy = \"schema_version\" not in actual\n\n    if legacy and not allow_legacy:\n        raise CheckpointError(\"Legacy checkpoint requires explicit permission.\")\n\n    if not legacy:\n        version = actual[\"schema_version\"]\n\n        if (\n            type(version) is not int\n            or version not in _SUPPORTED_CHECKPOINT_SCHEMAS\n        ):\n            raise CheckpointError(\"Manifest mismatch: schema_version\")\n\n    if \"schema_version\" in expected:\n        version = expected[\"schema_version\"]\n\n        if (\n            type(version) is not int\n            or version not in _SUPPORTED_CHECKPOINT_SCHEMAS\n        ):\n            raise CheckpointError(\n                \"Manifest mismatch: expected schema_version\"\n            )\n\n    year = expected[\"ceiling_year\"]\n\n    core_fields = (\n        \"model\",\n        \"status\",\n        \"historical_start_year\",\n        \"modern_start_year\",\n        \"ceiling_year\",\n        f\"completed_{year}_races\",\n        f\"modelled_{year}_race_ids\",\n        \"latest_completed_round\",\n        \"snapshot_hash\",\n        \"familiarity_definition\",\n        \"familiarity_half_life_missed_gp\",\n        \"sampling\",\n        \"likelihood_rows\",\n        \"state_counts\",\n    )\n\n    required = core_fields\n\n    if not legacy:\n        required += (\n            \"snapshot_tag\",\n            \"statistical_configuration\",\n            \"driver_transitions\",\n            \"checkpoint_engine\",\n        )\n\n    for name in required:\n        if name not in actual or name not in expected:\n            raise CheckpointError(f\"Missing manifest field: {name}\")\n\n        _compare_manifest_value(actual[name], expected[name], name)\n\n    if legacy:\n        requested = expected[\"sampling_configuration\"]\n\n        if requested[\"gradient_backend\"] != \"pytensor\":\n            raise CheckpointError(\n                \"Legacy gradient backend cannot be established.\"\n            )\n\n        if requested[\"cores\"] is not None:\n            raise CheckpointError(\n                \"Legacy explicit core count cannot be established.\"\n            )\n\n    else:\n        if \"sampling_configuration\" not in actual:\n            raise CheckpointError(\"Missing sampling configuration.\")\n\n        actual_config = dict(actual[\"sampling_configuration\"])\n        expected_config = dict(expected[\"sampling_configuration\"])\n\n        actual_config.pop(\"progressbar\", None)\n        expected_config.pop(\"progressbar\", None)\n\n        _compare_manifest_value(\n            actual_config,\n            expected_config,\n            \"sampling_configuration\",\n        )\n\n        if not isinstance(actual.get(\"dependency_versions\"), dict):\n            raise CheckpointError(\"Missing dependency provenance.\")"
+        },
+        {
+          "decorators": [],
+          "docstring": "Encode object-valued textual sampler statistics losslessly.\n\nMissing None and floating-point NaN entries share the canonical\ndecoded representation None. Empty strings remain genuine strings.\n\nReserved mask names cannot be supplied by the caller. Unsupported\nobject contents are rejected rather than silently coerced.",
+          "line_end": 661,
+          "line_start": 565,
+          "name": "_encode_text_statistics",
+          "signature": "def _encode_text_statistics(posterior: xr.DataTree) -> tuple[xr.DataTree, dict]",
+          "source": "def _encode_text_statistics(\n    posterior: xr.DataTree,\n) -> tuple[xr.DataTree, dict]:\n    \"\"\"Encode object-valued textual sampler statistics losslessly.\n\n    Missing None and floating-point NaN entries share the canonical\n    decoded representation None. Empty strings remain genuine strings.\n\n    Reserved mask names cannot be supplied by the caller. Unsupported\n    object contents are rejected rather than silently coerced.\n    \"\"\"\n\n    stats = posterior[\"sample_stats\"].to_dataset()\n\n    for name in stats.variables:\n        if isinstance(name, str) and name.startswith(_TEXT_MASK_PREFIX):\n            raise CheckpointError(\n                f\"Reserved textual encoding variable: {name}\"\n            )\n\n    replacements = {}\n    masks = {}\n    metadata = {}\n\n    for name, variable in stats.data_vars.items():\n        if variable.dtype.kind != \"O\":\n            continue\n\n        if not isinstance(name, str):\n            raise CheckpointError(\n                \"Textual sampler statistic names must be strings.\"\n            )\n\n        values = np.asarray(variable.values)\n\n        missing = np.zeros(values.shape, dtype=bool)\n        strings = []\n\n        for position, value in enumerate(values.flat):\n            if value is None or (\n                isinstance(value, (float, np.floating))\n                and np.isnan(value)\n            ):\n                missing.flat[position] = True\n                strings.append(\"\")\n\n            elif isinstance(value, str):\n                if \"\\x00\" in value:\n                    raise CheckpointError(\n                        f\"Unsupported NUL in textual statistic: {name}\"\n                    )\n\n                try:\n                    value.encode(\"utf-8\")\n                except UnicodeError as exc:\n                    raise CheckpointError(\n                        f\"Invalid Unicode textual statistic: {name}\"\n                    ) from exc\n\n                strings.append(value)\n\n            else:\n                raise CheckpointError(\n                    f\"Unsupported object content in sampler statistic: \"\n                    f\"{name}\"\n                )\n\n        text = np.asarray(\n            strings,\n            dtype=str,\n        ).reshape(values.shape)\n\n        mask_name = f\"{_TEXT_MASK_PREFIX}{len(metadata)}\"\n\n        replacements[name] = xr.Variable(\n            variable.dims,\n            text,\n            attrs=deepcopy(variable.attrs),\n        )\n\n        masks[mask_name] = xr.Variable(\n            variable.dims,\n            missing,\n        )\n\n        metadata[name] = mask_name\n\n    if not metadata:\n        return posterior, {}\n\n    encoded = posterior.copy(deep=False)\n\n    encoded[\"sample_stats\"].dataset = stats.assign(\n        {**replacements, **masks}\n    )\n\n    return encoded, metadata"
+        },
+        {
+          "decorators": [],
+          "docstring": "Validate explicit missing masks and restore textual statistics.",
+          "line_end": 767,
+          "line_start": 664,
+          "name": "_decode_text_statistics",
+          "signature": "def _decode_text_statistics(posterior: xr.DataTree, metadata) -> xr.DataTree",
+          "source": "def _decode_text_statistics(\n    posterior: xr.DataTree,\n    metadata,\n) -> xr.DataTree:\n    \"\"\"Validate explicit missing masks and restore textual statistics.\"\"\"\n\n    if not isinstance(metadata, dict):\n        raise CheckpointError(\"Invalid textual encoding metadata.\")\n\n    stats = posterior[\"sample_stats\"].to_dataset()\n\n    reserved = {\n        name\n        for name in stats.variables\n        if isinstance(name, str)\n        and name.startswith(_TEXT_MASK_PREFIX)\n    }\n\n    declared = set()\n    replacements = {}\n\n    for name, mask_name in metadata.items():\n        if (\n            not isinstance(name, str)\n            or not name\n            or name.startswith(_TEXT_MASK_PREFIX)\n            or not isinstance(mask_name, str)\n            or not mask_name.startswith(_TEXT_MASK_PREFIX)\n            or mask_name in declared\n        ):\n            raise CheckpointError(\n                \"Invalid textual encoding mapping.\"\n            )\n\n        declared.add(mask_name)\n\n        if name not in stats.data_vars:\n            raise CheckpointError(\n                f\"Missing encoded textual statistic: {name}\"\n            )\n\n        if mask_name not in stats.data_vars:\n            raise CheckpointError(\n                f\"Missing textual encoding mask: {mask_name}\"\n            )\n\n        variable = stats[name]\n        mask = stats[mask_name]\n\n        if (\n            variable.dims != mask.dims\n            or variable.shape != mask.shape\n        ):\n            raise CheckpointError(\n                f\"Invalid textual encoding mask dimensions: {name}\"\n            )\n\n        if mask.dtype != np.dtype(bool):\n            raise CheckpointError(\n                f\"Invalid textual encoding mask dtype: {name}\"\n            )\n\n        if variable.dtype.kind not in (\"U\", \"O\"):\n            raise CheckpointError(\n                f\"Invalid encoded textual statistic dtype: {name}\"\n            )\n\n        values = np.asarray(variable.values)\n        missing = np.asarray(mask.values)\n\n        if not all(\n            isinstance(value, str)\n            for value in values.flat\n        ):\n            raise CheckpointError(\n                f\"Invalid encoded textual statistic values: {name}\"\n            )\n\n        if np.any(values[missing] != \"\"):\n            raise CheckpointError(\n                f\"Invalid missing textual payload: {name}\"\n            )\n\n        restored = values.astype(object)\n        restored[missing] = None\n\n        replacements[name] = xr.Variable(\n            variable.dims,\n            restored,\n            attrs=deepcopy(variable.attrs),\n        )\n\n    if declared != reserved:\n        raise CheckpointError(\n            \"Unreferenced or undeclared textual encoding mask.\"\n        )\n\n    if metadata:\n        posterior[\"sample_stats\"].dataset = (\n            stats.drop_vars(list(declared))\n            .assign(replacements)\n        )\n\n    return posterior"
+        },
+        {
+          "decorators": [],
+          "docstring": "Return the sampler-statistics dataset required by storage formats.",
+          "line_end": 776,
+          "line_start": 770,
+          "name": "_storage_group",
+          "signature": "def _storage_group(posterior: xr.DataTree) -> xr.Dataset",
+          "source": "def _storage_group(posterior: xr.DataTree) -> xr.Dataset:\n    \"\"\"Return the sampler-statistics dataset required by storage formats.\"\"\"\n\n    if \"sample_stats\" not in posterior.children:\n        raise CheckpointError(\"Missing sample_stats group.\")\n\n    return posterior[\"sample_stats\"].to_dataset()"
+        },
+        {
+          "decorators": [],
+          "docstring": "Identify variables reserved for explicit text missing masks.",
+          "line_end": 787,
+          "line_start": 779,
+          "name": "_reserved_text_masks",
+          "signature": "def _reserved_text_masks(stats: xr.Dataset) -> set",
+          "source": "def _reserved_text_masks(stats: xr.Dataset) -> set:\n    \"\"\"Identify variables reserved for explicit text missing masks.\"\"\"\n\n    return {\n        name\n        for name in stats.variables\n        if isinstance(name, str)\n        and name.startswith(_TEXT_MASK_PREFIX)\n    }"
+        },
+        {
+          "decorators": [],
+          "docstring": "Construct schema-3 storage without mutating caller-owned data.",
+          "line_end": 818,
+          "line_start": 790,
+          "name": "_encode_checkpoint_storage",
+          "signature": "def _encode_checkpoint_storage(posterior: xr.DataTree) -> tuple[xr.DataTree, dict]",
+          "source": "def _encode_checkpoint_storage(\n    posterior: xr.DataTree,\n) -> tuple[xr.DataTree, dict]:\n    \"\"\"Construct schema-3 storage without mutating caller-owned data.\"\"\"\n\n    stats = _storage_group(posterior)\n\n    for name in (_STORAGE_SCHEMA_ATTR, _STORAGE_ENCODING_ATTR):\n        if name in stats.attrs:\n            raise CheckpointError(\n                f\"Reserved checkpoint storage attribute: {name}\"\n            )\n\n    encoded, metadata = _encode_text_statistics(posterior)\n\n    # The existing text encoder returns the original tree when there\n    # are no object-valued textual statistics. Always copy before\n    # adding storage attributes, including in the numeric-only case.\n    encoded = encoded.copy(deep=False)\n\n    stats = _storage_group(encoded)\n\n    attrs = deepcopy(dict(stats.attrs))\n    attrs[_STORAGE_SCHEMA_ATTR] = CHECKPOINT_SCHEMA_VERSION\n    attrs[_STORAGE_ENCODING_ATTR] = _canonical_json(metadata)\n\n    encoded[\"sample_stats\"].dataset = stats.assign_attrs(attrs)\n\n    return encoded, metadata"
+        },
+        {
+          "decorators": [],
+          "docstring": "Reject detectable inconsistencies between trace and manifest.",
+          "line_end": 920,
+          "line_start": 821,
+          "name": "_validate_storage_schema",
+          "signature": "def _validate_storage_schema(posterior: xr.DataTree, manifest: dict) -> None",
+          "source": "def _validate_storage_schema(\n    posterior: xr.DataTree,\n    manifest: dict,\n) -> None:\n    \"\"\"Reject detectable inconsistencies between trace and manifest.\"\"\"\n\n    stats = _storage_group(posterior)\n\n    version = manifest.get(\"schema_version\")\n\n    has_schema = _STORAGE_SCHEMA_ATTR in stats.attrs\n    has_encoding = _STORAGE_ENCODING_ATTR in stats.attrs\n\n    masks = _reserved_text_masks(stats)\n\n    if version != 3:\n        if has_schema or has_encoding:\n            raise CheckpointError(\n                \"Checkpoint storage schema mismatch: \"\n                \"schema-3 attributes in an older checkpoint.\"\n            )\n\n        if version in (None, 1):\n            if masks:\n                raise CheckpointError(\n                    \"Checkpoint storage schema mismatch: \"\n                    \"text encoding masks in an older checkpoint.\"\n                )\n\n            if _TEXT_ENCODING_FIELD in manifest:\n                raise CheckpointError(\n                    \"Checkpoint storage schema mismatch: \"\n                    \"text encoding metadata in an older manifest.\"\n                )\n\n        return\n\n    if not has_schema or not has_encoding:\n        raise CheckpointError(\n            \"Missing schema-3 checkpoint storage attributes.\"\n        )\n\n    stored_version = stats.attrs[_STORAGE_SCHEMA_ATTR]\n\n    # NetCDF integer attributes may be returned as NumPy integers.\n    if (\n        isinstance(stored_version, (bool, np.bool_))\n        or not isinstance(stored_version, (int, np.integer))\n        or int(stored_version) != 3\n    ):\n        raise CheckpointError(\n            \"Invalid embedded checkpoint storage schema.\"\n        )\n\n    stored_encoding = stats.attrs[_STORAGE_ENCODING_ATTR]\n\n    if not isinstance(stored_encoding, str):\n        raise CheckpointError(\n            \"Invalid embedded textual encoding metadata.\"\n        )\n\n    try:\n        embedded = json.loads(stored_encoding)\n\n        if not isinstance(embedded, dict):\n            raise ValueError(\"Expected a JSON object.\")\n\n        canonical = _canonical_json(embedded)\n\n    except (TypeError, ValueError) as exc:\n        raise CheckpointError(\n            \"Invalid embedded textual encoding metadata.\"\n        ) from exc\n\n    # The writer always produces canonical JSON. This also rejects\n    # duplicate JSON keys and noncanonical embedded representations.\n    if stored_encoding != canonical:\n        raise CheckpointError(\n            \"Noncanonical embedded textual encoding metadata.\"\n        )\n\n    external = manifest.get(_TEXT_ENCODING_FIELD)\n\n    if not isinstance(external, dict):\n        raise CheckpointError(\n            \"Invalid textual encoding metadata.\"\n        )\n\n    try:\n        external_canonical = _canonical_json(external)\n\n    except (TypeError, ValueError) as exc:\n        raise CheckpointError(\n            \"Invalid textual encoding metadata.\"\n        ) from exc\n\n    if canonical != external_canonical:\n        raise CheckpointError(\n            \"Embedded and manifest textual encoding metadata disagree.\"\n        )"
+        },
+        {
+          "decorators": [],
+          "docstring": "Validate storage and restore the caller-facing representation.",
+          "line_end": 955,
+          "line_start": 923,
+          "name": "_decode_checkpoint_storage",
+          "signature": "def _decode_checkpoint_storage(posterior: xr.DataTree, manifest: dict) -> xr.DataTree",
+          "source": "def _decode_checkpoint_storage(\n    posterior: xr.DataTree,\n    manifest: dict,\n) -> xr.DataTree:\n    \"\"\"Validate storage and restore the caller-facing representation.\"\"\"\n\n    _validate_storage_schema(posterior, manifest)\n\n    version = manifest.get(\"schema_version\")\n\n    if version in (2, 3):\n        _decode_text_statistics(\n            posterior,\n            manifest.get(_TEXT_ENCODING_FIELD),\n        )\n\n    if version == 3:\n        stats = _storage_group(posterior)\n\n        attrs = deepcopy(dict(stats.attrs))\n\n        del attrs[_STORAGE_SCHEMA_ATTR]\n        del attrs[_STORAGE_ENCODING_ATTR]\n\n        # assign_attrs merges attributes rather than removing them.\n        # Assign a replacement attribute dictionary to a separate\n        # dataset instead.\n        restored = stats.copy(deep=False)\n        restored.attrs = attrs\n\n        posterior[\"sample_stats\"].dataset = restored\n\n    return posterior"
+        },
+        {
+          "decorators": [],
+          "docstring": null,
+          "line_end": 961,
+          "line_start": 958,
+          "name": "_require_absent",
+          "signature": "def _require_absent(paths: CheckpointPaths) -> None",
+          "source": "def _require_absent(paths: CheckpointPaths) -> None:\n    for path in (paths.trace, paths.manifest):\n        if os.path.lexists(path):\n            raise FileExistsError(f\"Checkpoint path already exists: {path}\")"
+        },
+        {
+          "decorators": [],
+          "docstring": null,
+          "line_end": 975,
+          "line_start": 964,
+          "name": "_read_manifest",
+          "signature": "def _read_manifest(path: Path) -> dict",
+          "source": "def _read_manifest(path: Path) -> dict:\n    try:\n        with path.open(encoding=\"utf-8\") as handle:\n            manifest = json.load(handle)\n\n    except (OSError, ValueError) as exc:\n        raise CheckpointError(f\"Cannot read manifest: {path}\") from exc\n\n    if not isinstance(manifest, dict):\n        raise CheckpointError(\"Manifest must contain a JSON object.\")\n\n    return manifest"
+        },
+        {
+          "decorators": [],
+          "docstring": "Persist a validated posterior without replacing existing files.\n\nSchema-3 storage binds the schema and textual encoding mapping\nto the checksummed trace. Object-valued textual sampler statistics\nuse explicit missing masks. The caller-owned posterior is not modified.\n\nTemporary files are created in the destination directory. Hard-link\npublication provides no-clobber semantics on supported filesystems.\n\nThe manifest is published last. A crash between publication steps\nmay leave an incomplete pair, which the loader rejects.",
+          "line_end": 1093,
+          "line_start": 978,
+          "name": "save_checkpoint",
+          "signature": "def save_checkpoint(posterior: xr.DataTree, paths: CheckpointPaths, *, manifest: dict, sampling_wall_minutes: float | None=None) -> dict",
+          "source": "def save_checkpoint(\n    posterior: xr.DataTree,\n    paths: CheckpointPaths,\n    *,\n    manifest: dict,\n    sampling_wall_minutes: float | None = None,\n) -> dict:\n    \"\"\"Persist a validated posterior without replacing existing files.\n\n    Schema-3 storage binds the schema and textual encoding mapping\n    to the checksummed trace. Object-valued textual sampler statistics\n    use explicit missing masks. The caller-owned posterior is not modified.\n\n    Temporary files are created in the destination directory. Hard-link\n    publication provides no-clobber semantics on supported filesystems.\n\n    The manifest is published last. A crash between publication steps\n    may leave an incomplete pair, which the loader rejects.\n    \"\"\"\n\n    if not isinstance(paths, CheckpointPaths):\n        raise TypeError(\"paths must be CheckpointPaths.\")\n\n    if not isinstance(manifest, dict):\n        raise TypeError(\"manifest must be a dictionary.\")\n\n    version = manifest.get(\"schema_version\")\n\n    if (\n        type(version) is not int\n        or version != CHECKPOINT_SCHEMA_VERSION\n    ):\n        raise CheckpointError(\"Saving requires the current manifest schema.\")\n\n    validate_checkpoint_manifest(manifest, manifest)\n    validate_posterior(posterior, manifest=manifest)\n\n    if sampling_wall_minutes is not None:\n        if (\n            type(sampling_wall_minutes) not in (int, float)\n            or not math.isfinite(sampling_wall_minutes)\n            or sampling_wall_minutes < 0\n        ):\n            raise ValueError(\"Invalid sampling wall time.\")\n\n    _require_absent(paths)\n\n    if _TEXT_ENCODING_FIELD in manifest:\n        raise CheckpointError(\n            \"Textual encoding metadata is reserved for checkpoint saving.\"\n        )\n\n    encoded, text_metadata = _encode_checkpoint_storage(posterior)\n\n    saved = deepcopy(manifest)\n    saved[_TEXT_ENCODING_FIELD] = text_metadata\n\n    if sampling_wall_minutes is not None:\n        saved[\"sampling_wall_minutes\"] = float(sampling_wall_minutes)\n\n    paths.trace.parent.mkdir(parents=True, exist_ok=True)\n\n    with tempfile.TemporaryDirectory(\n        prefix=\".pantheon-checkpoint-\",\n        dir=paths.trace.parent,\n    ) as directory:\n        temporary = Path(directory)\n        trace = temporary / \"posterior.nc\"\n        manifest_path = temporary / \"manifest.json\"\n\n        encoded.to_netcdf(\n            trace,\n            engine=CHECKPOINT_ENGINE,\n            mode=\"w\",\n        )\n\n        with trace.open(\"rb+\") as handle:\n            os.fsync(handle.fileno())\n\n        saved[\"posterior_file\"] = {\n            \"name\": paths.trace.name,\n            \"bytes\": trace.stat().st_size,\n            \"sha256\": _sha256(trace),\n        }\n\n        with manifest_path.open(\n            \"x\", encoding=\"utf-8\", newline=\"\\n\"\n        ) as handle:\n            json.dump(\n                saved,\n                handle,\n                indent=2,\n                ensure_ascii=False,\n                allow_nan=False,\n            )\n            handle.write(\"\\n\")\n            handle.flush()\n            os.fsync(handle.fileno())\n\n        _require_absent(paths)\n\n        trace_published = False\n\n        try:\n            os.link(trace, paths.trace)\n            trace_published = True\n\n            os.link(manifest_path, paths.manifest)\n\n        except BaseException:\n            if trace_published:\n                paths.trace.unlink()\n\n            raise\n\n    return saved"
+        },
+        {
+          "decorators": [],
+          "docstring": "Load a complete compatible checkpoint into memory.\n\nFile handles are closed before returning. Schema-2 and schema-3\ntextual statistics are restored to object arrays with canonical None\nentries. Schema-3 embedded storage metadata is validated and removed.\nSchema-1 checkpoints retain their stored representation.\n\nLegacy checkpoints require explicit permission and have weaker\nprovenance guarantees.",
+          "line_end": 1163,
+          "line_start": 1096,
+          "name": "load_checkpoint",
+          "signature": "def load_checkpoint(paths: CheckpointPaths, *, expected_manifest: dict, allow_legacy: bool=False) -> tuple[xr.DataTree, dict]",
+          "source": "def load_checkpoint(\n    paths: CheckpointPaths,\n    *,\n    expected_manifest: dict,\n    allow_legacy: bool = False,\n) -> tuple[xr.DataTree, dict]:\n    \"\"\"Load a complete compatible checkpoint into memory.\n\n    File handles are closed before returning. Schema-2 and schema-3\n    textual statistics are restored to object arrays with canonical None\n    entries. Schema-3 embedded storage metadata is validated and removed.\n    Schema-1 checkpoints retain their stored representation.\n\n    Legacy checkpoints require explicit permission and have weaker\n    provenance guarantees.\n    \"\"\"\n\n    if not isinstance(paths, CheckpointPaths):\n        raise TypeError(\"paths must be CheckpointPaths.\")\n\n    trace_exists = paths.trace.is_file()\n    manifest_exists = paths.manifest.is_file()\n\n    if not trace_exists and not manifest_exists:\n        raise FileNotFoundError(f\"No checkpoint found: {paths.trace}\")\n\n    if trace_exists != manifest_exists:\n        raise CheckpointError(\"Incomplete checkpoint pair.\")\n\n    manifest = _read_manifest(paths.manifest)\n\n    validate_checkpoint_manifest(\n        manifest,\n        expected_manifest,\n        allow_legacy=allow_legacy,\n    )\n\n    legacy = \"schema_version\" not in manifest\n\n    if not legacy:\n        metadata = manifest.get(\"posterior_file\")\n\n        if not isinstance(metadata, dict):\n            raise CheckpointError(\"Missing posterior file metadata.\")\n\n        if metadata.get(\"name\") != paths.trace.name:\n            raise CheckpointError(\"Posterior filename mismatch.\")\n\n        if metadata.get(\"bytes\") != paths.trace.stat().st_size:\n            raise CheckpointError(\"Posterior file size mismatch.\")\n\n        if metadata.get(\"sha256\") != _sha256(paths.trace):\n            raise CheckpointError(\"Posterior checksum mismatch.\")\n\n    with xr.open_datatree(\n        paths.trace,\n        engine=CHECKPOINT_ENGINE,\n    ) as posterior:\n        posterior.load()\n\n        _decode_checkpoint_storage(posterior, manifest)\n\n        validate_posterior(\n            posterior,\n            manifest=expected_manifest,\n        )\n\n    return posterior, manifest"
+        }
+      ],
+      "imports": [
+        "from copy import deepcopy",
+        "from dataclasses import asdict, dataclass, fields",
+        "import hashlib",
+        "import importlib.metadata",
+        "import json",
+        "import math",
+        "import os",
+        "from pathlib import Path",
+        "import tempfile",
+        "import numpy as np",
+        "import xarray as xr",
+        "from pantheon.config import Config",
+        "from pantheon.inference.settings import SamplingConfig",
+        "from pantheon.inference.snapshot import LiveSnapshot, compute_snapshot_hash",
+        "from pantheon.model.indexing import IndexedObservations, StateIndex"
+      ],
+      "lines": 1163,
+      "module_docstring": "Explicit persistence of live Pantheon posterior checkpoints.\n\nSnapshot identity preserves the original notebook convention.\nNew manifests additionally record statistical and sampling provenance\nand a checksum of the serialized posterior.\n\nSaving and loading never initiate sampling.",
+      "path": "src/pantheon/inference/checkpoint.py",
+      "sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef"
+    },
+    "sampling.py": {
+      "assignments": [],
+      "classes": [],
+      "functions": [
+        {
+          "decorators": [],
+          "docstring": "Sample an explicitly supplied model using validated settings.\n\nParameters\n----------\nmodel\n    Constructed PyMC model containing free random variables.\nconfig\n    Immutable sampling configuration for the supported\n    Nutpie/JAX inference pathway.\n\nReturns\n-------\nxarray.DataTree\n    Posterior sampling result returned directly by PyMC.\n\nNotes\n-----\nThe model is passed explicitly to PyMC. No ambient model context\nis required. This function does not construct a model, manage\ncheckpoints, retry failed sampling or select a fallback backend.\n\nBackend exceptions propagate to the caller. Structural posterior\nvalidation and convergence diagnostics are performed separately.",
+          "line_end": 62,
+          "line_start": 13,
+          "name": "sample_posterior",
+          "signature": "def sample_posterior(model: pm.Model, *, config: SamplingConfig) -> xr.DataTree",
+          "source": "def sample_posterior(\n    model: pm.Model,\n    *,\n    config: SamplingConfig,\n) -> xr.DataTree:\n    \"\"\"Sample an explicitly supplied model using validated settings.\n\n    Parameters\n    ----------\n    model\n        Constructed PyMC model containing free random variables.\n    config\n        Immutable sampling configuration for the supported\n        Nutpie/JAX inference pathway.\n\n    Returns\n    -------\n    xarray.DataTree\n        Posterior sampling result returned directly by PyMC.\n\n    Notes\n    -----\n    The model is passed explicitly to PyMC. No ambient model context\n    is required. This function does not construct a model, manage\n    checkpoints, retry failed sampling or select a fallback backend.\n\n    Backend exceptions propagate to the caller. Structural posterior\n    validation and convergence diagnostics are performed separately.\n    \"\"\"\n\n    if not isinstance(model, pm.Model):\n        raise TypeError(\"model must be a PyMC Model.\")\n\n    if not isinstance(config, SamplingConfig):\n        raise TypeError(\"config must be a SamplingConfig.\")\n\n    if not model.free_RVs:\n        raise ValueError(\"model must contain free random variables.\")\n\n    posterior = pm.sample(\n        model=model,\n        **config.to_sample_kwargs(),\n    )\n\n    if not isinstance(posterior, xr.DataTree):\n        raise TypeError(\n            \"PyMC sampling must return an xarray.DataTree.\"\n        )\n\n    return posterior"
+        }
+      ],
+      "imports": [
+        "import pymc as pm",
+        "import xarray as xr",
+        "from pantheon.inference.settings import SamplingConfig"
+      ],
+      "lines": 62,
+      "module_docstring": "Posterior sampling through the supported PyMC/Nutpie interface.\n\nThis module performs inference only. Checkpoint management, posterior\nvalidation and convergence diagnostics are separate responsibilities.",
+      "path": "src/pantheon/inference/sampling.py",
+      "sha256": "ed3e5a64cffcb7b3980fc2e6c0a921efb369c28d7c2c1a3577a00cbce87e9085"
+    },
+    "settings.py": {
+      "assignments": [],
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Settings for the supported Nutpie/JAX inference pathway.\n\nDefaults reproduce the intended production sampling configuration.\nDraws and tuning iterations are specified per chain.\n\nThe JAX compilation backend is distinct from the PyTensor gradient\nbackend. Alternative sampler or backend combinations are not yet\nsupported by this interface.\n\nA configuration can be constructed without importing PyMC, compiling\na model, initializing a numerical backend or performing sampling.",
+          "fields": [
+            {
+              "annotation": "int",
+              "default": "1000",
+              "name": "draws"
+            },
+            {
+              "annotation": "int",
+              "default": "1000",
+              "name": "tune"
+            },
+            {
+              "annotation": "int",
+              "default": "4",
+              "name": "chains"
+            },
+            {
+              "annotation": "int",
+              "default": "42",
+              "name": "random_seed"
+            },
+            {
+              "annotation": "float",
+              "default": "0.92",
+              "name": "target_accept"
+            },
+            {
+              "annotation": "str",
+              "default": "'nutpie'",
+              "name": "sampler"
+            },
+            {
+              "annotation": "str",
+              "default": "'jax'",
+              "name": "backend"
+            },
+            {
+              "annotation": "str",
+              "default": "'pytensor'",
+              "name": "gradient_backend"
+            },
+            {
+              "annotation": "int | None",
+              "default": "None",
+              "name": "cores"
+            },
+            {
+              "annotation": "bool",
+              "default": "True",
+              "name": "progressbar"
+            }
+          ],
+          "line_end": 142,
+          "line_start": 47,
+          "methods": [
+            {
+              "decorators": [],
+              "docstring": "Validate sampling settings at construction time.",
+              "line_end": 112,
+              "line_start": 74,
+              "name": "__post_init__",
+              "signature": "def __post_init__(self) -> None",
+              "source": "def __post_init__(self) -> None:\n        \"\"\"Validate sampling settings at construction time.\"\"\"\n\n        _validate_integer(\"draws\", self.draws, minimum=1)\n        _validate_integer(\"tune\", self.tune, minimum=1)\n        _validate_integer(\"chains\", self.chains, minimum=1)\n\n        _validate_integer(\n            \"random_seed\",\n            self.random_seed,\n            minimum=0,\n            maximum=2**32 - 1,\n        )\n\n        if type(self.target_accept) not in (int, float):\n            raise TypeError(\"target_accept must be a real number.\")\n\n        if not 0 < self.target_accept < 1:\n            raise ValueError(\n                \"target_accept must be strictly between zero and one.\"\n            )\n\n        if not math.isfinite(self.target_accept):\n            raise ValueError(\"target_accept must be finite.\")\n\n        _validate_choice(\"sampler\", self.sampler, \"nutpie\")\n        _validate_choice(\"backend\", self.backend, \"jax\")\n\n        _validate_choice(\n            \"gradient_backend\",\n            self.gradient_backend,\n            \"pytensor\",\n        )\n\n        if self.cores is not None:\n            _validate_integer(\"cores\", self.cores, minimum=1)\n\n        if type(self.progressbar) is not bool:\n            raise TypeError(\"progressbar must be a Boolean.\")"
+            },
+            {
+              "decorators": [],
+              "docstring": "Return fresh keyword arguments for the supported PyMC API.\n\nThe caller supplies the model explicitly. Compiler options and\nsampler options are kept separate, and warmup draws are excluded\nfrom the returned posterior.\n\nThis method does not construct, compile or sample a model.\nEach invocation returns independent dictionaries.",
+              "line_end": 142,
+              "line_start": 114,
+              "name": "to_sample_kwargs",
+              "signature": "def to_sample_kwargs(self) -> dict",
+              "source": "def to_sample_kwargs(self) -> dict:\n        \"\"\"Return fresh keyword arguments for the supported PyMC API.\n\n        The caller supplies the model explicitly. Compiler options and\n        sampler options are kept separate, and warmup draws are excluded\n        from the returned posterior.\n\n        This method does not construct, compile or sample a model.\n        Each invocation returns independent dictionaries.\n        \"\"\"\n\n        return {\n            \"draws\": self.draws,\n            \"tune\": self.tune,\n            \"chains\": self.chains,\n            \"cores\": self.cores,\n            \"random_seed\": self.random_seed,\n            \"progressbar\": self.progressbar,\n            \"nuts_sampler\": self.sampler,\n            \"return_inferencedata\": True,\n            \"discard_tuned_samples\": True,\n            \"compile_kwargs\": {\n                \"backend\": self.backend,\n                \"gradient_backend\": self.gradient_backend,\n            },\n            \"nuts\": {\n                \"target_accept\": self.target_accept,\n            },\n        }"
+            }
+          ],
+          "name": "SamplingConfig",
+          "source": "class SamplingConfig:\n    \"\"\"Settings for the supported Nutpie/JAX inference pathway.\n\n    Defaults reproduce the intended production sampling configuration.\n    Draws and tuning iterations are specified per chain.\n\n    The JAX compilation backend is distinct from the PyTensor gradient\n    backend. Alternative sampler or backend combinations are not yet\n    supported by this interface.\n\n    A configuration can be constructed without importing PyMC, compiling\n    a model, initializing a numerical backend or performing sampling.\n    \"\"\"\n\n    draws: int = 1000\n    tune: int = 1000\n    chains: int = 4\n    random_seed: int = 42\n    target_accept: float = 0.92\n\n    sampler: str = \"nutpie\"\n    backend: str = \"jax\"\n    gradient_backend: str = \"pytensor\"\n\n    cores: int | None = None\n    progressbar: bool = True\n\n    def __post_init__(self) -> None:\n        \"\"\"Validate sampling settings at construction time.\"\"\"\n\n        _validate_integer(\"draws\", self.draws, minimum=1)\n        _validate_integer(\"tune\", self.tune, minimum=1)\n        _validate_integer(\"chains\", self.chains, minimum=1)\n\n        _validate_integer(\n            \"random_seed\",\n            self.random_seed,\n            minimum=0,\n            maximum=2**32 - 1,\n        )\n\n        if type(self.target_accept) not in (int, float):\n            raise TypeError(\"target_accept must be a real number.\")\n\n        if not 0 < self.target_accept < 1:\n            raise ValueError(\n                \"target_accept must be strictly between zero and one.\"\n            )\n\n        if not math.isfinite(self.target_accept):\n            raise ValueError(\"target_accept must be finite.\")\n\n        _validate_choice(\"sampler\", self.sampler, \"nutpie\")\n        _validate_choice(\"backend\", self.backend, \"jax\")\n\n        _validate_choice(\n            \"gradient_backend\",\n            self.gradient_backend,\n            \"pytensor\",\n        )\n\n        if self.cores is not None:\n            _validate_integer(\"cores\", self.cores, minimum=1)\n\n        if type(self.progressbar) is not bool:\n            raise TypeError(\"progressbar must be a Boolean.\")\n\n    def to_sample_kwargs(self) -> dict:\n        \"\"\"Return fresh keyword arguments for the supported PyMC API.\n\n        The caller supplies the model explicitly. Compiler options and\n        sampler options are kept separate, and warmup draws are excluded\n        from the returned posterior.\n\n        This method does not construct, compile or sample a model.\n        Each invocation returns independent dictionaries.\n        \"\"\"\n\n        return {\n            \"draws\": self.draws,\n            \"tune\": self.tune,\n            \"chains\": self.chains,\n            \"cores\": self.cores,\n            \"random_seed\": self.random_seed,\n            \"progressbar\": self.progressbar,\n            \"nuts_sampler\": self.sampler,\n            \"return_inferencedata\": True,\n            \"discard_tuned_samples\": True,\n            \"compile_kwargs\": {\n                \"backend\": self.backend,\n                \"gradient_backend\": self.gradient_backend,\n            },\n            \"nuts\": {\n                \"target_accept\": self.target_accept,\n            },\n        }"
+        }
+      ],
+      "functions": [
+        {
+          "decorators": [],
+          "docstring": "Validate a built-in integer without accepting Boolean values.",
+          "line_end": 27,
+          "line_start": 11,
+          "name": "_validate_integer",
+          "signature": "def _validate_integer(name: str, value: int, *, minimum: int, maximum: int | None=None) -> None",
+          "source": "def _validate_integer(\n    name: str,\n    value: int,\n    *,\n    minimum: int,\n    maximum: int | None = None,\n) -> None:\n    \"\"\"Validate a built-in integer without accepting Boolean values.\"\"\"\n\n    if type(value) is not int:\n        raise TypeError(f\"{name} must be an integer.\")\n\n    if value < minimum:\n        raise ValueError(f\"{name} must be at least {minimum}.\")\n\n    if maximum is not None and value > maximum:\n        raise ValueError(f\"{name} must be at most {maximum}.\")"
+        },
+        {
+          "decorators": [],
+          "docstring": "Require the currently supported inference implementation.",
+          "line_end": 43,
+          "line_start": 30,
+          "name": "_validate_choice",
+          "signature": "def _validate_choice(name: str, value: str, expected: str) -> None",
+          "source": "def _validate_choice(\n    name: str,\n    value: str,\n    expected: str,\n) -> None:\n    \"\"\"Require the currently supported inference implementation.\"\"\"\n\n    if type(value) is not str:\n        raise TypeError(f\"{name} must be a string.\")\n\n    if value != expected:\n        raise ValueError(\n            f\"{name} must be {expected!r}; received {value!r}.\"\n        )"
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "import math"
+      ],
+      "lines": 142,
+      "module_docstring": "Immutable configuration for Pantheon posterior inference.\n\nSampling settings are independent of the statistical model configuration.\nThis module does not import or initialize numerical inference backends.",
+      "path": "src/pantheon/inference/settings.py",
+      "sha256": "adbb6c1909a613f97632dac3d83e7bd54f41c39e99e6f1aec22928613d6547d9"
+    },
+    "snapshot.py": {
+      "assignments": [
+        {
+          "line": 28,
+          "source": "MODERN_TABLE_NAMES = (\n    \"pace_contrast\",\n    \"pace_level\",\n    \"q_contrast\",\n    \"q1_level\",\n)"
+        },
+        {
+          "line": 35,
+          "source": "SNAPSHOT_TABLE_NAMES = (\n    *MODERN_TABLE_NAMES,\n    \"hist_quali\",\n    \"hist_race\",\n)"
+        }
+      ],
+      "classes": [
+        {
+          "bases": [],
+          "decorators": [
+            "dataclass(frozen=True)"
+          ],
+          "docstring": "Immutable identity of a modelled live-season snapshot.",
+          "fields": [
+            {
+              "annotation": "int",
+              "default": null,
+              "name": "year"
+            },
+            {
+              "annotation": "tuple[int, ...]",
+              "default": null,
+              "name": "race_ids"
+            },
+            {
+              "annotation": "int",
+              "default": null,
+              "name": "latest_round"
+            },
+            {
+              "annotation": "str",
+              "default": null,
+              "name": "snapshot_hash"
+            }
+          ],
+          "line_end": 99,
+          "line_start": 43,
+          "methods": [
+            {
+              "decorators": [],
+              "docstring": null,
+              "line_end": 87,
+              "line_start": 51,
+              "name": "__post_init__",
+              "signature": "def __post_init__(self) -> None",
+              "source": "def __post_init__(self) -> None:\n        if type(self.year) is not int:\n            raise TypeError(\"year must be an integer.\")\n\n        if self.year <= HISTORICAL_END_YEAR:\n            raise ValueError(\"year must follow historical coverage.\")\n\n        if type(self.race_ids) is not tuple:\n            raise TypeError(\"race_ids must be a tuple.\")\n\n        if not self.race_ids:\n            raise ValueError(\"race_ids must not be empty.\")\n\n        if any(type(value) is not int for value in self.race_ids):\n            raise TypeError(\"race_ids must contain integers.\")\n\n        if any(value <= 0 for value in self.race_ids):\n            raise ValueError(\"race_ids must be positive.\")\n\n        if tuple(sorted(set(self.race_ids))) != self.race_ids:\n            raise ValueError(\"race_ids must be sorted and unique.\")\n\n        if type(self.latest_round) is not int:\n            raise TypeError(\"latest_round must be an integer.\")\n\n        if self.latest_round < len(self.race_ids):\n            raise ValueError(\n                \"latest_round cannot precede the completed race count.\"\n            )\n\n        if type(self.snapshot_hash) is not str:\n            raise TypeError(\"snapshot_hash must be a string.\")\n\n        if re.fullmatch(r\"[0-9a-f]{12}\", self.snapshot_hash) is None:\n            raise ValueError(\n                \"snapshot_hash must contain 12 lowercase hexadecimal characters.\"\n            )"
+            },
+            {
+              "decorators": [
+                "property"
+              ],
+              "docstring": null,
+              "line_end": 91,
+              "line_start": 90,
+              "name": "completed_races",
+              "signature": "def completed_races(self) -> int",
+              "source": "def completed_races(self) -> int:\n        return len(self.race_ids)"
+            },
+            {
+              "decorators": [
+                "property"
+              ],
+              "docstring": null,
+              "line_end": 99,
+              "line_start": 94,
+              "name": "snapshot_tag",
+              "signature": "def snapshot_tag(self) -> str",
+              "source": "def snapshot_tag(self) -> str:\n        return (\n            f\"through_r{self.latest_round:02d}_\"\n            f\"{self.completed_races}gp_\"\n            f\"{self.snapshot_hash}\"\n        )"
+            }
+          ],
+          "name": "LiveSnapshot",
+          "source": "class LiveSnapshot:\n    \"\"\"Immutable identity of a modelled live-season snapshot.\"\"\"\n\n    year: int\n    race_ids: tuple[int, ...]\n    latest_round: int\n    snapshot_hash: str\n\n    def __post_init__(self) -> None:\n        if type(self.year) is not int:\n            raise TypeError(\"year must be an integer.\")\n\n        if self.year <= HISTORICAL_END_YEAR:\n            raise ValueError(\"year must follow historical coverage.\")\n\n        if type(self.race_ids) is not tuple:\n            raise TypeError(\"race_ids must be a tuple.\")\n\n        if not self.race_ids:\n            raise ValueError(\"race_ids must not be empty.\")\n\n        if any(type(value) is not int for value in self.race_ids):\n            raise TypeError(\"race_ids must contain integers.\")\n\n        if any(value <= 0 for value in self.race_ids):\n            raise ValueError(\"race_ids must be positive.\")\n\n        if tuple(sorted(set(self.race_ids))) != self.race_ids:\n            raise ValueError(\"race_ids must be sorted and unique.\")\n\n        if type(self.latest_round) is not int:\n            raise TypeError(\"latest_round must be an integer.\")\n\n        if self.latest_round < len(self.race_ids):\n            raise ValueError(\n                \"latest_round cannot precede the completed race count.\"\n            )\n\n        if type(self.snapshot_hash) is not str:\n            raise TypeError(\"snapshot_hash must be a string.\")\n\n        if re.fullmatch(r\"[0-9a-f]{12}\", self.snapshot_hash) is None:\n            raise ValueError(\n                \"snapshot_hash must contain 12 lowercase hexadecimal characters.\"\n            )\n\n    @property\n    def completed_races(self) -> int:\n        return len(self.race_ids)\n\n    @property\n    def snapshot_tag(self) -> str:\n        return (\n            f\"through_r{self.latest_round:02d}_\"\n            f\"{self.completed_races}gp_\"\n            f\"{self.snapshot_hash}\"\n        )"
+        }
+      ],
+      "functions": [
+        {
+          "decorators": [],
+          "docstring": "Append a table using the original notebook hash representation.",
+          "line_end": 136,
+          "line_start": 102,
+          "name": "_update_dataframe_hash",
+          "signature": "def _update_dataframe_hash(hasher, label: str, df: pd.DataFrame) -> None",
+          "source": "def _update_dataframe_hash(hasher, label: str, df: pd.DataFrame) -> None:\n    \"\"\"Append a table using the original notebook hash representation.\"\"\"\n\n    if not isinstance(df, pd.DataFrame):\n        raise TypeError(f\"{label} must be a pandas DataFrame.\")\n\n    if not df.columns.is_unique:\n        raise ValueError(f\"{label} contains duplicate columns.\")\n\n    if any(not isinstance(col, str) for col in df.columns):\n        raise TypeError(f\"{label} column names must be strings.\")\n\n    columns = sorted(df.columns.tolist())\n\n    if not columns:\n        raise ValueError(f\"No hashable columns found for {label}.\")\n\n    hasher.update(label.encode(\"utf-8\"))\n\n    x = df[columns].copy().reset_index(drop=True)\n\n    for col in x.columns:\n        if x[col].dtype == object:\n            x[col] = x[col].astype(\"string\").fillna(\"<NA>\")\n\n    hasher.update(json.dumps(columns).encode(\"utf-8\"))\n\n    row_hash = np.sort(\n        pd.util.hash_pandas_object(\n            x,\n            index=False,\n        ).to_numpy(dtype=np.uint64)\n    )\n\n    hasher.update(row_hash.tobytes())"
+        },
+        {
+          "decorators": [],
+          "docstring": "Compute the legacy-compatible model-input snapshot digest.",
+          "line_end": 169,
+          "line_start": 139,
+          "name": "compute_snapshot_hash",
+          "signature": "def compute_snapshot_hash(observations: IndexedObservations, index: StateIndex) -> str",
+          "source": "def compute_snapshot_hash(\n    observations: IndexedObservations,\n    index: StateIndex,\n) -> str:\n    \"\"\"Compute the legacy-compatible model-input snapshot digest.\"\"\"\n\n    if not isinstance(observations, IndexedObservations):\n        raise TypeError(\"observations must be IndexedObservations.\")\n\n    if not isinstance(index, StateIndex):\n        raise TypeError(\"index must be a StateIndex.\")\n\n    hasher = hashlib.sha256()\n\n    for name in SNAPSHOT_TABLE_NAMES:\n        _update_dataframe_hash(\n            hasher,\n            name,\n            getattr(observations, name),\n        )\n\n    hasher.update(\n        (\n            f\"driver_states={len(index.active_driver_years)};\"\n            f\"constructor_states={len(index.active_constructor_years)};\"\n            f\"familiarity={LIVE_FAMILIARITY_SPEC};\"\n            f\"half_life={LIVE_FAMILIARITY_HALF_LIFE_GP}\"\n        ).encode(\"utf-8\")\n    )\n\n    return hasher.hexdigest()[:12]"
+        },
+        {
+          "decorators": [],
+          "docstring": "Validate integer-valued race metadata without silent truncation.",
+          "line_end": 193,
+          "line_start": 172,
+          "name": "_integer_values",
+          "signature": "def _integer_values(series: pd.Series, label: str) -> np.ndarray",
+          "source": "def _integer_values(series: pd.Series, label: str) -> np.ndarray:\n    \"\"\"Validate integer-valued race metadata without silent truncation.\"\"\"\n\n    if series.isna().any():\n        raise ValueError(f\"{label} contains missing values.\")\n\n    if any(isinstance(value, (bool, np.bool_)) for value in series):\n        raise TypeError(f\"{label} must not contain Boolean values.\")\n\n    numeric = pd.to_numeric(series, errors=\"raise\")\n    values = numeric.to_numpy()\n\n    if not np.isfinite(values).all():\n        raise ValueError(f\"{label} contains non-finite values.\")\n\n    if not np.equal(values, np.floor(values)).all():\n        raise ValueError(f\"{label} contains non-integral values.\")\n\n    if np.any(values <= 0) or np.any(values >= 2**63):\n        raise ValueError(f\"{label} contains out-of-range values.\")\n\n    return values.astype(np.int64)"
+        },
+        {
+          "decorators": [],
+          "docstring": "Resolve coverage from modelled races, not the scheduled calendar.",
+          "line_end": 257,
+          "line_start": 196,
+          "name": "_derive_live_coverage",
+          "signature": "def _derive_live_coverage(observations: IndexedObservations, races: pd.DataFrame, *, year: int) -> tuple[tuple[int, ...], int]",
+          "source": "def _derive_live_coverage(\n    observations: IndexedObservations,\n    races: pd.DataFrame,\n    *,\n    year: int,\n) -> tuple[tuple[int, ...], int]:\n    \"\"\"Resolve coverage from modelled races, not the scheduled calendar.\"\"\"\n\n    modelled = None\n\n    for name in MODERN_TABLE_NAMES:\n        table = getattr(observations, name)\n\n        if not {\"year\", \"raceId\"}.issubset(table.columns):\n            raise ValueError(f\"{name} is missing year or raceId.\")\n\n        if table.empty:\n            raise ValueError(f\"{name} must not be empty.\")\n\n        years = _integer_values(table[\"year\"], f\"{name}.year\")\n        ids = _integer_values(table[\"raceId\"], f\"{name}.raceId\")\n\n        if np.any(years > year):\n            raise ValueError(f\"{name} contains future observations.\")\n\n        current = set(int(value) for value in ids[years == year])\n\n        if not current:\n            raise ValueError(f\"{name} has no live-season observations.\")\n\n        if modelled is None:\n            modelled = current\n        elif current != modelled:\n            raise ValueError(f\"{name} has inconsistent live race coverage.\")\n\n    if not isinstance(races, pd.DataFrame):\n        raise TypeError(\"races must be a pandas DataFrame.\")\n\n    if not {\"raceId\", \"year\", \"round\"}.issubset(races.columns):\n        raise ValueError(\"races is missing required metadata columns.\")\n\n    race_ids = _integer_values(races[\"raceId\"], \"races.raceId\")\n\n    if len(np.unique(race_ids)) != len(race_ids):\n        raise ValueError(\"races contains duplicate race IDs.\")\n\n    selected = np.isin(race_ids, tuple(modelled))\n    metadata = races.loc[selected]\n\n    if len(metadata) != len(modelled):\n        raise ValueError(\"Some modelled race IDs are missing from races.\")\n\n    years = _integer_values(metadata[\"year\"], \"modelled race year\")\n    rounds = _integer_values(metadata[\"round\"], \"modelled race round\")\n\n    if not np.all(years == year):\n        raise ValueError(\"Modelled races resolve to the wrong season.\")\n\n    if len(np.unique(rounds)) != len(rounds):\n        raise ValueError(\"Modelled races resolve to duplicate rounds.\")\n\n    return tuple(sorted(modelled)), int(rounds.max())"
+        },
+        {
+          "decorators": [],
+          "docstring": "Build a live snapshot without modifying inputs or performing I/O.\n\nThe caller supplies validated, indexed model observations. Full\nstatistical input validation belongs to the model builder.",
+          "line_end": 298,
+          "line_start": 260,
+          "name": "build_live_snapshot",
+          "signature": "def build_live_snapshot(observations: IndexedObservations, index: StateIndex, races: pd.DataFrame, *, cfg: Config) -> LiveSnapshot",
+          "source": "def build_live_snapshot(\n    observations: IndexedObservations,\n    index: StateIndex,\n    races: pd.DataFrame,\n    *,\n    cfg: Config,\n) -> LiveSnapshot:\n    \"\"\"Build a live snapshot without modifying inputs or performing I/O.\n\n    The caller supplies validated, indexed model observations. Full\n    statistical input validation belongs to the model builder.\n    \"\"\"\n\n    if not isinstance(observations, IndexedObservations):\n        raise TypeError(\"observations must be IndexedObservations.\")\n\n    if not isinstance(index, StateIndex):\n        raise TypeError(\"index must be a StateIndex.\")\n\n    if not isinstance(cfg, Config):\n        raise TypeError(\"cfg must be a Config.\")\n\n    year = cfg.ceiling_year\n\n    if type(year) is not int or year <= HISTORICAL_END_YEAR:\n        raise ValueError(\"cfg must describe a live season.\")\n\n    race_ids, latest_round = _derive_live_coverage(\n        observations,\n        races,\n        year=year,\n    )\n\n    return LiveSnapshot(\n        year=year,\n        race_ids=race_ids,\n        latest_round=latest_round,\n        snapshot_hash=compute_snapshot_hash(observations, index),\n    )"
+        }
+      ],
+      "imports": [
+        "from dataclasses import dataclass",
+        "import hashlib",
+        "import json",
+        "import re",
+        "import numpy as np",
+        "import pandas as pd",
+        "from pantheon.config import Config, HISTORICAL_END_YEAR, LIVE_FAMILIARITY_SPEC, LIVE_FAMILIARITY_HALF_LIFE_GP",
+        "from pantheon.model.indexing import IndexedObservations, StateIndex"
+      ],
+      "lines": 298,
+      "module_docstring": "Deterministic identity for live Pantheon model-input snapshots.\n\nThe digest preserves the legacy Stage 32H-B algorithm. It identifies\nthe six indexed likelihood tables and selected state/familiarity\nmetadata, rather than every aspect of the statistical configuration.\n\nSampling configuration and checkpoint compatibility are separate\nresponsibilities.",
+      "path": "src/pantheon/inference/snapshot.py",
+      "sha256": "181247ac2f277c3097e01305c3402902a5ee4493990785f2a550270537860e3f"
+    }
+  },
+  "notebook_inference_references": [],
+  "phase": "5.8H.1a"
+}

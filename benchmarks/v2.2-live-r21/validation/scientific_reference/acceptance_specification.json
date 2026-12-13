@@ -1,0 +1,166 @@
+{
+  "gate_A": {
+    "chains": 4,
+    "checkpoint_schema": 2,
+    "draws": 1000,
+    "dtype": "float64",
+    "frozen_inputs_unchanged": true,
+    "numeric_roundtrip": "bitwise",
+    "original_checkpoints_unchanged": true,
+    "posterior_coordinates": 3608,
+    "race_coverage_exact": true,
+    "required_finite_values": 14432000,
+    "required_variables": 15,
+    "snapshot_exact": true,
+    "state_mapping_exact": true,
+    "statistical_configuration_exact": true,
+    "textual_missing_normalization": "None"
+  },
+  "gate_B": {
+    "bfmi_min": 0.3,
+    "bulk_ess_min": 400,
+    "divergences_max": 0,
+    "maxdepth_hits_max": 0,
+    "nonfinite_diagnostics_max": 0,
+    "rhat_max": 1.01,
+    "tail_ess_min": 400
+  },
+  "gate_C": {
+    "absolute_effect_size_limits": {
+      "alpha_dy": {
+        "max": 0.12,
+        "median": 0.03,
+        "p95": 0.07
+      },
+      "car_csy": {
+        "max": 0.12,
+        "median": 0.03,
+        "p95": 0.07
+      },
+      "car_z": {
+        "max": 0.25,
+        "median": 0.05,
+        "p95": 0.12
+      },
+      "drift_z": {
+        "max": 0.2,
+        "median": 0.04,
+        "p95": 0.1
+      },
+      "global_scalars": {
+        "max": 0.15,
+        "median": 0.04,
+        "p95": 0.1
+      },
+      "theta_z": {
+        "max": 0.2,
+        "median": 0.04,
+        "p95": 0.1
+      }
+    },
+    "mcse_investigation_triggers": {
+      "absolute_mean_signed_z_gt": 0.5,
+      "fraction_absolute_z_gt_3_gt": 0.01,
+      "maximum_absolute_z_gt": 5.0,
+      "median_absolute_z_gt": 1.0,
+      "p95_absolute_z_gt": 2.5
+    },
+    "mcse_triggers_are_hard_failures": false,
+    "mean_effect_size_denominator": "sqrt((sd_modular**2 + sd_reference**2)/2)"
+  },
+  "gate_D": {
+    "ability_quantile_limits": {
+      "max": 0.2,
+      "p95": 0.1
+    },
+    "ability_sd_limits": {
+      "max": 0.1,
+      "median": 0.02,
+      "p95": 0.05
+    },
+    "general_quantile_limits": {
+      "max": 0.3,
+      "p95": 0.15
+    },
+    "general_sd_limits": {
+      "max": 0.15,
+      "median": 0.03,
+      "p95": 0.08
+    },
+    "quantile_limits_applied": "separately by probability and block",
+    "quantile_method": "linear",
+    "quantile_probabilities": [
+      0.025,
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95,
+      0.975
+    ],
+    "relative_sd_difference": "abs(sd_modular / sd_reference - 1)",
+    "sd_mcse_investigation": "same investigation triggers as mean MCSE"
+  },
+  "gate_E": {
+    "annualize_evolution": false,
+    "contrast_families": [
+      "driver_within_season",
+      "constructor_within_season",
+      "driver_evolution",
+      "constructor_evolution"
+    ],
+    "contrast_mean_limits": "same as derived ability blocks",
+    "contrast_quantile_limits": "same as derived ability blocks",
+    "contrast_sd_limits": "same as derived ability blocks",
+    "evolution_orientation": "later active season minus earlier active season",
+    "expected_rank_max_abs_difference": 0.5,
+    "global_correlation_max_abs_max": 0.1,
+    "global_correlation_median_abs_max": 0.03,
+    "global_correlation_pairs": 45,
+    "rank_exact_ties": "investigate before acceptance",
+    "rank_one": "highest ability",
+    "rank_sd_and_rank_distribution": "report for inspection",
+    "ranking_year": 2026,
+    "superiority_definition": "P(left ability > right ability)",
+    "superiority_max_abs_difference": 0.05,
+    "superiority_p95_abs_difference": 0.025,
+    "within_season_orientation": "lower state index minus higher state index"
+  },
+  "interpretation": {
+    "formal_joint_distribution_equality_test": false,
+    "identical_mcmc_trajectories_required": false,
+    "mcse_independence_assumption_guaranteed": false,
+    "posthoc_threshold_relaxation": false,
+    "thresholds_frozen_before_modular_sampling": true
+  },
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "phase": "5.8F.3",
+  "reference_manifest_sha256": "64c18d36d2d426e18f364dd357ad9bf4dd92f34180a727e5ab1677f46e175dbe",
+  "sampling_configuration": {
+    "backend": "jax",
+    "chains": 4,
+    "cores": null,
+    "draws": 1000,
+    "gradient_backend": "pytensor",
+    "progressbar": true,
+    "random_seed": 42,
+    "sampler": "nutpie",
+    "target_accept": 0.92,
+    "tune": 1000
+  },
+  "scientific_reference_counts": {
+    "constructor_superiority_pairs": 55,
+    "contrast_families": {
+      "constructor_evolution": 484,
+      "constructor_within_season": 3307,
+      "driver_evolution": 985,
+      "driver_within_season": 17416
+    },
+    "driver_superiority_pairs": 300,
+    "global_correlations": 45,
+    "live_constructors": 11,
+    "live_drivers": 25,
+    "total_contrasts": 22192
+  },
+  "snapshot_hash": "eadad3c999d3"
+}

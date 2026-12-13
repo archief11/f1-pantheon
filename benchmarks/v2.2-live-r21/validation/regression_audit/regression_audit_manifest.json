@@ -1,0 +1,31 @@
+{
+  "checkpoint_source_sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+  "payloads": {
+    "checkpoint.py": {
+      "bytes": 33664,
+      "sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef"
+    },
+    "checkpoint_schema2.py": {
+      "bytes": 27965,
+      "sha256": "025343b079ab639d7db504a14d953e70d88f2811c85f19bcc7ea09fbd8011de9"
+    },
+    "regression_source_audit.json": {
+      "bytes": 56599,
+      "sha256": "bfc42f258f25a2ca6d5f7a99b0d1020a6958ba8270d866abf205cfae3e4485fa"
+    },
+    "regression_source_blocks.json": {
+      "bytes": 43495,
+      "sha256": "6f33f3b99e5378555b93bf10a6425221a24d704ea197d34ed9e20a8704e9cd45"
+    },
+    "test_inference_checkpoint.py": {
+      "bytes": 36145,
+      "sha256": "7cce2e24efc69f4f3d122fdc57d432af144f5f9129eccf49ffa41467d37f526e"
+    },
+    "test_schema3_runtime_smoke.py": {
+      "bytes": 16716,
+      "sha256": "6dc9d36bb9d04cae5b07679a65c7733d4f900f0638c29739d7d67d3afdebf724"
+    }
+  },
+  "phase": "5.8G.3a",
+  "regression_source_sha256": "7cce2e24efc69f4f3d122fdc57d432af144f5f9129eccf49ffa41467d37f526e"
+}

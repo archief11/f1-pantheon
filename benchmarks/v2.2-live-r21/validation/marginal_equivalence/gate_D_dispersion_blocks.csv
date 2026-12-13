@@ -1,0 +1,7 @@
+gate,parameter_block,metric,coordinates,observed_max,limit_max,passed_max,observed_median,limit_median,passed_median,observed_p95,limit_p95,passed_p95,passed
+D,global_scalars,relative_sd_difference,10,0,0.14999999999999999,True,0,0.029999999999999999,True,0,0.080000000000000002,True,True
+D,theta_z,relative_sd_difference,259,0,0.14999999999999999,True,0,0.029999999999999999,True,0,0.080000000000000002,True,True
+D,drift_z,relative_sd_difference,985,0,0.14999999999999999,True,0,0.029999999999999999,True,0,0.080000000000000002,True,True
+D,car_z,relative_sd_difference,555,0,0.14999999999999999,True,0,0.029999999999999999,True,0,0.080000000000000002,True,True
+D,alpha_dy,relative_sd_difference,1244,0,0.10000000000000001,True,0,0.02,True,0,0.050000000000000003,True,True
+D,car_csy,relative_sd_difference,555,0,0.10000000000000001,True,0,0.02,True,0,0.050000000000000003,True,True

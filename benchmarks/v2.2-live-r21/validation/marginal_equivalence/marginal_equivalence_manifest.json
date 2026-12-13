@@ -1,0 +1,60 @@
+{
+  "acceptance_specification_sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+  "diagnostic_manifest_sha256": "a6b2618d00f93a4f7e8567123fc03f49b511ad54d8957bac1612f510ea08bb9e",
+  "gate_C_passed": true,
+  "gate_D_passed": true,
+  "modular_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "payloads": {
+    "gate_C_mean_mcse_investigations.csv": {
+      "bytes": 1160,
+      "sha256": "7ade220ebc7dd306f57c27d951cd37d9477a74e7e1a751dcd52c72b2758f64e6"
+    },
+    "gate_C_parameter_blocks.csv": {
+      "bytes": 875,
+      "sha256": "000b71779ae03d0defc8b71c7fdd259e408b6c2c5a668b5d52386472108d6c81"
+    },
+    "gate_D_dispersion_blocks.csv": {
+      "bytes": 889,
+      "sha256": "8fc8df54b5d7f4c34db5193fc592cded28eff99fda914b09516e4a21b95a366e"
+    },
+    "gate_D_quantile_blocks.csv": {
+      "bytes": 5618,
+      "sha256": "5f7aab3dbb91e82d443eebe1d9c4269024d2624811140bd1e5d87d8060556a91"
+    },
+    "gate_D_sd_mcse_investigations.csv": {
+      "bytes": 1148,
+      "sha256": "e3891f0c387ed172641e6fbe7405cd9e8f9074a6180685b53224988b96b9fb89"
+    },
+    "marginal_acceptance_failures.csv": {
+      "bytes": 73,
+      "sha256": "edb2fe3419a6dd7302d731ea9972e47007a64367ec59c58e0d73194a28f5c95b"
+    },
+    "marginal_active_investigations.csv": {
+      "bytes": 79,
+      "sha256": "7d11942399054d78bd9e519443aa9c2d8e2ffb5d9d51741f0512b6914a8d8486"
+    },
+    "marginal_coordinate_comparison.csv": {
+      "bytes": 2339496,
+      "sha256": "7233774a729145e821ed6ba20a05ff0a403051808c7a613bc6d9d29bcb52f6be"
+    },
+    "marginal_equivalence_summary.json": {
+      "bytes": 3301,
+      "sha256": "cdf1c3113bbcf03f26f323672c1effb30c164c6a4c534df278b92829dc089089"
+    },
+    "marginal_hard_acceptance_checks.csv": {
+      "bytes": 10795,
+      "sha256": "38d5e71b675a348aab35cad51f5ad2f63246914eb307185fe4e4ef1af5bd8bf3"
+    },
+    "marginal_mcse_investigation_checks.csv": {
+      "bytes": 3883,
+      "sha256": "624404353ec8be43851abf8f9dadd1a7ea791eefc2f0c911ad298ee861269371"
+    }
+  },
+  "phase": "5.8F.3d.2",
+  "reference_manifest_sha256": "64c18d36d2d426e18f364dd357ad9bf4dd92f34180a727e5ab1677f46e175dbe",
+  "reproduction_manifest_sha256": "24da4d0312227a469b3886adf3946817f87a42a8221a94f1056e1f533b3f80e8",
+  "scientific_reference_manifest_sha256": "8c1da623fd3f732fb8c7f5a6208977fd6cd928e44eb88881d41726c9a93669e2",
+  "semantic_audit_manifest_sha256": "b37ab2d1315b1de443451d35082b59f02ee98ceda0d38de449e51ba969a3b3ce",
+  "snapshot_hash": "eadad3c999d3"
+}

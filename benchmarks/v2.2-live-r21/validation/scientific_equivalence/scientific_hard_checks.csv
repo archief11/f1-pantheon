@@ -1,0 +1,9 @@
+category,metric,statistic,actual,limit,passed
+global_correlations,absolute_correlation_difference,median,0,0.029999999999999999,True
+global_correlations,absolute_correlation_difference,max,0,0.10000000000000001,True
+live_driver_ranks,expected_rank_absolute_difference,max,0,0.5,True
+live_driver_superiority,absolute_superiority_difference,p95,0,0.025000000000000001,True
+live_driver_superiority,absolute_superiority_difference,max,0,0.050000000000000003,True
+live_constructor_ranks,expected_rank_absolute_difference,max,0,0.5,True
+live_constructor_superiority,absolute_superiority_difference,p95,0,0.025000000000000001,True
+live_constructor_superiority,absolute_superiority_difference,max,0,0.050000000000000003,True

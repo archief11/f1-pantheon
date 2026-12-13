@@ -1,0 +1,21 @@
+{
+  "payloads": {
+    "duplicate_content.json": {
+      "bytes": 3711,
+      "sha256": "474d7fdaa2a63ffa13edefee1a8be7172a9f27a6ec260bf5aec6128a5e6b2483"
+    },
+    "evidence_inventory.csv": {
+      "bytes": 20895,
+      "sha256": "298c6f1926d6899bbfab2ed83ed9e11824d1e8c079607e0d00e41f8f5964de0a"
+    },
+    "evidence_inventory.json": {
+      "bytes": 49716,
+      "sha256": "70092302a3d753576aa4390a204d8cabc24c9f7c1ae54ceb9429f9e17097b9d4"
+    },
+    "evidence_inventory_report.json": {
+      "bytes": 1318,
+      "sha256": "e3de1bdd110eae6eee9acca737fff031b6e61098a492142b2b4d99dd2d121088"
+    }
+  },
+  "phase": "5.8G.5a"
+}

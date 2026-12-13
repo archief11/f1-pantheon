@@ -1,0 +1,48 @@
+{
+  "attempt": "R1",
+  "baseline_commit": "6a0977432674b5df560b7451118fff9197c2afd3",
+  "destination_root": "C:\\Users\\archi\\Documents\\Sports Analysis\\F1\\f1-pantheon\\benchmarks\\v2.2-live-r21\\validation",
+  "existing_validation_files": 197,
+  "historical_addition_count": 6,
+  "historical_additions": {
+    "finalization/durable_publication_receipt/finalization_publication_acceptance.json": {
+      "bytes": 3498,
+      "sha256": "80d0be3d0f5cbc4ff8921549a3aac2eb0bb994634895d467e65907c532d18d72",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H3b_publication_6emrcn2s\\finalization_publication_acceptance.json"
+    },
+    "finalization/durable_publication_receipt/finalization_publication_manifest.json": {
+      "bytes": 527,
+      "sha256": "c62d4fce88edd74310cd66416a706b8eb7d3b0db22f591d88662ec4adf0802ba",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H3b_publication_6emrcn2s\\finalization_publication_manifest.json"
+    },
+    "finalization/durable_publication_receipt/finalization_publication_protection.json": {
+      "bytes": 82273,
+      "sha256": "627c7b30850ecc2a243aa96ff962713fb4b83424bb58bcace242e23ce0eda227",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H3b_publication_6emrcn2s\\finalization_publication_protection.json"
+    },
+    "finalization/durable_publication_receipt/published_finalization_inventory.json": {
+      "bytes": 66837,
+      "sha256": "7514fcfa81be1b2b55bd9822b7fe300c9a18098cf3af6d749c01568558aaa1f4",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H3b_publication_6emrcn2s\\published_finalization_inventory.json"
+    },
+    "finalization/pre_independent_acceptance/acceptance_summary.json": {
+      "bytes": 2527,
+      "sha256": "d44964cfbf5dafd526e1f7a809456baf6fb89c7cd66b12020ca7f18b698e3a18",
+      "source": "C:\\Users\\archi\\Documents\\Sports Analysis\\F1\\f1-pantheon\\benchmarks\\v2.2-live-r21\\validation\\acceptance_summary.json"
+    },
+    "finalization/pre_independent_acceptance/validation_manifest.json": {
+      "bytes": 35249,
+      "sha256": "c210499ab8f4e32835fe3626d9335a13e7cafdfcbaa29429d337e8d53e8333fd",
+      "source": "C:\\Users\\archi\\Documents\\Sports Analysis\\F1\\f1-pantheon\\benchmarks\\v2.2-live-r21\\validation\\validation_manifest.json"
+    }
+  },
+  "independent_verification_destination": "finalization/independent_final_verification",
+  "independent_verification_files_expected": 6,
+  "new_final_acceptance_records_expected": 1,
+  "phase": "5.8H.3c.1",
+  "proposed_final_manifest_payloads": 209,
+  "proposed_final_validation_files": 210,
+  "proposed_new_validation_files": 13,
+  "proposed_updated_validation_files": 2,
+  "publication_performed": false
+}

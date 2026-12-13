@@ -1,0 +1,21 @@
+{
+  "payloads": {
+    "consolidation_acceptance.json": {
+      "bytes": 2797,
+      "sha256": "4195e669fca1cfcd90dfe7e816223d61c1a584b54d728b444c9bb4f51b79c6a1"
+    },
+    "gitignore_after.txt": {
+      "bytes": 5258,
+      "sha256": "950cd3849e130c63b8e76e4fb952f3367d0bdfc08e3c39ae946b8eb6dbf2c6ef"
+    },
+    "gitignore_before.txt": {
+      "bytes": 4770,
+      "sha256": "bf1786030820a204a776207f2a31255fec47dc8e9b66583b3bbe9eee2a63bb85"
+    },
+    "gitignore_recovery.diff": {
+      "bytes": 799,
+      "sha256": "2e8d73091431e27ba543e79f8264198950daaffb9ecab8b3b42c3936b26ea366"
+    }
+  },
+  "phase": "5.8G.5b-R4"
+}

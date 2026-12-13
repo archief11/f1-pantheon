@@ -1,0 +1,57 @@
+{
+  "baseline_commit": "6a0977432674b5df560b7451118fff9197c2afd3",
+  "benchmark": "v2.2-live-r21",
+  "checkpoint_schema": 3,
+  "checkpoint_source_sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+  "documentation_acceptance": "PASS",
+  "documentation_acceptance_record": "finalization/documentation_verification/documentation_verification_acceptance.json",
+  "documentation_acceptance_sha256": "c94fe447b9741ef49a4d584ec71b0ab1178a16605cdf4325bdce97ed69b27223",
+  "durable_consolidation": "PASS",
+  "durable_evidence_acceptance": "durable_evidence_acceptance.json",
+  "durable_evidence_acceptance_sha256": "488e0d8332a6d3a8f7a153996065ebb5633e163493a94d8348fe6f48f7ddcd2a",
+  "final_evidence_publication": "PENDING_INDEPENDENT_VERIFICATION",
+  "final_phase_acceptance": "PENDING",
+  "finalization_acceptance": "finalization/finalization_acceptance.json",
+  "finalization_acceptance_sha256": "cc7a86a2aeef3560cbd607b7714a4eb37f51156482bf974a4749b2ece4aa7224",
+  "full_collection_acceptance": "PASS",
+  "full_regression_acceptance_record": "finalization/full_regression/full_regression_acceptance.json",
+  "full_regression_acceptance_sha256": "234a8cc3022a29aac97ddea00716dad1b0123fbd52d1710f4279098d3860c682",
+  "full_repository_passed_phase_reports": 26493,
+  "full_repository_regression": "PASS",
+  "full_repository_test_modules": 41,
+  "full_repository_tests_passed": 8831,
+  "independent_final_verification": "PENDING",
+  "independent_verification": "PASS",
+  "permanent_inference_regressions": {
+    "acceptance": "PASS",
+    "collected": 242,
+    "passed": 242
+  },
+  "phase": "5.8",
+  "production_compatibility": {
+    "acceptance": "PASS",
+    "gates": {
+      "G4_A_accepted_fingerprints": "PASS",
+      "G4_B_legacy_permission_required": "PASS",
+      "G4_C_legacy_compatibility": "PASS",
+      "G4_D_schema2_compatibility": "PASS",
+      "G4_E_historical_loader_equivalence": "PASS",
+      "G4_F_schema3_production_roundtrip": "PASS",
+      "G4_G_exact_payload_preservation": "PASS",
+      "G4_H_embedded_storage_metadata": "PASS",
+      "G4_I_production_downgrade_rejection": "PASS",
+      "G4_J_integrity_preserved": "PASS",
+      "G4_K_no_guarded_execution": "PASS"
+    }
+  },
+  "regression_source_sha256": "c6f750384316fe2831e0db2cdecd8299480d0f035503d5b824a9ba89472cbe76",
+  "runtime_smoke_acceptance": "PASS",
+  "scientific_acceptance": "PASS",
+  "scientific_gates": {
+    "gate_A": "PASS",
+    "gate_B": "PASS",
+    "gate_C": "PASS",
+    "gate_D": "PASS",
+    "gate_E": "PASS"
+  }
+}

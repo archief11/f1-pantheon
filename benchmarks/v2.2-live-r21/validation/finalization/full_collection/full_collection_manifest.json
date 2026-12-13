@@ -1,0 +1,29 @@
+{
+  "payloads": {
+    "collected_test_inventory.json": {
+      "bytes": 1764722,
+      "sha256": "c278123d7f0b56e9048aeca35ff2cba3651a7ac0a1e577893a67a70bef1bce87"
+    },
+    "collection.log": {
+      "bytes": 819695,
+      "sha256": "2d9f5a77adbac3db4208e5461336988f0c25db85d7411fbd82adfe17cbf3a248"
+    },
+    "collection_result.json": {
+      "bytes": 1555455,
+      "sha256": "102cdb82186722502591893f46c5c3430fc82cd300f0341361ad7ade778f69e7"
+    },
+    "full_collection_acceptance.json": {
+      "bytes": 3498,
+      "sha256": "20496ff72019ba4da1a76c16cdc48983ebed94e64fb5e0a822f48d3f2df6dd9b"
+    },
+    "guarded_full_collection.py": {
+      "bytes": 4146,
+      "sha256": "137b12414f3dd16c93db8c72521228e03913562cca6a1fc7a1a1c18854e63540"
+    },
+    "protected_collection_inventory.json": {
+      "bytes": 84718,
+      "sha256": "f014c6fcebefa38763ebd7665e39f38cc4d07bcd5e14e9e448646739207508eb"
+    }
+  },
+  "phase": "5.8H.2a"
+}

@@ -1,0 +1,26 @@
+{
+  "attempt": "R1",
+  "payloads": {
+    "final_acceptance_publication_plan.json": {
+      "bytes": 2730,
+      "sha256": "d87c11e5c8d50020240c1afdb2c09d13896d9237c9dbf1f6985f32e8926977f0"
+    },
+    "independent_final_acceptance_chain.json": {
+      "bytes": 13859,
+      "sha256": "ecd85f75b8bbf1e39647e6d240fa16ed82048cc3593493cedada6143ab67d35e"
+    },
+    "independent_final_manifest_resolution.json": {
+      "bytes": 4564,
+      "sha256": "4353ce5e7ca627f4e11b5e52791f0381676a129944cdb8f4326705e998e6a72e"
+    },
+    "independent_final_protected_inventory.json": {
+      "bytes": 137832,
+      "sha256": "153dd49655d7cc58cc40bf7142dbc278d7d5844c0c91fa50bafe25773feab2fe"
+    },
+    "independent_final_verification_acceptance.json": {
+      "bytes": 5979,
+      "sha256": "9aeaaf38a2bda42f450498807ec002bd2ef0bbae79c4e1174563a14a00676e2c"
+    }
+  },
+  "phase": "5.8H.3c.1"
+}

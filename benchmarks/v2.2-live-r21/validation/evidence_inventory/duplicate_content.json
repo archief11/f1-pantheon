@@ -1,0 +1,112 @@
+[
+  {
+    "bytes_per_copy": 27965,
+    "copies": [
+      "checkpoint_implementation/checkpoint_schema2.py",
+      "regression_audit/checkpoint_schema2.py"
+    ],
+    "sha256": "025343b079ab639d7db504a14d953e70d88f2811c85f19bcc7ea09fbd8011de9"
+  },
+  {
+    "bytes_per_copy": 6303026,
+    "copies": [
+      "scientific_reference/scientific_contrasts.csv",
+      "scientific_contrasts/modular_scientific_contrasts.csv",
+      "scientific_contrasts/original_scientific_contrasts.csv"
+    ],
+    "sha256": "0a38ee413c9ff24a7f7e8b9b2903df99e05353cf6a02e032f6a7996488287fb5"
+  },
+  {
+    "bytes_per_copy": 11867,
+    "copies": [
+      "scientific_reference/live_driver_ranks.csv",
+      "scientific_equivalence/modular_live_driver_ranks.csv",
+      "scientific_equivalence/original_live_driver_ranks.csv"
+    ],
+    "sha256": "35520bea347d4f52996393d8417a55c4362a717956f1084e5e49a2a0e78c4ced"
+  },
+  {
+    "bytes_per_copy": 2470,
+    "copies": [
+      "scientific_reference/global_correlations.csv",
+      "scientific_equivalence/modular_global_correlations.csv",
+      "scientific_equivalence/original_global_correlations.csv"
+    ],
+    "sha256": "41c34d5ec74ac2af22861545425cb4a4cbcbe51b50629badd4ae8ff05bf4de53"
+  },
+  {
+    "bytes_per_copy": 1539,
+    "copies": [
+      "scientific_reference/live_constructor_superiority.csv",
+      "scientific_equivalence/modular_live_constructor_superiority.csv",
+      "scientific_equivalence/original_live_constructor_superiority.csv"
+    ],
+    "sha256": "614e9d427deac48fa6147ede9f527de2f569a3907d84b6698ce7bee2008d04b5"
+  },
+  {
+    "bytes_per_copy": 16716,
+    "copies": [
+      "runtime_smoke/test_schema3_runtime_smoke.py",
+      "regression_audit/test_schema3_runtime_smoke.py"
+    ],
+    "sha256": "6dc9d36bb9d04cae5b07679a65c7733d4f900f0638c29739d7d67d3afdebf724"
+  },
+  {
+    "bytes_per_copy": 1749,
+    "copies": [
+      "convergence/modular_parameter_blocks.csv",
+      "convergence/original_parameter_blocks.csv"
+    ],
+    "sha256": "76bc580e64bd6641ea6e881797e46b8c1ac3d8d30766a08943f7c16efa0c78e1"
+  },
+  {
+    "bytes_per_copy": 36145,
+    "copies": [
+      "regression_audit/test_inference_checkpoint.py",
+      "regression_implementation/test_inference_checkpoint_before.py"
+    ],
+    "sha256": "7cce2e24efc69f4f3d122fdc57d432af144f5f9129eccf49ffa41467d37f526e"
+  },
+  {
+    "bytes_per_copy": 2118,
+    "copies": [
+      "scientific_reference/live_constructor_ranks.csv",
+      "scientific_equivalence/modular_live_constructor_ranks.csv",
+      "scientific_equivalence/original_live_constructor_ranks.csv"
+    ],
+    "sha256": "c73e33003ad3011eff05e589a7a6b351f30dffe473803f2732bb4c102798b9c2"
+  },
+  {
+    "bytes_per_copy": 1266070,
+    "copies": [
+      "convergence/modular_coordinate_summary.csv",
+      "convergence/original_coordinate_summary.csv"
+    ],
+    "sha256": "d43a0cbb5ca072498092771f9293c25303a0e3830a6b6d9507a6d6401ef06f66"
+  },
+  {
+    "bytes_per_copy": 13289,
+    "copies": [
+      "scientific_reference/live_driver_superiority.csv",
+      "scientific_equivalence/modular_live_driver_superiority.csv",
+      "scientific_equivalence/original_live_driver_superiority.csv"
+    ],
+    "sha256": "e116d9c0e7819bc1908bd22cf4122f894dc229308d42c73ab0317dc91c2739c4"
+  },
+  {
+    "bytes_per_copy": 498,
+    "copies": [
+      "convergence/modular_chain_summary.csv",
+      "convergence/original_chain_summary.csv"
+    ],
+    "sha256": "f5c356b3e1d38547a27596e15d56248bcaad6d69a277dae8de3dccc71b9ad2ab"
+  },
+  {
+    "bytes_per_copy": 33664,
+    "copies": [
+      "checkpoint_implementation/checkpoint_schema3.py",
+      "regression_audit/checkpoint.py"
+    ],
+    "sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef"
+  }
+]

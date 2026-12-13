@@ -1,0 +1,57 @@
+{
+  "added_functions": [
+    "_decode_checkpoint_storage",
+    "_encode_checkpoint_storage",
+    "_reserved_text_masks",
+    "_storage_group",
+    "_validate_storage_schema"
+  ],
+  "changed_functions": [
+    "_decode_text_statistics",
+    "load_checkpoint",
+    "save_checkpoint"
+  ],
+  "current_write_schema": 3,
+  "elapsed_seconds": 5.552522099984344,
+  "implementation": "PASS",
+  "intended_repository_changes": [
+    "src\\pantheon\\inference\\checkpoint.py"
+  ],
+  "legacy_read_requires_permission": true,
+  "new_checkpoint_source_sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+  "original_checkpoint_source_sha256": "025343b079ab639d7db504a14d953e70d88f2811c85f19bcc7ea09fbd8011de9",
+  "permanent_regression_tests": "PENDING",
+  "phase": "5.8G.2",
+  "previous_write_schema": 2,
+  "production_compatibility": "PENDING",
+  "protected_external_files": 26,
+  "protected_repository_files": 111,
+  "runtime_validation": "PENDING",
+  "supported_read_schemas": [
+    1,
+    2,
+    3
+  ],
+  "unchanged_definitions": [
+    "CheckpointError",
+    "CheckpointPaths",
+    "_canonical_json",
+    "_compare_manifest_value",
+    "_dependency_versions",
+    "_encode_text_statistics",
+    "_model_name",
+    "_positive_integer",
+    "_posterior_contract",
+    "_read_manifest",
+    "_require_absent",
+    "_run_suffix",
+    "_sampling_identity",
+    "_sampling_metadata",
+    "_sha256",
+    "_statistical_configuration",
+    "build_checkpoint_manifest",
+    "build_checkpoint_paths",
+    "validate_checkpoint_manifest",
+    "validate_posterior"
+  ]
+}

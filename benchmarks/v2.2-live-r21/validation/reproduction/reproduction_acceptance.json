@@ -1,0 +1,28 @@
+{
+  "acceptance_specification_sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+  "classification": "BITWISE_IDENTICAL_POSTERIOR",
+  "comparison_execution": "PASS",
+  "elapsed_seconds": 24.332537199996295,
+  "forbidden_execution_counters": {
+    "Model.__init__": 0,
+    "Model.compile_dlogp": 0,
+    "Model.compile_logp": 0,
+    "build_joint_model": 0,
+    "nutpie.compile_pymc_model": 0,
+    "nutpie.sample": 0,
+    "pymc.sample": 0,
+    "sample_posterior": 0
+  },
+  "modular_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "observed_data_bitwise_exact": true,
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "phase": "5.8F.3d.1a",
+  "posterior_bitwise_exact": true,
+  "posterior_numerically_exact": true,
+  "protected_external_files": 42,
+  "protected_repository_files": 112,
+  "reproduction_manifest_sha256": "24da4d0312227a469b3886adf3946817f87a42a8221a94f1056e1f533b3f80e8",
+  "sampler_content_exact": true,
+  "semantic_alignment": "PENDING",
+  "statistical_equivalence": "PENDING"
+}

@@ -1,0 +1,26 @@
+diff --git a/.gitignore b/.gitignore
+index b7ebd6d..fa1a567 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -227,7 +227,20 @@ __pycache__/
+ jolpica_cache/
+ 
+ # Local numerical equivalence benchmarks
+-benchmarks/
++/benchmarks/*
++!/benchmarks/v2.2-live-r21/
++/benchmarks/v2.2-live-r21/*
++
++# Durable Phase 5.8 validation evidence
++!/benchmarks/v2.2-live-r21/validation/
++!/benchmarks/v2.2-live-r21/validation/**
++
++# Keep large traces and generated caches excluded
++/benchmarks/v2.2-live-r21/validation/**/*.nc
++/benchmarks/v2.2-live-r21/validation/**/*.netcdf
++/benchmarks/v2.2-live-r21/validation/**/*.zarr
++/benchmarks/v2.2-live-r21/validation/**/__pycache__/
++/benchmarks/v2.2-live-r21/validation/**/*.py[cod]
+ 
+ # Local benchmark reconstruction notebook
+ notebooks/Pantheon_R21_BENCHMARK_LOCAL.ipynb

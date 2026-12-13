@@ -1,0 +1,33 @@
+{
+  "acceptance_specification_sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+  "frozen_drift_operator_sha256": "970bb351a186d9b67a64234444c943cf29faa9ac1021e84d415112c450285191",
+  "modular_operators_sha256": "f5ab9c50cd68b2f755bb58bb9cb4867c5904c7248f85987a231c523e357978cc",
+  "modular_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "original_notebook_sha256": "2be6c9384411cfc96516e60683709cd2b683d3dcd9de4855e2cef2f15106264a",
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "payloads": {
+    "drift_column_audit.csv": {
+      "bytes": 66085,
+      "sha256": "99ecd419378de4c79657c0f1d514f94f5612e9e676713fb078c56006794bc155"
+    },
+    "drift_coordinate_mapping.csv": {
+      "bytes": 33161,
+      "sha256": "d31cfa8b16cf907365097bfd6601e4e06f01fab427a85998df9d6a9d82ec5da3"
+    },
+    "drift_operator_comparison.npz": {
+      "bytes": 81866,
+      "sha256": "fe8e8a40a1acbb02b1308c539d46526de5bf4bc03bcbc9e8a0211c8e26bd6a44"
+    },
+    "posterior_semantic_mapping.csv": {
+      "bytes": 254549,
+      "sha256": "e57188ea800b04f8b9a97188299508c64d11300c71275616c54dc07b9cd8eabd"
+    },
+    "semantic_audit_summary.json": {
+      "bytes": 1511,
+      "sha256": "7cde26be38b866ebd42dfad74522967a9ca41d9e61877da4240de88fc13e2bf6"
+    }
+  },
+  "phase": "5.8F.3d.1b",
+  "reproduction_manifest_sha256": "24da4d0312227a469b3886adf3946817f87a42a8221a94f1056e1f533b3f80e8",
+  "snapshot_hash": "eadad3c999d3"
+}

@@ -1,0 +1,22 @@
+{
+  "attempt": "R1",
+  "payloads": {
+    "documentation_api_verification.json": {
+      "bytes": 5157,
+      "sha256": "5451d74c0b9b0b7d3028bd0729318530bd5818b31cff797fda8a9fed2348e5d8"
+    },
+    "documentation_claim_verification.json": {
+      "bytes": 6892,
+      "sha256": "40efbfc723fa08f878138d7f615b6ebcc57c80c9c18647c3d8427974f2cb9e7b"
+    },
+    "documentation_link_verification.json": {
+      "bytes": 7479,
+      "sha256": "f49c6a07062870761d34931bd310077f6e96f1e2e6a82f87944f030c79b8ec60"
+    },
+    "documentation_verification_acceptance.json": {
+      "bytes": 5212,
+      "sha256": "c94fe447b9741ef49a4d584ec71b0ab1178a16605cdf4325bdce97ed69b27223"
+    }
+  },
+  "phase": "5.8H.1c"
+}

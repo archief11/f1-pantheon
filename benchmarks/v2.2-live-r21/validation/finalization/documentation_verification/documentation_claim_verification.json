@@ -1,0 +1,288 @@
+{
+  "attempt": "R1",
+  "claim_checks": [
+    {
+      "actual": "PASS",
+      "claim": "Scientific acceptance",
+      "expected": "PASS",
+      "status": "PASS"
+    },
+    {
+      "actual": "PASS",
+      "claim": "Scientific gate A",
+      "expected": "PASS",
+      "status": "PASS"
+    },
+    {
+      "actual": "PASS",
+      "claim": "Scientific gate B",
+      "expected": "PASS",
+      "status": "PASS"
+    },
+    {
+      "actual": "PASS",
+      "claim": "Scientific gate C",
+      "expected": "PASS",
+      "status": "PASS"
+    },
+    {
+      "actual": "PASS",
+      "claim": "Scientific gate D",
+      "expected": "PASS",
+      "status": "PASS"
+    },
+    {
+      "actual": "PASS",
+      "claim": "Scientific gate E",
+      "expected": "PASS",
+      "status": "PASS"
+    },
+    {
+      "actual": true,
+      "claim": "Original/reference bitwise equality",
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "actual": true,
+      "claim": "Original/modular bitwise equality",
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "actual": true,
+      "claim": "Zero numerical differences",
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "actual": 15,
+      "claim": "Posterior variables",
+      "expected": 15,
+      "status": "PASS"
+    },
+    {
+      "actual": 3608,
+      "claim": "Parameter coordinates",
+      "expected": 3608,
+      "status": "PASS"
+    },
+    {
+      "actual": 14432000,
+      "claim": "Posterior numerical values",
+      "expected": 14432000,
+      "status": "PASS"
+    },
+    {
+      "actual": 39688,
+      "claim": "Marginal statistic comparisons",
+      "expected": 39688,
+      "status": "PASS"
+    },
+    {
+      "actual": 22192,
+      "claim": "Scientific contrasts",
+      "expected": 22192,
+      "status": "PASS"
+    },
+    {
+      "actual": 244112,
+      "claim": "Contrast statistic comparisons",
+      "expected": 244112,
+      "status": "PASS"
+    },
+    {
+      "actual": 88768000,
+      "claim": "Contrast draw-level comparisons",
+      "expected": 88768000,
+      "status": "PASS"
+    },
+    {
+      "actual": 1218,
+      "claim": "Final scientific statistic comparisons",
+      "expected": 1218,
+      "status": "PASS"
+    },
+    {
+      "actual": 208,
+      "claim": "Combined scientific hard checks",
+      "expected": 208,
+      "status": "PASS"
+    },
+    {
+      "actual": 242,
+      "claim": "Permanent inference tests passed",
+      "expected": 242,
+      "status": "PASS"
+    },
+    {
+      "actual": 242,
+      "claim": "Permanent inference tests collected",
+      "expected": 242,
+      "status": "PASS"
+    },
+    {
+      "actual": 11,
+      "claim": "Independently verified runtime smoke gate count",
+      "expected": 11,
+      "status": "PASS"
+    },
+    {
+      "actual": 11,
+      "claim": "Durable runtime smoke gate count",
+      "expected": 11,
+      "status": "PASS"
+    },
+    {
+      "actual": "PASS",
+      "claim": "Runtime smoke acceptance summary",
+      "expected": "PASS",
+      "status": "PASS"
+    },
+    {
+      "actual": 11,
+      "claim": "Runtime smoke gates",
+      "expected": 11,
+      "status": "PASS"
+    },
+    {
+      "actual": 11,
+      "claim": "Production compatibility gates",
+      "expected": 11,
+      "status": "PASS"
+    },
+    {
+      "actual": 129,
+      "claim": "Historical repository artifacts",
+      "expected": 129,
+      "status": "PASS"
+    },
+    {
+      "actual": 2,
+      "claim": "External production traces",
+      "expected": 2,
+      "status": "PASS"
+    },
+    {
+      "actual": 133,
+      "claim": "Historical provenance records",
+      "expected": 133,
+      "status": "PASS"
+    },
+    {
+      "actual": 2,
+      "claim": "Excluded generated caches",
+      "expected": 2,
+      "status": "PASS"
+    },
+    {
+      "actual": 152,
+      "claim": "Repository validation files",
+      "expected": 152,
+      "status": "PASS"
+    },
+    {
+      "actual": 151,
+      "claim": "Repository manifest payloads",
+      "expected": 151,
+      "status": "PASS"
+    },
+    {
+      "actual": 233256132,
+      "claim": "External archive bytes",
+      "expected": 233256132,
+      "status": "PASS"
+    },
+    {
+      "actual": false,
+      "claim": "External archive is not an independent backup",
+      "expected": false,
+      "status": "PASS"
+    },
+    {
+      "actual": "PASS",
+      "claim": "Independent verification",
+      "expected": "PASS",
+      "status": "PASS"
+    },
+    {
+      "actual": "PASS",
+      "claim": "Durable consolidation",
+      "expected": "PASS",
+      "status": "PASS"
+    },
+    {
+      "actual": "PENDING",
+      "claim": "Full repository regression remains pending",
+      "expected": "PENDING",
+      "status": "PASS"
+    },
+    {
+      "actual": "PENDING",
+      "claim": "Final phase acceptance remains pending",
+      "expected": "PENDING",
+      "status": "PASS"
+    },
+    {
+      "actual": 3,
+      "claim": "Current checkpoint schema",
+      "expected": 3,
+      "status": "PASS"
+    },
+    {
+      "actual": 3,
+      "claim": "Durable checkpoint schema",
+      "expected": 3,
+      "status": "PASS"
+    }
+  ],
+  "documentation_qualifications_verified": true,
+  "phase": "5.8H.1c",
+  "runtime_smoke_gate_evidence": {
+    "chain_runtime_smoke_gates": 11,
+    "direct_gate_mapping_checks": [],
+    "original_acceptance_keys": [
+      "acceptance_criteria_unchanged",
+      "attempt",
+      "checkpoint_source_sha256",
+      "correction",
+      "diagnostic_source_sha256",
+      "diagnostic_test_bodies_unchanged",
+      "elapsed_seconds",
+      "forbidden_execution_counters",
+      "negative_rejection_cases",
+      "passed_runtime_gates",
+      "permanent_regression_acceptance",
+      "phase",
+      "previous_attempt",
+      "previous_diagnostic_source_sha256",
+      "production_compatibility",
+      "protected_external_files",
+      "protected_repository_files",
+      "roundtrip_cases",
+      "runtime_report_sha256",
+      "runtime_smoke_acceptance"
+    ],
+    "original_acceptance_sha256": "af91b072586788500b8b3a4bb47c31695f5ee603a32b503b76e1268781d14fb2",
+    "original_report_keys": [
+      "checkpoint_engine",
+      "elapsed_seconds",
+      "forbidden_execution_counters",
+      "negative_checks",
+      "passed_gates",
+      "phase",
+      "roundtrip_comparisons",
+      "runtime_smoke_validation",
+      "schema_version"
+    ],
+    "original_report_sha256": "3e4a627e548d35123c4c790b5d5ab11f2a1f741963b00c908e100080dd48ba46",
+    "source": "independent_verification/independent_acceptance_chain.json",
+    "source_sha256": "f4cd3ef1388d28a9372f0d6eeedd6f7f5cb7675f4e14b8ec068eb385ed6afcae",
+    "status": "PASS",
+    "verification_mode": "independently_verified_gate_count_and_acceptance",
+    "verified_runtime_gate_count": 11
+  },
+  "scientific_acceptance_criteria_changed": false,
+  "scientific_statistics_recomputed": false,
+  "source": "accepted_scientific_and_engineering_records"
+}

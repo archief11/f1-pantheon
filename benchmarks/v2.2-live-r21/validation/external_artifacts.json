@@ -1,0 +1,34 @@
+{
+  "archive_is_independent_backup": false,
+  "archive_location_relative_to_repository": "../pantheon-validation-archive/v2.2-live-r21",
+  "artifacts": {
+    "production/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_manifest.json": {
+      "archive_relative_path": "production/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_manifest.json",
+      "bytes": 2998,
+      "historically_verified": true,
+      "repository_copy": true,
+      "sha256": "34d4aa16a9ef3488d6f9856976c5820871f032768d5c21e2752e774e97e0c642"
+    },
+    "production/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_nutpie_jax_1000x1000_4chain.nc": {
+      "archive_relative_path": "production/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_nutpie_jax_1000x1000_4chain.nc",
+      "bytes": 116623811,
+      "historically_verified": true,
+      "repository_copy": false,
+      "sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c"
+    },
+    "production_compatibility/schema3_checkpoint/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_manifest.json": {
+      "archive_relative_path": "production_compatibility/schema3_checkpoint/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_manifest.json",
+      "bytes": 2952,
+      "historically_verified": true,
+      "repository_copy": true,
+      "sha256": "06c61034c01bbb07aca72d7f61b0f6316949f91984152bca33bf2ca38ad37709"
+    },
+    "production_compatibility/schema3_checkpoint/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_nutpie_jax_1000x1000_4chain.nc": {
+      "archive_relative_path": "production_compatibility/schema3_checkpoint/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_nutpie_jax_1000x1000_4chain.nc",
+      "bytes": 116626371,
+      "historically_verified": true,
+      "repository_copy": false,
+      "sha256": "bb7cd1790a48ee1e400fcb57401dcf5f7da732658edea02c338990fe4e3d4321"
+    }
+  }
+}

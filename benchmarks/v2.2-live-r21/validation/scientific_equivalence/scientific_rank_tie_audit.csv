@@ -1,0 +1,5 @@
+category,source,draws,entities,draws_with_exact_ties,tied_adjacent_positions
+driver,original,4000,25,0,0
+driver,modular,4000,25,0,0
+constructor,original,4000,11,0,0
+constructor,modular,4000,11,0,0

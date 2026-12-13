@@ -1,0 +1,7 @@
+gate,parameter_block,metric,coordinates,observed_max,limit_max,passed_max,observed_median,limit_median,passed_median,observed_p95,limit_p95,passed_p95,passed
+C,global_scalars,absolute_mean_effect_size,10,0,0.14999999999999999,True,0,0.040000000000000001,True,0,0.10000000000000001,True,True
+C,theta_z,absolute_mean_effect_size,259,0,0.20000000000000001,True,0,0.040000000000000001,True,0,0.10000000000000001,True,True
+C,drift_z,absolute_mean_effect_size,985,0,0.20000000000000001,True,0,0.040000000000000001,True,0,0.10000000000000001,True,True
+C,car_z,absolute_mean_effect_size,555,0,0.25,True,0,0.050000000000000003,True,0,0.12,True,True
+C,alpha_dy,absolute_mean_effect_size,1244,0,0.12,True,0,0.029999999999999999,True,0,0.070000000000000007,True,True
+C,car_csy,absolute_mean_effect_size,555,0,0.12,True,0,0.029999999999999999,True,0,0.070000000000000007,True,True

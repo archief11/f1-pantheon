@@ -1,0 +1,13 @@
+{
+  "payloads": {
+    "durable_publication_acceptance.json": {
+      "bytes": 2279,
+      "sha256": "cc18cc59815d9e332108105f543f4b3bf1c223716a501f38856841be4253164b"
+    },
+    "published_validation_inventory.json": {
+      "bytes": 25992,
+      "sha256": "16cbefc40e9309ef01e76970deefbf5f46a1e834080176a72eaa978608e7d9dc"
+    }
+  },
+  "phase": "5.8G.5c.2"
+}

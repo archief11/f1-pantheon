@@ -1,0 +1,344 @@
+--- test_inference_checkpoint_before.py
++++ test_inference_checkpoint_after.py
+@@ -741,9 +741,10 @@
+ def test_legacy_checkpoint_requires_permission(
+     posterior, paths, manifest
+ ):
+-    saved = save_checkpoint(posterior, paths, manifest=manifest)
+-
+-    legacy = deepcopy(saved)
++    paths.trace.parent.mkdir(parents=True)
++    posterior.to_netcdf(paths.trace, engine="h5netcdf")
++
++    legacy = deepcopy(manifest)
+ 
+     for name in (
+         "schema_version",
+@@ -756,7 +757,7 @@
+         "posterior_file",
+         "text_statistic_encoding",
+     ):
+-        legacy.pop(name)
++        legacy.pop(name, None)
+ 
+     paths.manifest.write_text(
+         json.dumps(legacy),
+@@ -794,7 +795,7 @@
+ 
+ 
+ # -------------------------------------------------------------------
+-# Schema-2 textual sampler-statistic persistence.
++# Schema-3 textual sampler-statistic persistence.
+ # -------------------------------------------------------------------
+ 
+ 
+@@ -877,7 +878,7 @@
+         ),
+     ],
+ )
+-def test_schema2_text_roundtrip(
++def test_schema3_text_roundtrip(
+     posterior, paths, manifest, values, expected
+ ):
+     revised = with_text_statistic(posterior, values)
+@@ -890,7 +891,7 @@
+         manifest=manifest,
+     )
+ 
+-    assert saved["schema_version"] == 2
++    assert saved["schema_version"] == 3
+     assert manifest == manifest_before
+ 
+     mapping = saved["text_statistic_encoding"]
+@@ -970,7 +971,7 @@
+     assert actual.values.ravel().tolist() == expected
+ 
+ 
+-def test_schema2_multiple_text_statistics(
++def test_schema3_multiple_text_statistics(
+     posterior, paths, manifest
+ ):
+     revised = with_text_statistic(
+@@ -1022,7 +1023,7 @@
+         "\ud800",
+     ],
+ )
+-def test_schema2_unsupported_text_content(
++def test_schema3_unsupported_text_content(
+     posterior, paths, manifest, value
+ ):
+     revised = with_text_statistic(
+@@ -1040,7 +1041,7 @@
+     assert not paths.trace.parent.exists()
+ 
+ 
+-def test_schema2_reserved_mask_collision(
++def test_schema3_reserved_mask_collision(
+     posterior, paths, manifest
+ ):
+     stats = posterior["sample_stats"].to_dataset()
+@@ -1071,7 +1072,7 @@
+     assert not paths.trace.parent.exists()
+ 
+ 
+-def test_schema2_reserved_manifest_metadata(
++def test_schema3_reserved_manifest_metadata(
+     posterior, paths, manifest
+ ):
+     revised = deepcopy(manifest)
+@@ -1107,7 +1108,7 @@
+         },
+     ],
+ )
+-def test_schema2_malformed_encoding_metadata(
++def test_schema3_malformed_encoding_metadata(
+     posterior, paths, manifest, metadata
+ ):
+     revised = with_text_statistic(
+@@ -1135,7 +1136,7 @@
+         )
+ 
+ 
+-def test_schema2_missing_encoding_metadata(
++def test_schema3_missing_encoding_metadata(
+     posterior, paths, manifest
+ ):
+     saved = save_checkpoint(
+@@ -1172,7 +1173,7 @@
+         "nonempty_missing_payload",
+     ],
+ )
+-def test_schema2_corrupted_encoded_tree(
++def test_schema3_corrupted_encoded_tree(
+     posterior, paths, manifest, corruption
+ ):
+     import hashlib
+@@ -1257,7 +1258,16 @@
+         encoding="utf-8",
+     )
+ 
+-    with pytest.raises(CheckpointError):
++    messages = {
++        "missing_mask": "Missing textual encoding mask",
++        "integer_mask": "Invalid textual encoding mask dtype",
++        "wrong_dimensions": "Invalid textual encoding mask dimensions",
++        "unexpected_mask": "Unreferenced or undeclared",
++        "invalid_text_dtype": "Invalid encoded textual statistic dtype",
++        "nonempty_missing_payload": "Invalid missing textual payload",
++    }
++
++    with pytest.raises(CheckpointError, match=messages[corruption]):
+         load_checkpoint(
+             paths,
+             expected_manifest=manifest,
+@@ -1310,11 +1320,12 @@
+     assert_numeric_tree_exact(posterior, loaded)
+ 
+ 
++@pytest.mark.parametrize("version", [1, 2])
+ def test_schema1_save_rejected(
+-    posterior, paths, manifest
++    posterior, paths, manifest, version
+ ):
+     old = deepcopy(manifest)
+-    old["schema_version"] = 1
++    old["schema_version"] = version
+ 
+     with pytest.raises(
+         CheckpointError,
+@@ -1331,7 +1342,7 @@
+ 
+ @pytest.mark.parametrize(
+     "version",
+-    [0, 3, 999, True, False, 2.0, "2", None],
++    [0, 4, 999, True, False, 2.0, "2", None, 3.0, "3"],
+ )
+ def test_schema_version_strictly_validated(
+     manifest, version
+@@ -1349,7 +1360,7 @@
+         )
+ 
+ 
+-def test_schema2_numeric_bitwise_roundtrip(
++def test_schema3_numeric_bitwise_roundtrip(
+     posterior, paths, manifest
+ ):
+     stats = posterior["sample_stats"].to_dataset()
+@@ -1395,3 +1406,177 @@
+     )
+ 
+     assert_numeric_tree_exact(revised, loaded)
++
++
++# Schema-3 storage binding and independent schema-2 fixtures.
++
++
++def _write_raw_checkpoint(tree, paths, metadata):
++    import hashlib
++
++    paths.trace.parent.mkdir(parents=True, exist_ok=True)
++    tree.to_netcdf(paths.trace, engine="h5netcdf", mode="w")
++    metadata["posterior_file"] = {
++        "name": paths.trace.name,
++        "bytes": paths.trace.stat().st_size,
++        "sha256": hashlib.sha256(paths.trace.read_bytes()).hexdigest(),
++    }
++    paths.manifest.write_text(json.dumps(metadata), encoding="utf-8")
++
++
++def _read_raw_checkpoint(paths):
++    with xr.open_datatree(paths.trace, engine="h5netcdf") as raw:
++        raw.load()
++        return raw.copy(deep=True)
++
++
++def _schema2_fixture(posterior, paths, manifest):
++    # Independent historical representation: no current writer or encoder.
++    stats = posterior["sample_stats"].to_dataset().copy(deep=True)
++    stats["divergence_message"] = xr.Variable(
++        ("chain", "draw"), np.array([["A", "", ""], ["B", "", ""]]),
++        attrs={"description": "Synthetic textual statistic"},
++    )
++    stats["__pantheon_text_missing_0"] = (
++        ("chain", "draw"), np.array([[False, True, False], [False, True, False]])
++    )
++    old = deepcopy(manifest)
++    old["schema_version"] = 2
++    old["text_statistic_encoding"] = {
++        "divergence_message": "__pantheon_text_missing_0"
++    }
++    _write_raw_checkpoint(replace_group(posterior, "sample_stats", stats), paths, old)
++    return old
++
++
++def test_schema2_backward_compatibility(posterior, paths, manifest):
++    old = _schema2_fixture(posterior, paths, manifest)
++    loaded, recovered = load_checkpoint(paths, expected_manifest=manifest)
++    expected = with_text_statistic(posterior, ["A", None, "", "B", None, ""])
++    assert recovered == old
++    assert loaded["sample_stats"]["divergence_message"].values.ravel().tolist() == [
++        "A", None, "", "B", None, ""
++    ]
++    for group in expected.groups:
++        xr.testing.assert_identical(expected[group].to_dataset(), loaded[group].to_dataset())
++    assert_numeric_tree_exact(expected, loaded)
++
++
++@pytest.mark.parametrize("metadata,match", [
++    (None, "Invalid textual encoding metadata"),
++    ([], "Invalid textual encoding metadata"),
++    ("invalid", "Invalid textual encoding metadata"),
++    ({}, "Unreferenced or undeclared"),
++    ({"divergence_message": "missing_mask"}, "Invalid textual encoding mapping"),
++    ({"divergence_message": "__pantheon_text_missing_999"}, "Missing textual encoding mask"),
++    ({"unknown": "__pantheon_text_missing_0"}, "Missing encoded textual statistic"),
++    ({"divergence_message": 123}, "Invalid textual encoding mapping"),
++    ({"divergence_message": "__pantheon_text_missing_0", "energy": "__pantheon_text_missing_0"}, "Invalid textual encoding mapping"),
++])
++def test_schema2_decoder_metadata_rejection(posterior, paths, manifest, metadata, match):
++    old = _schema2_fixture(posterior, paths, manifest)
++    old["text_statistic_encoding"] = metadata
++    paths.manifest.write_text(json.dumps(old), encoding="utf-8")
++    with pytest.raises(CheckpointError, match=match):
++        load_checkpoint(paths, expected_manifest=manifest)
++
++
++@pytest.mark.parametrize("text", [False, True])
++def test_schema3_storage_attributes(posterior, paths, manifest, text):
++    if text:
++        posterior = with_text_statistic(posterior, ["A", None, "", "B", None, ""])
++    stats = posterior["sample_stats"].to_dataset().assign_attrs(description="preserve me")
++    posterior = replace_group(posterior, "sample_stats", stats)
++    before = posterior.copy(deep=True)
++    manifest_before = deepcopy(manifest)
++    saved = save_checkpoint(posterior, paths, manifest=manifest)
++    raw = _read_raw_checkpoint(paths)["sample_stats"].to_dataset()
++    assert raw.attrs["__pantheon_checkpoint_schema"] == 3
++    mapping = saved["text_statistic_encoding"]
++    assert bool(mapping) == text
++    assert raw.attrs["__pantheon_text_encoding"] == json.dumps(mapping, sort_keys=True, separators=(",", ":"))
++    loaded, recovered = load_checkpoint(paths, expected_manifest=manifest)
++    assert recovered == saved
++    assert manifest == manifest_before
++    for group in before.groups:
++        xr.testing.assert_identical(before[group].to_dataset(), posterior[group].to_dataset())
++        xr.testing.assert_identical(before[group].to_dataset(), loaded[group].to_dataset())
++    assert_numeric_tree_exact(before, loaded)
++
++
++@pytest.mark.parametrize("version", [None, 1, 2])
++@pytest.mark.parametrize("text", [False, True])
++def test_schema3_downgrade_rejected(posterior, paths, manifest, version, text):
++    if text:
++        posterior = with_text_statistic(posterior, ["A", None, "", "B", None, ""])
++    saved = save_checkpoint(posterior, paths, manifest=manifest)
++    if version is None:
++        saved.pop("schema_version")
++        saved.pop("posterior_file")
++    else:
++        saved["schema_version"] = version
++    if version != 2:
++        saved.pop("text_statistic_encoding")
++    paths.manifest.write_text(json.dumps(saved), encoding="utf-8")
++    with pytest.raises(CheckpointError, match="storage schema mismatch"):
++        load_checkpoint(paths, expected_manifest=manifest, allow_legacy=True)
++
++
++@pytest.mark.parametrize("version", [None, 1])
++def test_schema2_text_downgrade_rejected(posterior, paths, manifest, version):
++    old = _schema2_fixture(posterior, paths, manifest)
++    old.pop("text_statistic_encoding")
++    if version is None:
++        old.pop("schema_version")
++        old.pop("posterior_file")
++    else:
++        old["schema_version"] = version
++    paths.manifest.write_text(json.dumps(old), encoding="utf-8")
++    with pytest.raises(CheckpointError, match="text encoding masks"):
++        load_checkpoint(paths, expected_manifest=manifest, allow_legacy=True)
++
++
++def test_schema3_mask_reassignment_rejected(posterior, paths, manifest):
++    posterior = with_text_statistic(posterior, [None, "", "", "", "", ""])
++    posterior = with_text_statistic(posterior, ["", None, "", "", "", ""], name="other_message")
++    saved = save_checkpoint(posterior, paths, manifest=manifest)
++    mapping = saved["text_statistic_encoding"]
++    mapping["divergence_message"], mapping["other_message"] = mapping["other_message"], mapping["divergence_message"]
++    paths.manifest.write_text(json.dumps(saved), encoding="utf-8")
++    with pytest.raises(CheckpointError, match="metadata disagree"):
++        load_checkpoint(paths, expected_manifest=manifest)
++
++
++@pytest.mark.parametrize("attribute", ["__pantheon_checkpoint_schema", "__pantheon_text_encoding"])
++def test_schema3_reserved_storage_attribute(posterior, paths, manifest, attribute):
++    stats = posterior["sample_stats"].to_dataset().assign_attrs({attribute: "reserved"})
++    revised = replace_group(posterior, "sample_stats", stats)
++    with pytest.raises(CheckpointError, match="Reserved checkpoint storage attribute"):
++        save_checkpoint(revised, paths, manifest=manifest)
++    assert not paths.trace.parent.exists()
++
++
++@pytest.mark.parametrize("attribute,value,match", [
++    ("__pantheon_checkpoint_schema", None, "Missing schema-3"),
++    ("__pantheon_text_encoding", None, "Missing schema-3"),
++    ("__pantheon_checkpoint_schema", 2, "Invalid embedded checkpoint storage schema"),
++    ("__pantheon_checkpoint_schema", 3.0, "Invalid embedded checkpoint storage schema"),
++    ("__pantheon_checkpoint_schema", "3", "Invalid embedded checkpoint storage schema"),
++    ("__pantheon_text_encoding", 123, "Invalid embedded textual encoding metadata"),
++    ("__pantheon_text_encoding", "{", "Invalid embedded textual encoding metadata"),
++    ("__pantheon_text_encoding", "[]", "Invalid embedded textual encoding metadata"),
++    ("__pantheon_text_encoding", "{ }", "Noncanonical embedded textual encoding metadata"),
++    ("__pantheon_text_encoding", '{"a":"b","a":"b"}', "Noncanonical embedded textual encoding metadata"),
++])
++def test_schema3_invalid_embedded_metadata(posterior, paths, manifest, attribute, value, match):
++    saved = save_checkpoint(posterior, paths, manifest=manifest)
++    tree = _read_raw_checkpoint(paths)
++    stats = tree["sample_stats"].to_dataset().copy(deep=True)
++    if value is None:
++        del stats.attrs[attribute]
++    else:
++        stats.attrs[attribute] = value
++    tree["sample_stats"].dataset = stats
++    _write_raw_checkpoint(tree, paths, saved)
++    with pytest.raises(CheckpointError, match=match):
++        load_checkpoint(paths, expected_manifest=manifest)

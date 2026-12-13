@@ -1,0 +1,16 @@
+{
+  "acceptance_specification_sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+  "drift_coordinates_validated": 985,
+  "elapsed_seconds": 4.577174699996249,
+  "independent_closed_form_passed": true,
+  "modular_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "original_modular_operator_bitwise_exact": true,
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "phase": "5.8F.3d.1b",
+  "posterior_coordinates_labelled": 3608,
+  "protected_external_files": 52,
+  "protected_repository_files": 112,
+  "semantic_acceptance": "PASS",
+  "semantic_audit_manifest_sha256": "b37ab2d1315b1de443451d35082b59f02ee98ceda0d38de449e51ba969a3b3ce",
+  "statistical_equivalence": "PENDING"
+}

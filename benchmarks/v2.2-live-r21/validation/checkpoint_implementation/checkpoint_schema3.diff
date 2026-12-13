@@ -1,0 +1,267 @@
+--- checkpoint.py (schema 2)
++++ checkpoint.py (schema 3)
+@@ -29,10 +29,12 @@
+ from pantheon.model.indexing import IndexedObservations, StateIndex
+ 
+ 
+-CHECKPOINT_SCHEMA_VERSION = 2
+-_SUPPORTED_CHECKPOINT_SCHEMAS = (1, 2)
++CHECKPOINT_SCHEMA_VERSION = 3
++_SUPPORTED_CHECKPOINT_SCHEMAS = (1, 2, 3)
+ _TEXT_MASK_PREFIX = "__pantheon_text_missing_"
+ _TEXT_ENCODING_FIELD = "text_statistic_encoding"
++_STORAGE_SCHEMA_ATTR = "__pantheon_checkpoint_schema"
++_STORAGE_ENCODING_ATTR = "__pantheon_text_encoding"
+ CHECKPOINT_ENGINE = "h5netcdf"
+ 
+ SCALAR_POSTERIOR_VARIABLES = (
+@@ -663,7 +665,7 @@
+     posterior: xr.DataTree,
+     metadata,
+ ) -> xr.DataTree:
+-    """Validate schema-2 encoding and restore textual statistics."""
++    """Validate explicit missing masks and restore textual statistics."""
+ 
+     if not isinstance(metadata, dict):
+         raise CheckpointError("Invalid textual encoding metadata.")
+@@ -765,6 +767,194 @@
+     return posterior
+ 
+ 
++def _storage_group(posterior: xr.DataTree) -> xr.Dataset:
++    """Return the sampler-statistics dataset required by storage formats."""
++
++    if "sample_stats" not in posterior.children:
++        raise CheckpointError("Missing sample_stats group.")
++
++    return posterior["sample_stats"].to_dataset()
++
++
++def _reserved_text_masks(stats: xr.Dataset) -> set:
++    """Identify variables reserved for explicit text missing masks."""
++
++    return {
++        name
++        for name in stats.variables
++        if isinstance(name, str)
++        and name.startswith(_TEXT_MASK_PREFIX)
++    }
++
++
++def _encode_checkpoint_storage(
++    posterior: xr.DataTree,
++) -> tuple[xr.DataTree, dict]:
++    """Construct schema-3 storage without mutating caller-owned data."""
++
++    stats = _storage_group(posterior)
++
++    for name in (_STORAGE_SCHEMA_ATTR, _STORAGE_ENCODING_ATTR):
++        if name in stats.attrs:
++            raise CheckpointError(
++                f"Reserved checkpoint storage attribute: {name}"
++            )
++
++    encoded, metadata = _encode_text_statistics(posterior)
++
++    # The existing text encoder returns the original tree when there
++    # are no object-valued textual statistics. Always copy before
++    # adding storage attributes, including in the numeric-only case.
++    encoded = encoded.copy(deep=False)
++
++    stats = _storage_group(encoded)
++
++    attrs = deepcopy(dict(stats.attrs))
++    attrs[_STORAGE_SCHEMA_ATTR] = CHECKPOINT_SCHEMA_VERSION
++    attrs[_STORAGE_ENCODING_ATTR] = _canonical_json(metadata)
++
++    encoded["sample_stats"].dataset = stats.assign_attrs(attrs)
++
++    return encoded, metadata
++
++
++def _validate_storage_schema(
++    posterior: xr.DataTree,
++    manifest: dict,
++) -> None:
++    """Reject detectable inconsistencies between trace and manifest."""
++
++    stats = _storage_group(posterior)
++
++    version = manifest.get("schema_version")
++
++    has_schema = _STORAGE_SCHEMA_ATTR in stats.attrs
++    has_encoding = _STORAGE_ENCODING_ATTR in stats.attrs
++
++    masks = _reserved_text_masks(stats)
++
++    if version != 3:
++        if has_schema or has_encoding:
++            raise CheckpointError(
++                "Checkpoint storage schema mismatch: "
++                "schema-3 attributes in an older checkpoint."
++            )
++
++        if version in (None, 1):
++            if masks:
++                raise CheckpointError(
++                    "Checkpoint storage schema mismatch: "
++                    "text encoding masks in an older checkpoint."
++                )
++
++            if _TEXT_ENCODING_FIELD in manifest:
++                raise CheckpointError(
++                    "Checkpoint storage schema mismatch: "
++                    "text encoding metadata in an older manifest."
++                )
++
++        return
++
++    if not has_schema or not has_encoding:
++        raise CheckpointError(
++            "Missing schema-3 checkpoint storage attributes."
++        )
++
++    stored_version = stats.attrs[_STORAGE_SCHEMA_ATTR]
++
++    # NetCDF integer attributes may be returned as NumPy integers.
++    if (
++        isinstance(stored_version, (bool, np.bool_))
++        or not isinstance(stored_version, (int, np.integer))
++        or int(stored_version) != 3
++    ):
++        raise CheckpointError(
++            "Invalid embedded checkpoint storage schema."
++        )
++
++    stored_encoding = stats.attrs[_STORAGE_ENCODING_ATTR]
++
++    if not isinstance(stored_encoding, str):
++        raise CheckpointError(
++            "Invalid embedded textual encoding metadata."
++        )
++
++    try:
++        embedded = json.loads(stored_encoding)
++
++        if not isinstance(embedded, dict):
++            raise ValueError("Expected a JSON object.")
++
++        canonical = _canonical_json(embedded)
++
++    except (TypeError, ValueError) as exc:
++        raise CheckpointError(
++            "Invalid embedded textual encoding metadata."
++        ) from exc
++
++    # The writer always produces canonical JSON. This also rejects
++    # duplicate JSON keys and noncanonical embedded representations.
++    if stored_encoding != canonical:
++        raise CheckpointError(
++            "Noncanonical embedded textual encoding metadata."
++        )
++
++    external = manifest.get(_TEXT_ENCODING_FIELD)
++
++    if not isinstance(external, dict):
++        raise CheckpointError(
++            "Invalid textual encoding metadata."
++        )
++
++    try:
++        external_canonical = _canonical_json(external)
++
++    except (TypeError, ValueError) as exc:
++        raise CheckpointError(
++            "Invalid textual encoding metadata."
++        ) from exc
++
++    if canonical != external_canonical:
++        raise CheckpointError(
++            "Embedded and manifest textual encoding metadata disagree."
++        )
++
++
++def _decode_checkpoint_storage(
++    posterior: xr.DataTree,
++    manifest: dict,
++) -> xr.DataTree:
++    """Validate storage and restore the caller-facing representation."""
++
++    _validate_storage_schema(posterior, manifest)
++
++    version = manifest.get("schema_version")
++
++    if version in (2, 3):
++        _decode_text_statistics(
++            posterior,
++            manifest.get(_TEXT_ENCODING_FIELD),
++        )
++
++    if version == 3:
++        stats = _storage_group(posterior)
++
++        attrs = deepcopy(dict(stats.attrs))
++
++        del attrs[_STORAGE_SCHEMA_ATTR]
++        del attrs[_STORAGE_ENCODING_ATTR]
++
++        # assign_attrs merges attributes rather than removing them.
++        # Assign a replacement attribute dictionary to a separate
++        # dataset instead.
++        restored = stats.copy(deep=False)
++        restored.attrs = attrs
++
++        posterior["sample_stats"].dataset = restored
++
++    return posterior
++
++
+ def _require_absent(paths: CheckpointPaths) -> None:
+     for path in (paths.trace, paths.manifest):
+         if os.path.lexists(path):
+@@ -794,8 +984,9 @@
+ ) -> dict:
+     """Persist a validated posterior without replacing existing files.
+ 
+-    Object-valued textual sampler statistics use explicit missing masks.
+-    The caller-owned posterior is not modified.
++    Schema-3 storage binds the schema and textual encoding mapping
++    to the checksummed trace. Object-valued textual sampler statistics
++    use explicit missing masks. The caller-owned posterior is not modified.
+ 
+     Temporary files are created in the destination directory. Hard-link
+     publication provides no-clobber semantics on supported filesystems.
+@@ -836,7 +1027,7 @@
+             "Textual encoding metadata is reserved for checkpoint saving."
+         )
+ 
+-    encoded, text_metadata = _encode_text_statistics(posterior)
++    encoded, text_metadata = _encode_checkpoint_storage(posterior)
+ 
+     saved = deepcopy(manifest)
+     saved[_TEXT_ENCODING_FIELD] = text_metadata
+@@ -910,8 +1101,9 @@
+ ) -> tuple[xr.DataTree, dict]:
+     """Load a complete compatible checkpoint into memory.
+ 
+-    File handles are closed before returning. Schema-2 textual
+-    statistics are restored to object arrays with canonical None entries.
++    File handles are closed before returning. Schema-2 and schema-3
++    textual statistics are restored to object arrays with canonical None
++    entries. Schema-3 embedded storage metadata is validated and removed.
+     Schema-1 checkpoints retain their stored representation.
+ 
+     Legacy checkpoints require explicit permission and have weaker
+@@ -961,11 +1153,7 @@
+     ) as posterior:
+         posterior.load()
+ 
+-        if manifest.get("schema_version") == 2:
+-            _decode_text_statistics(
+-                posterior,
+-                manifest.get(_TEXT_ENCODING_FIELD),
+-            )
++        _decode_checkpoint_storage(posterior, manifest)
+ 
+         validate_posterior(
+             posterior,

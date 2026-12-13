@@ -1,0 +1,191 @@
+{
+  "active_test_like_files": [
+    "tests/test_augmentation.py",
+    "tests/test_complete_features_integration.py",
+    "tests/test_config.py",
+    "tests/test_corrections.py",
+    "tests/test_ergast.py",
+    "tests/test_familiarity.py",
+    "tests/test_familiarity_integration.py",
+    "tests/test_feature_builder.py",
+    "tests/test_feature_utils.py",
+    "tests/test_foundational_features_integration.py",
+    "tests/test_historical.py",
+    "tests/test_historical_integration.py",
+    "tests/test_inference_checkpoint.py",
+    "tests/test_inference_snapshot.py",
+    "tests/test_jolpica.py",
+    "tests/test_live.py",
+    "tests/test_live_integration.py",
+    "tests/test_local_benchmarks.py",
+    "tests/test_model_builder.py",
+    "tests/test_model_builder_regression.py",
+    "tests/test_model_drift.py",
+    "tests/test_model_drift_regression.py",
+    "tests/test_model_indexing.py",
+    "tests/test_model_indexing_regression.py",
+    "tests/test_model_likelihood_gradients.py",
+    "tests/test_model_likelihoods.py",
+    "tests/test_model_likelihoods_regression.py",
+    "tests/test_model_operator_assembly.py",
+    "tests/test_model_operators.py",
+    "tests/test_model_operators_regression.py",
+    "tests/test_model_rankings.py",
+    "tests/test_model_rankings_regression.py",
+    "tests/test_modern_features_integration.py",
+    "tests/test_observations.py",
+    "tests/test_observations_integration.py",
+    "tests/test_pace.py",
+    "tests/test_pace_integration.py",
+    "tests/test_qualifying.py",
+    "tests/test_qualifying_integration.py",
+    "tests/test_reference_release.py",
+    "tests/test_transforms.py"
+  ],
+  "attempt": "R1",
+  "documentation_git_blobs": {
+    "README.md": {
+      "filtered_git_blob": "9350039697cbae6eae29af451503ef135a7320b5",
+      "git_filter_changes_bytes": true,
+      "raw_git_blob": "85995aaa61a8791d5b49c572cff45fe7e82442d8",
+      "working_copy_sha256": "b4bc6f00cd692dd012ac5c930c773154c7a8894aed5039c6b5b7e6164cbaef6b"
+    },
+    "docs/checkpoints.md": {
+      "filtered_git_blob": "d744705d5ba9761dcc13eb39292dd21831a7853e",
+      "git_filter_changes_bytes": false,
+      "raw_git_blob": "d744705d5ba9761dcc13eb39292dd21831a7853e",
+      "working_copy_sha256": "387124ddcea19e27a5d6139d8cb4489080979acd3b444fe59e5aa3581d18c61d"
+    },
+    "docs/inference.md": {
+      "filtered_git_blob": "ed9c772b5051227d03ca85e92252fce8c1e67b0b",
+      "git_filter_changes_bytes": false,
+      "raw_git_blob": "ed9c772b5051227d03ca85e92252fce8c1e67b0b",
+      "working_copy_sha256": "4620863a93cf32fba220269644a097a068c7fab726b464f65097ac167cc0802b"
+    },
+    "docs/validation.md": {
+      "filtered_git_blob": "354f0d3748446df812e9bad1a30956755557e66b",
+      "git_filter_changes_bytes": false,
+      "raw_git_blob": "354f0d3748446df812e9bad1a30956755557e66b",
+      "working_copy_sha256": "62925009344932a1f65ea16498903b0551a3cd47a6aa2b393e20568b1e567265"
+    }
+  },
+  "historical_test_like_files": [
+    "benchmarks/v2.2-live-r21/validation/regression_audit/test_inference_checkpoint.py",
+    "benchmarks/v2.2-live-r21/validation/regression_audit/test_schema3_runtime_smoke.py",
+    "benchmarks/v2.2-live-r21/validation/regression_implementation/test_inference_checkpoint_after.py",
+    "benchmarks/v2.2-live-r21/validation/regression_implementation/test_inference_checkpoint_before.py",
+    "benchmarks/v2.2-live-r21/validation/runtime_smoke/test_schema3_runtime_smoke.py"
+  ],
+  "phase": "5.8H.1c",
+  "pytest_collection_performed": false,
+  "pytest_configuration": {
+    "testpaths": [
+      "tests"
+    ]
+  },
+  "relative_links": [
+    {
+      "document": "README.md",
+      "resolved": "docs/inference.md",
+      "status": "PASS",
+      "target": "docs/inference.md"
+    },
+    {
+      "document": "README.md",
+      "resolved": "docs/checkpoints.md",
+      "status": "PASS",
+      "target": "docs/checkpoints.md"
+    },
+    {
+      "document": "README.md",
+      "resolved": "docs/validation.md",
+      "status": "PASS",
+      "target": "docs/validation.md"
+    },
+    {
+      "document": "docs/inference.md",
+      "resolved": "docs/checkpoints.md",
+      "status": "PASS",
+      "target": "checkpoints.md"
+    },
+    {
+      "document": "docs/inference.md",
+      "resolved": "docs/validation.md",
+      "status": "PASS",
+      "target": "validation.md"
+    },
+    {
+      "document": "docs/checkpoints.md",
+      "resolved": "docs/validation.md",
+      "status": "PASS",
+      "target": "validation.md"
+    },
+    {
+      "document": "docs/validation.md",
+      "resolved": "benchmarks/v2.2-live-r21/validation/README.md",
+      "status": "PASS",
+      "target": "../benchmarks/v2.2-live-r21/validation/README.md"
+    },
+    {
+      "document": "docs/validation.md",
+      "resolved": "benchmarks/v2.2-live-r21/validation/acceptance_summary.json",
+      "status": "PASS",
+      "target": "../benchmarks/v2.2-live-r21/validation/acceptance_summary.json"
+    },
+    {
+      "document": "docs/validation.md",
+      "resolved": "benchmarks/v2.2-live-r21/validation/durable_evidence_acceptance.json",
+      "status": "PASS",
+      "target": "../benchmarks/v2.2-live-r21/validation/durable_evidence_acceptance.json"
+    },
+    {
+      "document": "docs/validation.md",
+      "resolved": "benchmarks/v2.2-live-r21/validation/validation_manifest.json",
+      "status": "PASS",
+      "target": "../benchmarks/v2.2-live-r21/validation/validation_manifest.json"
+    },
+    {
+      "document": "docs/validation.md",
+      "resolved": "benchmarks/v2.2-live-r21/validation/external_artifacts.json",
+      "status": "PASS",
+      "target": "../benchmarks/v2.2-live-r21/validation/external_artifacts.json"
+    },
+    {
+      "document": "docs/validation.md",
+      "resolved": "benchmarks/v2.2-live-r21/validation/artifact_provenance.json",
+      "status": "PASS",
+      "target": "../benchmarks/v2.2-live-r21/validation/artifact_provenance.json"
+    },
+    {
+      "document": "docs/validation.md",
+      "resolved": "benchmarks/v2.2-live-r21/validation/scientific_reference/acceptance_specification.json",
+      "status": "PASS",
+      "target": "../benchmarks/v2.2-live-r21/validation/scientific_reference/acceptance_specification.json"
+    },
+    {
+      "document": "docs/validation.md",
+      "resolved": "benchmarks/v2.2-live-r21/validation/scientific_equivalence/scientific_equivalence_acceptance.json",
+      "status": "PASS",
+      "target": "../benchmarks/v2.2-live-r21/validation/scientific_equivalence/scientific_equivalence_acceptance.json"
+    },
+    {
+      "document": "docs/validation.md",
+      "resolved": "benchmarks/v2.2-live-r21/validation/regression_acceptance/regression_acceptance.json",
+      "status": "PASS",
+      "target": "../benchmarks/v2.2-live-r21/validation/regression_acceptance/regression_acceptance.json"
+    },
+    {
+      "document": "docs/validation.md",
+      "resolved": "benchmarks/v2.2-live-r21/validation/production_compatibility/production_compatibility_acceptance.json",
+      "status": "PASS",
+      "target": "../benchmarks/v2.2-live-r21/validation/production_compatibility/production_compatibility_acceptance.json"
+    },
+    {
+      "document": "docs/validation.md",
+      "resolved": "benchmarks/v2.2-live-r21/validation/independent_verification/independent_verification_acceptance.json",
+      "status": "PASS",
+      "target": "../benchmarks/v2.2-live-r21/validation/independent_verification/independent_verification_acceptance.json"
+    }
+  ],
+  "required_pytest_scope": "tests"
+}

@@ -1,0 +1,48 @@
+{
+  "duplicate_content_groups": 13,
+  "durable_consolidation": "PENDING",
+  "elapsed_seconds": 7.850062899990007,
+  "evidence_inventory": "PASS",
+  "fingerprint_verified_files": 129,
+  "git_state_unchanged": true,
+  "historical_fingerprint_anchors": 37,
+  "inventoried_bytes": 273353918,
+  "inventoried_files": 133,
+  "permanent_inference_regressions": 242,
+  "phase": "5.8G.5a",
+  "production_compatibility_gates": 11,
+  "protected_external_files": 133,
+  "protected_repository_files": 112,
+  "redundant_bytes": 14051425,
+  "retention_decisions": "PROVISIONAL",
+  "retention_summary": {
+    "exclude_generated_cache": {
+      "bytes": 92082,
+      "files": 2,
+      "unique_content_bytes": 92082,
+      "unique_content_files": 2
+    },
+    "external_archive": {
+      "bytes": 245066960,
+      "files": 3,
+      "unique_content_bytes": 245066960,
+      "unique_content_files": 3
+    },
+    "manual_review": {
+      "bytes": 9586,
+      "files": 2,
+      "unique_content_bytes": 9586,
+      "unique_content_files": 2
+    },
+    "repository_candidate": {
+      "bytes": 28185290,
+      "files": 126,
+      "unique_content_bytes": 14133865,
+      "unique_content_files": 107
+    }
+  },
+  "scientific_acceptance": "PASS",
+  "source_directories": 15,
+  "verified_manifest_count": 11,
+  "verified_payload_references": 95
+}

@@ -1,0 +1,41 @@
+{
+  "baseline_commit": "6a0977432674b5df560b7451118fff9197c2afd3",
+  "benchmark": "v2.2-live-r21",
+  "checkpoint_schema": 3,
+  "checkpoint_source_sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+  "durable_consolidation": "PENDING_INDEPENDENT_VERIFICATION",
+  "final_phase_acceptance": "PENDING",
+  "full_repository_regression": "PENDING",
+  "permanent_inference_regressions": {
+    "acceptance": "PASS",
+    "collected": 242,
+    "passed": 242
+  },
+  "phase": "5.8",
+  "production_compatibility": {
+    "acceptance": "PASS",
+    "gates": {
+      "G4_A_accepted_fingerprints": "PASS",
+      "G4_B_legacy_permission_required": "PASS",
+      "G4_C_legacy_compatibility": "PASS",
+      "G4_D_schema2_compatibility": "PASS",
+      "G4_E_historical_loader_equivalence": "PASS",
+      "G4_F_schema3_production_roundtrip": "PASS",
+      "G4_G_exact_payload_preservation": "PASS",
+      "G4_H_embedded_storage_metadata": "PASS",
+      "G4_I_production_downgrade_rejection": "PASS",
+      "G4_J_integrity_preserved": "PASS",
+      "G4_K_no_guarded_execution": "PASS"
+    }
+  },
+  "regression_source_sha256": "c6f750384316fe2831e0db2cdecd8299480d0f035503d5b824a9ba89472cbe76",
+  "runtime_smoke_acceptance": "PASS",
+  "scientific_acceptance": "PASS",
+  "scientific_gates": {
+    "gate_A": "PASS",
+    "gate_B": "PASS",
+    "gate_C": "PASS",
+    "gate_D": "PASS",
+    "gate_E": "PASS"
+  }
+}

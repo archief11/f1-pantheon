@@ -1,0 +1,1287 @@
+{
+  "artifacts": [
+    {
+      "bytes": 770,
+      "category": "reference_diagnostics",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "chain_summary.csv",
+      "sha256": "99284e797b7e08ab09cad38bfe78378715451d5357a30e54b2822a85ddbffdd3"
+    },
+    {
+      "bytes": 303845,
+      "category": "reference_diagnostics",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "coordinate_metadata.json",
+      "sha256": "a2ff4888ffbf2bf1beeb18345df8b7d59d8f0bfc53ce819c2d658418f49dc9a7"
+    },
+    {
+      "bytes": 1471107,
+      "category": "reference_diagnostics",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "coordinate_summary.csv",
+      "sha256": "27dacf1fb689a9c59b48b097809d148f7edda85d50dd51eb60a7d52246e6dfae"
+    },
+    {
+      "bytes": 2460,
+      "category": "reference_diagnostics",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "parameter_block_summary.csv",
+      "sha256": "946ac1f299c9fe7f959c20a04a3819bbb642343c08884c2c04c7f24023cd6e63"
+    },
+    {
+      "bytes": 452355,
+      "category": "reference_diagnostics",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "reference_diagnostics.npz",
+      "sha256": "9061d99fb7cc4496b731b240eb8affb2eab478a25c8bf9137af788846a79b181"
+    },
+    {
+      "bytes": 7566,
+      "category": "reference_diagnostics",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "reference_manifest.json",
+      "sha256": "64c18d36d2d426e18f364dd357ad9bf4dd92f34180a727e5ab1677f46e175dbe"
+    },
+    {
+      "bytes": 4844,
+      "category": "scientific_reference",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "acceptance_specification.json",
+      "sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1"
+    },
+    {
+      "bytes": 7003,
+      "category": "scientific_reference",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "constructor_state_mapping.csv",
+      "sha256": "f1980d9b549721944c2b1f1b691024d3746f80065911955904eaacce5ea4ae45"
+    },
+    {
+      "bytes": 23113,
+      "category": "scientific_reference",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "driver_state_mapping.csv",
+      "sha256": "57d8374d7254c44481a481e8134b9c542818e1cd1d51c90b3c1a0b5f029da072"
+    },
+    {
+      "bytes": 2470,
+      "category": "scientific_reference",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "global_correlations.csv",
+      "sha256": "41c34d5ec74ac2af22861545425cb4a4cbcbe51b50629badd4ae8ff05bf4de53"
+    },
+    {
+      "bytes": 2118,
+      "category": "scientific_reference",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "live_constructor_ranks.csv",
+      "sha256": "c73e33003ad3011eff05e589a7a6b351f30dffe473803f2732bb4c102798b9c2"
+    },
+    {
+      "bytes": 1539,
+      "category": "scientific_reference",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "live_constructor_superiority.csv",
+      "sha256": "614e9d427deac48fa6147ede9f527de2f569a3907d84b6698ce7bee2008d04b5"
+    },
+    {
+      "bytes": 11867,
+      "category": "scientific_reference",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "live_driver_ranks.csv",
+      "sha256": "35520bea347d4f52996393d8417a55c4362a717956f1084e5e49a2a0e78c4ced"
+    },
+    {
+      "bytes": 13289,
+      "category": "scientific_reference",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "live_driver_superiority.csv",
+      "sha256": "e116d9c0e7819bc1908bd22cf4122f894dc229308d42c73ab0317dc91c2739c4"
+    },
+    {
+      "bytes": 6303026,
+      "category": "scientific_reference",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_contrasts.csv",
+      "sha256": "0a38ee413c9ff24a7f7e8b9b2903df99e05353cf6a02e032f6a7996488287fb5"
+    },
+    {
+      "bytes": 2499,
+      "category": "scientific_reference",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_reference_manifest.json",
+      "sha256": "8c1da623fd3f732fb8c7f5a6208977fd6cd928e44eb88881d41726c9a93669e2"
+    },
+    {
+      "bytes": 3392,
+      "category": "scientific_reference",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "unique_driver_mapping.csv",
+      "sha256": "f5424cba1f363550dfaebac02021553df3a50317199c360e4607a225a1ae6f42"
+    },
+    {
+      "bytes": 2998,
+      "category": "production",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_manifest.json",
+      "sha256": "34d4aa16a9ef3488d6f9856976c5820871f032768d5c21e2752e774e97e0c642"
+    },
+    {
+      "bytes": 116623811,
+      "category": "production",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "external_archive",
+      "relative_path": "joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_nutpie_jax_1000x1000_4chain.nc",
+      "sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c"
+    },
+    {
+      "bytes": 651,
+      "category": "production",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "production_engineering_acceptance.json",
+      "sha256": "c61a5a78be784c3a4a8ebda1c87391fe199078b94f499101a3b4c5bdae3b4c4e"
+    },
+    {
+      "bytes": 2277,
+      "category": "production",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "production_execution_report.json",
+      "sha256": "68997c806fb9cd590866e0765831d051239028f06c34c4322bf93468f215af59"
+    },
+    {
+      "bytes": 3711,
+      "category": "production",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "production_preflight.json",
+      "sha256": "8776138c33019d2d0a9e01f09582d5114f28310e1b1bd0344162838fd6157184"
+    },
+    {
+      "bytes": 884,
+      "category": "production",
+      "fingerprint_verified": false,
+      "historically_anchored": false,
+      "proposed_retention": "manual_review",
+      "relative_path": "sampling_completed.json",
+      "sha256": "7790b999383282d8723b84389a80718334c581db7a74241fcde5c0496c472bf4"
+    },
+    {
+      "bytes": 3002,
+      "category": "convergence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "comparative_convergence.json",
+      "sha256": "728fd3b38fd9cfdcf57861b9f95f41b14fd25b507a54587fd4363b8f2e147065"
+    },
+    {
+      "bytes": 828,
+      "category": "convergence",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "convergence_acceptance.json",
+      "sha256": "47531e10a3f0d0245cca990589abf2b8371017a51ce2421fa841232474180eab"
+    },
+    {
+      "bytes": 1790,
+      "category": "convergence",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "diagnostic_manifest.json",
+      "sha256": "a6b2618d00f93a4f7e8567123fc03f49b511ad54d8957bac1612f510ea08bb9e"
+    },
+    {
+      "bytes": 498,
+      "category": "convergence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "modular_chain_summary.csv",
+      "sha256": "f5c356b3e1d38547a27596e15d56248bcaad6d69a277dae8de3dccc71b9ad2ab"
+    },
+    {
+      "bytes": 51,
+      "category": "convergence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "modular_convergence_failures.csv",
+      "sha256": "2ed810913b3701dc3085f650d0310ab77229a63c8431678a810780feba665eea"
+    },
+    {
+      "bytes": 1266070,
+      "category": "convergence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "modular_coordinate_summary.csv",
+      "sha256": "d43a0cbb5ca072498092771f9293c25303a0e3830a6b6d9507a6d6401ef06f66"
+    },
+    {
+      "bytes": 452355,
+      "category": "convergence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "modular_diagnostics.npz",
+      "sha256": "f5796e6971559465fe05c9ba6eb26a0e2f2105184c3fa01334fcdbd1da574f18"
+    },
+    {
+      "bytes": 1749,
+      "category": "convergence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "modular_parameter_blocks.csv",
+      "sha256": "76bc580e64bd6641ea6e881797e46b8c1ac3d8d30766a08943f7c16efa0c78e1"
+    },
+    {
+      "bytes": 498,
+      "category": "convergence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "original_chain_summary.csv",
+      "sha256": "f5c356b3e1d38547a27596e15d56248bcaad6d69a277dae8de3dccc71b9ad2ab"
+    },
+    {
+      "bytes": 1266070,
+      "category": "convergence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "original_coordinate_summary.csv",
+      "sha256": "d43a0cbb5ca072498092771f9293c25303a0e3830a6b6d9507a6d6401ef06f66"
+    },
+    {
+      "bytes": 1749,
+      "category": "convergence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "original_parameter_blocks.csv",
+      "sha256": "76bc580e64bd6641ea6e881797e46b8c1ac3d8d30766a08943f7c16efa0c78e1"
+    },
+    {
+      "bytes": 5518,
+      "category": "reproduction",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "attribute_differences.json",
+      "sha256": "bd8a4590c021af2b4a7022a268a1532437ecb6497e6d96d863bf7ded21ba1317"
+    },
+    {
+      "bytes": 40484,
+      "category": "reproduction",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "datatree_array_comparison.json",
+      "sha256": "411cd3c399bead5374a9cc077cc3694049f8e0f6e229ca8768fb1c32e64f56fe"
+    },
+    {
+      "bytes": 8292,
+      "category": "reproduction",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "diagnostic_array_comparison.json",
+      "sha256": "380cc9b9ed7331b0bf1d6d4ee2aa1416c7248611c308eb5f589bbbb431610517"
+    },
+    {
+      "bytes": 1879,
+      "category": "reproduction",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "posterior_chain_comparison.csv",
+      "sha256": "31a6c52feffda5912bb2b1097af3703163f536f1bf06d85e3cc39a9d841a69b2"
+    },
+    {
+      "bytes": 140574,
+      "category": "reproduction",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "posterior_coordinate_comparison.csv",
+      "sha256": "11a22460a0087db5f834194fc7ca6e291d3c3799c69bfd7f6140c92a21970654"
+    },
+    {
+      "bytes": 122,
+      "category": "reproduction",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "posterior_differing_coordinates.csv",
+      "sha256": "dcf353afde524130e7895f4b0d3d8a17b5c1b72407efec03320c32e5431004aa"
+    },
+    {
+      "bytes": 11526,
+      "category": "reproduction",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "posterior_variable_comparison.json",
+      "sha256": "9c480b6776b7b6f5754724e9f2ead37e29e1e113b970a6f832dc4be832b8718c"
+    },
+    {
+      "bytes": 1131,
+      "category": "reproduction",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "reproduction_acceptance.json",
+      "sha256": "c0271ccc64fd1ae2b9f6e46129b29d509c3425e1b70be8d225db51e8b97c7d56"
+    },
+    {
+      "bytes": 1688,
+      "category": "reproduction",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "reproduction_manifest.json",
+      "sha256": "24da4d0312227a469b3886adf3946817f87a42a8221a94f1056e1f533b3f80e8"
+    },
+    {
+      "bytes": 1392,
+      "category": "reproduction",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "reproduction_summary.json",
+      "sha256": "f6e80e1e14d208e82847ecb8e072cc6b343c8d3d73327bd3f1417e240094e3a5"
+    },
+    {
+      "bytes": 66085,
+      "category": "semantic_alignment",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "drift_column_audit.csv",
+      "sha256": "99ecd419378de4c79657c0f1d514f94f5612e9e676713fb078c56006794bc155"
+    },
+    {
+      "bytes": 33161,
+      "category": "semantic_alignment",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "drift_coordinate_mapping.csv",
+      "sha256": "d31cfa8b16cf907365097bfd6601e4e06f01fab427a85998df9d6a9d82ec5da3"
+    },
+    {
+      "bytes": 81866,
+      "category": "semantic_alignment",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "drift_operator_comparison.npz",
+      "sha256": "fe8e8a40a1acbb02b1308c539d46526de5bf4bc03bcbc9e8a0211c8e26bd6a44"
+    },
+    {
+      "bytes": 254549,
+      "category": "semantic_alignment",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "posterior_semantic_mapping.csv",
+      "sha256": "e57188ea800b04f8b9a97188299508c64d11300c71275616c54dc07b9cd8eabd"
+    },
+    {
+      "bytes": 799,
+      "category": "semantic_alignment",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "semantic_audit_acceptance.json",
+      "sha256": "d37687c4309e7dff43a73f3c1b13940e15e4668d3d89a1a778dec664fbe552d2"
+    },
+    {
+      "bytes": 1556,
+      "category": "semantic_alignment",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "semantic_audit_manifest.json",
+      "sha256": "b37ab2d1315b1de443451d35082b59f02ee98ceda0d38de449e51ba969a3b3ce"
+    },
+    {
+      "bytes": 1511,
+      "category": "semantic_alignment",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "semantic_audit_summary.json",
+      "sha256": "7cde26be38b866ebd42dfad74522967a9ca41d9e61877da4240de88fc13e2bf6"
+    },
+    {
+      "bytes": 1160,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "gate_C_mean_mcse_investigations.csv",
+      "sha256": "7ade220ebc7dd306f57c27d951cd37d9477a74e7e1a751dcd52c72b2758f64e6"
+    },
+    {
+      "bytes": 875,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "gate_C_parameter_blocks.csv",
+      "sha256": "000b71779ae03d0defc8b71c7fdd259e408b6c2c5a668b5d52386472108d6c81"
+    },
+    {
+      "bytes": 889,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "gate_D_dispersion_blocks.csv",
+      "sha256": "8fc8df54b5d7f4c34db5193fc592cded28eff99fda914b09516e4a21b95a366e"
+    },
+    {
+      "bytes": 5618,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "gate_D_quantile_blocks.csv",
+      "sha256": "5f7aab3dbb91e82d443eebe1d9c4269024d2624811140bd1e5d87d8060556a91"
+    },
+    {
+      "bytes": 1148,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "gate_D_sd_mcse_investigations.csv",
+      "sha256": "e3891f0c387ed172641e6fbe7405cd9e8f9074a6180685b53224988b96b9fb89"
+    },
+    {
+      "bytes": 73,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "marginal_acceptance_failures.csv",
+      "sha256": "edb2fe3419a6dd7302d731ea9972e47007a64367ec59c58e0d73194a28f5c95b"
+    },
+    {
+      "bytes": 79,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "marginal_active_investigations.csv",
+      "sha256": "7d11942399054d78bd9e519443aa9c2d8e2ffb5d9d51741f0512b6914a8d8486"
+    },
+    {
+      "bytes": 2339496,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "marginal_coordinate_comparison.csv",
+      "sha256": "7233774a729145e821ed6ba20a05ff0a403051808c7a613bc6d9d29bcb52f6be"
+    },
+    {
+      "bytes": 1002,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "marginal_equivalence_acceptance.json",
+      "sha256": "00c965b2e5e287903cb201b6497724a2cd81390b46bba940d0d626d84a1a6a19"
+    },
+    {
+      "bytes": 2685,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "marginal_equivalence_manifest.json",
+      "sha256": "cbaa53182e1e158a924cad920b6b90467ee0ea889424efec746b3de2e8193744"
+    },
+    {
+      "bytes": 3301,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "marginal_equivalence_summary.json",
+      "sha256": "cdf1c3113bbcf03f26f323672c1effb30c164c6a4c534df278b92829dc089089"
+    },
+    {
+      "bytes": 10795,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "marginal_hard_acceptance_checks.csv",
+      "sha256": "38d5e71b675a348aab35cad51f5ad2f63246914eb307185fe4e4ef1af5bd8bf3"
+    },
+    {
+      "bytes": 3883,
+      "category": "marginal_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "marginal_mcse_investigation_checks.csv",
+      "sha256": "624404353ec8be43851abf8f9dadd1a7ea791eefc2f0c911ad298ee861269371"
+    },
+    {
+      "bytes": 6303026,
+      "category": "scientific_contrasts",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "modular_scientific_contrasts.csv",
+      "sha256": "0a38ee413c9ff24a7f7e8b9b2903df99e05353cf6a02e032f6a7996488287fb5"
+    },
+    {
+      "bytes": 6303026,
+      "category": "scientific_contrasts",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "original_scientific_contrasts.csv",
+      "sha256": "0a38ee413c9ff24a7f7e8b9b2903df99e05353cf6a02e032f6a7996488287fb5"
+    },
+    {
+      "bytes": 1871,
+      "category": "scientific_contrasts",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_contrast_acceptance.json",
+      "sha256": "2ed8ae10aaaa341af31a6c7a902f25e813901f3e3b9422d7381f226acf4aa805"
+    },
+    {
+      "bytes": 61,
+      "category": "scientific_contrasts",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_contrast_active_investigations.csv",
+      "sha256": "7f702ae031764e1917cef97cad2455cb547f3cb0c9ce9c8c9f087e84225441c8"
+    },
+    {
+      "bytes": 11816778,
+      "category": "scientific_contrasts",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "external_archive",
+      "relative_path": "scientific_contrast_comparison.csv",
+      "sha256": "48f4e7219e496f277287d4040a052d3bb2d9a69d551ca585d25a91d3f575cfad"
+    },
+    {
+      "bytes": 45,
+      "category": "scientific_contrasts",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_contrast_failures.csv",
+      "sha256": "26cec7180215e20961a3b98c81dc902a4da79c551e3898e8bec693669e149b59"
+    },
+    {
+      "bytes": 6513,
+      "category": "scientific_contrasts",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_contrast_hard_checks.csv",
+      "sha256": "d3cf0d1a1c7a394a5b7cba28d70ce60a31434a232da8e2a7959577a2e1a0fd04"
+    },
+    {
+      "bytes": 1997,
+      "category": "scientific_contrasts",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_contrast_manifest.json",
+      "sha256": "47a8db53655e6a51835daaeacc2942d68edd24502d6efbc8977aa0024da26449"
+    },
+    {
+      "bytes": 2737,
+      "category": "scientific_contrasts",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_contrast_mcse_checks.csv",
+      "sha256": "1bb505298171e46a7acc7e063f92b33b52d2f80ca229f530d276a99d41e18de9"
+    },
+    {
+      "bytes": 1647,
+      "category": "scientific_contrasts",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_contrast_summary.json",
+      "sha256": "f723f9e3b8e31e5b4a5da7e1eee32e5ab09174f1599c1d6e70ae5206daf5c68c"
+    },
+    {
+      "bytes": 4579,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "global_correlations_comparison.csv",
+      "sha256": "e259a3c71cc649373f0b5f9e3b2b7cf2e9461a3c53fa78a1c819599fddb0c2cf"
+    },
+    {
+      "bytes": 7078,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "live_constructor_ranks_comparison.csv",
+      "sha256": "a7044208f02a671564c14938b6fa28852f3b59b6624c32a1ba624814d857566c"
+    },
+    {
+      "bytes": 3022,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "live_constructor_superiority_comparison.csv",
+      "sha256": "61b4b106999e90180aec12e985ecf78f7956a57c05bbdf44c26d41d21db7e176"
+    },
+    {
+      "bytes": 37579,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "live_driver_ranks_comparison.csv",
+      "sha256": "bae7a151bd04dc844306315fb07fe14f79eb7c1ff07abe36486eb3ba8c32880e"
+    },
+    {
+      "bytes": 24520,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "live_driver_superiority_comparison.csv",
+      "sha256": "b62d75a3f3a65a62bae82bdccb85cf82a6a62955be50f571515c9c489e6eb78d"
+    },
+    {
+      "bytes": 2470,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "modular_global_correlations.csv",
+      "sha256": "41c34d5ec74ac2af22861545425cb4a4cbcbe51b50629badd4ae8ff05bf4de53"
+    },
+    {
+      "bytes": 2118,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "modular_live_constructor_ranks.csv",
+      "sha256": "c73e33003ad3011eff05e589a7a6b351f30dffe473803f2732bb4c102798b9c2"
+    },
+    {
+      "bytes": 1539,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "modular_live_constructor_superiority.csv",
+      "sha256": "614e9d427deac48fa6147ede9f527de2f569a3907d84b6698ce7bee2008d04b5"
+    },
+    {
+      "bytes": 11867,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "modular_live_driver_ranks.csv",
+      "sha256": "35520bea347d4f52996393d8417a55c4362a717956f1084e5e49a2a0e78c4ced"
+    },
+    {
+      "bytes": 13289,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "modular_live_driver_superiority.csv",
+      "sha256": "e116d9c0e7819bc1908bd22cf4122f894dc229308d42c73ab0317dc91c2739c4"
+    },
+    {
+      "bytes": 2470,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "original_global_correlations.csv",
+      "sha256": "41c34d5ec74ac2af22861545425cb4a4cbcbe51b50629badd4ae8ff05bf4de53"
+    },
+    {
+      "bytes": 2118,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "original_live_constructor_ranks.csv",
+      "sha256": "c73e33003ad3011eff05e589a7a6b351f30dffe473803f2732bb4c102798b9c2"
+    },
+    {
+      "bytes": 1539,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "original_live_constructor_superiority.csv",
+      "sha256": "614e9d427deac48fa6147ede9f527de2f569a3907d84b6698ce7bee2008d04b5"
+    },
+    {
+      "bytes": 11867,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "original_live_driver_ranks.csv",
+      "sha256": "35520bea347d4f52996393d8417a55c4362a717956f1084e5e49a2a0e78c4ced"
+    },
+    {
+      "bytes": 13289,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "original_live_driver_superiority.csv",
+      "sha256": "e116d9c0e7819bc1908bd22cf4122f894dc229308d42c73ab0317dc91c2739c4"
+    },
+    {
+      "bytes": 2317,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_descriptive_checks.csv",
+      "sha256": "1bab02229ad1836324dc33618a774fe8e6dbe5c4827e92559999249b2f190a56"
+    },
+    {
+      "bytes": 1899,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_equivalence_acceptance.json",
+      "sha256": "aaec41104042dcd141bd59e900b6d9e327baa58268b0bb2e4d9da88689f7d355"
+    },
+    {
+      "bytes": 4179,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_equivalence_manifest.json",
+      "sha256": "6d1cc0d3d61b734f500665a4c294a9acd6274a8fcc49f1001426a2ee14a9ac88"
+    },
+    {
+      "bytes": 1549,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_equivalence_summary.json",
+      "sha256": "8ddbf39cd00d243ce22ad674f25c5cfa9bf1aa0bf6b7943454a63589166f85a4"
+    },
+    {
+      "bytes": 726,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_hard_checks.csv",
+      "sha256": "f1559ab82a7cd27c72a4db2afcee5ef2a828fce13ff13609a2f141a6272defca"
+    },
+    {
+      "bytes": 47,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_hard_failures.csv",
+      "sha256": "bf06aafff1e751219da0774bb59eb2f93c5be595a958801f52d2c79843bc4b96"
+    },
+    {
+      "bytes": 202,
+      "category": "scientific_equivalence",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "scientific_rank_tie_audit.csv",
+      "sha256": "6185174f00afa197d1a0c56c55a74d8b3d4ad8d48b8f8dd64bf27982c3ee126f"
+    },
+    {
+      "bytes": 34476,
+      "category": "checkpoint_implementation",
+      "fingerprint_verified": false,
+      "historically_anchored": false,
+      "proposed_retention": "exclude_generated_cache",
+      "relative_path": "__pycache__/checkpoint_schema2.cpython-312.pyc",
+      "sha256": "738c1415755a8620327a9c992118f6830523161d7ca9897204138e6fb20552ee"
+    },
+    {
+      "bytes": 27965,
+      "category": "checkpoint_implementation",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "checkpoint_schema2.py",
+      "sha256": "025343b079ab639d7db504a14d953e70d88f2811c85f19bcc7ea09fbd8011de9"
+    },
+    {
+      "bytes": 8702,
+      "category": "checkpoint_implementation",
+      "fingerprint_verified": false,
+      "historically_anchored": false,
+      "proposed_retention": "manual_review",
+      "relative_path": "checkpoint_schema3.diff",
+      "sha256": "c82654adede1e88a865c98f75c45c6826c5f5ec7f1347bf037a9abafdd779088"
+    },
+    {
+      "bytes": 33664,
+      "category": "checkpoint_implementation",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "checkpoint_schema3.py",
+      "sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef"
+    },
+    {
+      "bytes": 1570,
+      "category": "checkpoint_implementation",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "implementation_report.json",
+      "sha256": "80f6e94fdc89271f8a065e9990a85fa456a5183785677d994e29f47ac61c110f"
+    },
+    {
+      "bytes": 57606,
+      "category": "runtime_smoke",
+      "fingerprint_verified": false,
+      "historically_anchored": false,
+      "proposed_retention": "exclude_generated_cache",
+      "relative_path": "__pycache__/test_schema3_runtime_smoke.cpython-312-pytest-9.0.3.pyc",
+      "sha256": "fdefe135a512b2dbeb07d4fd858e51b5ea1a54e6be74623f38652f730359af93"
+    },
+    {
+      "bytes": 1091,
+      "category": "runtime_smoke",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "runtime_smoke_acceptance.json",
+      "sha256": "af91b072586788500b8b3a4bb47c31695f5ee603a32b503b76e1268781d14fb2"
+    },
+    {
+      "bytes": 2643,
+      "category": "runtime_smoke",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "runtime_smoke_report.json",
+      "sha256": "3e4a627e548d35123c4c790b5d5ab11f2a1f741963b00c908e100080dd48ba46"
+    },
+    {
+      "bytes": 16716,
+      "category": "runtime_smoke",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "test_schema3_runtime_smoke.py",
+      "sha256": "6dc9d36bb9d04cae5b07679a65c7733d4f900f0638c29739d7d67d3afdebf724"
+    },
+    {
+      "bytes": 33664,
+      "category": "regression_audit",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "checkpoint.py",
+      "sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef"
+    },
+    {
+      "bytes": 27965,
+      "category": "regression_audit",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "checkpoint_schema2.py",
+      "sha256": "025343b079ab639d7db504a14d953e70d88f2811c85f19bcc7ea09fbd8011de9"
+    },
+    {
+      "bytes": 1121,
+      "category": "regression_audit",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "regression_audit_manifest.json",
+      "sha256": "3af948abb6115ebdbd4e67dd73b3075ccbdb2ffa57f2faae1e119bda7d4d4d24"
+    },
+    {
+      "bytes": 56599,
+      "category": "regression_audit",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "regression_source_audit.json",
+      "sha256": "bfc42f258f25a2ca6d5f7a99b0d1020a6958ba8270d866abf205cfae3e4485fa"
+    },
+    {
+      "bytes": 43495,
+      "category": "regression_audit",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "regression_source_blocks.json",
+      "sha256": "6f33f3b99e5378555b93bf10a6425221a24d704ea197d34ed9e20a8704e9cd45"
+    },
+    {
+      "bytes": 36145,
+      "category": "regression_audit",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "test_inference_checkpoint.py",
+      "sha256": "7cce2e24efc69f4f3d122fdc57d432af144f5f9129eccf49ffa41467d37f526e"
+    },
+    {
+      "bytes": 16716,
+      "category": "regression_audit",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "test_schema3_runtime_smoke.py",
+      "sha256": "6dc9d36bb9d04cae5b07679a65c7733d4f900f0638c29739d7d67d3afdebf724"
+    },
+    {
+      "bytes": 3400,
+      "category": "regression_implementation",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "regression_implementation_report.json",
+      "sha256": "f28bab5bfdaff4db933b880c19c5d464103cac6e80cae48340d4d2a12413f36d"
+    },
+    {
+      "bytes": 13140,
+      "category": "regression_implementation",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "regression_schema3.diff",
+      "sha256": "7fe330a4731bb2a85b8d2c12d1efc5120ee8b1015b8457d516e7e74a5a022fd5"
+    },
+    {
+      "bytes": 45093,
+      "category": "regression_implementation",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "test_inference_checkpoint_after.py",
+      "sha256": "c6f750384316fe2831e0db2cdecd8299480d0f035503d5b824a9ba89472cbe76"
+    },
+    {
+      "bytes": 36145,
+      "category": "regression_implementation",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "test_inference_checkpoint_before.py",
+      "sha256": "7cce2e24efc69f4f3d122fdc57d432af144f5f9129eccf49ffa41467d37f526e"
+    },
+    {
+      "bytes": 22398,
+      "category": "regression_acceptance",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "collect_result.json",
+      "sha256": "525b86d1c0b2e92cfeb4437953bc8109d33a7c92b2bb339b257afba1b7407659"
+    },
+    {
+      "bytes": 20318,
+      "category": "regression_acceptance",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "collection.log",
+      "sha256": "36d2c4eb80d384c9d8afc19b0fefe8cd17cbca8abb90812dd0324ac33954ef8a"
+    },
+    {
+      "bytes": 164200,
+      "category": "regression_acceptance",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "execute_result.json",
+      "sha256": "fc04dd883aff76d7bf006298ee422431aaefb6956033b55a2835e9726c005bd6"
+    },
+    {
+      "bytes": 24758,
+      "category": "regression_acceptance",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "execution.log",
+      "sha256": "f13a6df7c039851594d2edb9756831b9d49207409846021cb240e864e43c2340"
+    },
+    {
+      "bytes": 2850,
+      "category": "regression_acceptance",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "guarded_inference_pytest.py",
+      "sha256": "56fedb81fd14c22a6b5b306540cef85ee869a74cf75d31e99fa4ca3490ebaf91"
+    },
+    {
+      "bytes": 30207,
+      "category": "regression_acceptance",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "inference_regression.xml",
+      "sha256": "ab4ba5f705371595c2ea5d76ff35289e5f95a86f90ef02f3927f5ca312e21ce1"
+    },
+    {
+      "bytes": 1570,
+      "category": "regression_acceptance",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "regression_acceptance.json",
+      "sha256": "8f8077cedc03e08f241b0016a946aa3254a40e62fa571c07f197a0f6c282528e"
+    },
+    {
+      "bytes": 1574,
+      "category": "regression_acceptance",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "regression_acceptance_manifest.json",
+      "sha256": "1d8bee02c95ae5930955cb67c1eab7cbf0d4545c1244c873e1140f9e58e6413f"
+    },
+    {
+      "bytes": 1459,
+      "category": "regression_acceptance",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "regression_execution_report.json",
+      "sha256": "a7fac91299112be3b0bea7c478dce7a1565c491afda01477a8b93b3db828f122"
+    },
+    {
+      "bytes": 2839,
+      "category": "production_compatibility",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "downgrade_checks/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_manifest.json",
+      "sha256": "b9f05bd5245722e190f0fdd852deaa8bc117ccacf13cb1ba356c646e65f953e8"
+    },
+    {
+      "bytes": 2617,
+      "category": "production_compatibility",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "expected_schema3_manifest.json",
+      "sha256": "9b81e454ec49ace88249947961546354cd65f1e11364f4d02045e35e68bffe95"
+    },
+    {
+      "bytes": 86903,
+      "category": "production_compatibility",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "production_array_comparisons.json",
+      "sha256": "29dfc633b20b22eb26a1126161c624e114012890905b7aa6f7ba8a2ed1082bf4"
+    },
+    {
+      "bytes": 5020,
+      "category": "production_compatibility",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "production_compatibility_acceptance.json",
+      "sha256": "03ec4f725e4702354c71e7d75b81a653d047154a6b29936239b4f6050080aaa9"
+    },
+    {
+      "bytes": 1704,
+      "category": "production_compatibility",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "production_compatibility_manifest.json",
+      "sha256": "daf63afa6e3f391c31d3956792e66a2ffcf6ac903d708110c90798295a60dc4e"
+    },
+    {
+      "bytes": 4906,
+      "category": "production_compatibility",
+      "fingerprint_verified": true,
+      "historically_anchored": false,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "production_compatibility_report.json",
+      "sha256": "dde3fc9dadc90a405cf7fcf6fdef7e9b828abd4b9ca89b159cd9cbce272e2457"
+    },
+    {
+      "bytes": 2952,
+      "category": "production_compatibility",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "repository_candidate",
+      "relative_path": "schema3_checkpoint/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_manifest.json",
+      "sha256": "06c61034c01bbb07aca72d7f61b0f6316949f91984152bca33bf2ca38ad37709"
+    },
+    {
+      "bytes": 116626371,
+      "category": "production_compatibility",
+      "fingerprint_verified": true,
+      "historically_anchored": true,
+      "proposed_retention": "external_archive",
+      "relative_path": "schema3_checkpoint/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_nutpie_jax_1000x1000_4chain.nc",
+      "sha256": "bb7cd1790a48ee1e400fcb57401dcf5f7da732658edea02c338990fe4e3d4321"
+    }
+  ],
+  "phase": "5.8G.5a",
+  "sources": {
+    "checkpoint_implementation": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58G2_schema3_1ea566nh",
+    "convergence": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58F3c_diagnostics_wlhwf816",
+    "marginal_equivalence": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58F3d2_marginal_jm1i7kx_",
+    "production": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58F3b_production_nd4p493o",
+    "production_compatibility": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58G4_compatibility_ov7hdaec",
+    "reference_diagnostics": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58F3a_reference_xzw5bhkz",
+    "regression_acceptance": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58G3c_regression_2idl6q5z",
+    "regression_audit": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58G3a_regression_audit_z1qu5_v0",
+    "regression_implementation": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58G3b_regression_phpkvaat",
+    "reproduction": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58F3d1a_reproduction__czsodqv",
+    "runtime_smoke": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58G2b_R1_runtime_lhu5k2ld",
+    "scientific_contrasts": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58F3d3b_contrasts_x1n1hcnw",
+    "scientific_equivalence": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58F3d3c_scientific_prctts2z",
+    "scientific_reference": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58F3a2b_reference_goicon44",
+    "semantic_alignment": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58F3d1b_semantic_ofwntebd"
+  },
+  "verified_manifests": [
+    {
+      "category": "reference_diagnostics",
+      "manifest": "reference_manifest.json",
+      "payload_count": 5,
+      "sha256": "64c18d36d2d426e18f364dd357ad9bf4dd92f34180a727e5ab1677f46e175dbe"
+    },
+    {
+      "category": "scientific_reference",
+      "manifest": "scientific_reference_manifest.json",
+      "payload_count": 10,
+      "sha256": "8c1da623fd3f732fb8c7f5a6208977fd6cd928e44eb88881d41726c9a93669e2"
+    },
+    {
+      "category": "convergence",
+      "manifest": "diagnostic_manifest.json",
+      "payload_count": 9,
+      "sha256": "a6b2618d00f93a4f7e8567123fc03f49b511ad54d8957bac1612f510ea08bb9e"
+    },
+    {
+      "category": "reproduction",
+      "manifest": "reproduction_manifest.json",
+      "payload_count": 8,
+      "sha256": "24da4d0312227a469b3886adf3946817f87a42a8221a94f1056e1f533b3f80e8"
+    },
+    {
+      "category": "semantic_alignment",
+      "manifest": "semantic_audit_manifest.json",
+      "payload_count": 5,
+      "sha256": "b37ab2d1315b1de443451d35082b59f02ee98ceda0d38de449e51ba969a3b3ce"
+    },
+    {
+      "category": "marginal_equivalence",
+      "manifest": "marginal_equivalence_manifest.json",
+      "payload_count": 11,
+      "sha256": "cbaa53182e1e158a924cad920b6b90467ee0ea889424efec746b3de2e8193744"
+    },
+    {
+      "category": "scientific_contrasts",
+      "manifest": "scientific_contrast_manifest.json",
+      "payload_count": 8,
+      "sha256": "47a8db53655e6a51835daaeacc2942d68edd24502d6efbc8977aa0024da26449"
+    },
+    {
+      "category": "scientific_equivalence",
+      "manifest": "scientific_equivalence_manifest.json",
+      "payload_count": 20,
+      "sha256": "6d1cc0d3d61b734f500665a4c294a9acd6274a8fcc49f1001426a2ee14a9ac88"
+    },
+    {
+      "category": "regression_audit",
+      "manifest": "regression_audit_manifest.json",
+      "payload_count": 6,
+      "sha256": "3af948abb6115ebdbd4e67dd73b3075ccbdb2ffa57f2faae1e119bda7d4d4d24"
+    },
+    {
+      "category": "regression_acceptance",
+      "manifest": "regression_acceptance_manifest.json",
+      "payload_count": 7,
+      "sha256": "1d8bee02c95ae5930955cb67c1eab7cbf0d4545c1244c873e1140f9e58e6413f"
+    },
+    {
+      "category": "production_compatibility",
+      "manifest": "production_compatibility_manifest.json",
+      "payload_count": 6,
+      "sha256": "daf63afa6e3f391c31d3956792e66a2ffcf6ac903d708110c90798295a60dc4e"
+    }
+  ]
+}

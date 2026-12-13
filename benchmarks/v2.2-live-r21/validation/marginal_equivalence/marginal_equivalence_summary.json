@@ -1,0 +1,120 @@
+{
+  "acceptance_specification_sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+  "active_mcse_investigation_triggers": 0,
+  "aggregation_quantile_method": "linear",
+  "all_coordinate_level_differences_zero": true,
+  "all_denominators_valid": true,
+  "coordinate_comparisons": {
+    "mean": 3608,
+    "mean_mcse": 3608,
+    "quantiles": 25256,
+    "sd": 3608,
+    "sd_mcse": 3608,
+    "total": 39688
+  },
+  "coordinate_csv_float64_columns_bitwise_exact": 46,
+  "denominator_ranges": {
+    "combined_mean_mcse": {
+      "max": 0.022082521201983528,
+      "min": 9.452218022294105e-05
+    },
+    "combined_sd_mcse": {
+      "max": 0.015899230299098874,
+      "min": 6.412791861653851e-05
+    },
+    "modular_mean_mcse": {
+      "max": 0.015614700487618262,
+      "min": 6.683727460817859e-05
+    },
+    "modular_sd": {
+      "max": 1.0063302684824178,
+      "min": 0.004508441281708848
+    },
+    "modular_sd_mcse": {
+      "max": 0.011242453560139434,
+      "min": 4.5345286117133424e-05
+    },
+    "pooled_sd": {
+      "max": 1.0063302684824178,
+      "min": 0.004508441281708848
+    },
+    "reference_mean_mcse": {
+      "max": 0.015614700487618262,
+      "min": 6.683727460817859e-05
+    },
+    "reference_sd": {
+      "max": 1.0063302684824178,
+      "min": 0.004508441281708848
+    },
+    "reference_sd_mcse": {
+      "max": 0.011242453560139434,
+      "min": 4.5345286117133424e-05
+    }
+  },
+  "diagnostic_statistics_bitwise_exact": {
+    "ess_bulk": true,
+    "ess_tail": true,
+    "mcse_mean": true,
+    "mcse_sd": true,
+    "mean": true,
+    "q_0.025": true,
+    "q_0.050": true,
+    "q_0.250": true,
+    "q_0.500": true,
+    "q_0.750": true,
+    "q_0.950": true,
+    "q_0.975": true,
+    "relative_mcse_mean": true,
+    "relative_mcse_sd": true,
+    "rhat": true,
+    "sd": true
+  },
+  "gate_C": "PASS",
+  "gate_D": "PASS",
+  "gate_D_dispersion": "PASS",
+  "gate_D_quantiles": "PASS",
+  "gate_E": "PENDING",
+  "hard_acceptance_checks": 120,
+  "hard_acceptance_failures": 0,
+  "marginal_equivalence": "PASS",
+  "maximum_absolute_differences": {
+    "mean_effect_size": 0.0,
+    "mean_mcse_z": 0.0,
+    "relative_sd_difference": 0.0,
+    "sd_mcse_z": 0.0,
+    "standardized_q_0.025": 0.0,
+    "standardized_q_0.050": 0.0,
+    "standardized_q_0.250": 0.0,
+    "standardized_q_0.500": 0.0,
+    "standardized_q_0.750": 0.0,
+    "standardized_q_0.950": 0.0,
+    "standardized_q_0.975": 0.0
+  },
+  "mcse_investigation_checks": 60,
+  "mcse_triggers_are_hard_failures": false,
+  "modular_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "parameter_blocks": {
+    "alpha_dy": 1244,
+    "car_csy": 555,
+    "car_z": 555,
+    "drift_z": 985,
+    "global_scalars": 10,
+    "theta_z": 259
+  },
+  "phase": "5.8F.3d.2",
+  "posterior_coordinates": 3608,
+  "posthoc_threshold_relaxation": false,
+  "quantile_probabilities": [
+    0.025,
+    0.05,
+    0.25,
+    0.5,
+    0.75,
+    0.95,
+    0.975
+  ],
+  "scientific_equivalence": "PENDING",
+  "snapshot_hash": "eadad3c999d3",
+  "thresholds_loaded_from_frozen_specification": true
+}

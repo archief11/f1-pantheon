@@ -1,0 +1,13 @@
+{
+  "acceptance_specification_sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+  "engineering_acceptance": "PASS",
+  "execution_report_sha256": "68997c806fb9cd590866e0765831d051239028f06c34c4322bf93468f215af59",
+  "frozen_payloads_verified": 33,
+  "manifest_sha256": "34d4aa16a9ef3488d6f9856976c5820871f032768d5c21e2752e774e97e0c642",
+  "phase": "5.8F.3b",
+  "protected_external_reference_files": 23,
+  "protected_repository_files": 112,
+  "scientific_acceptance": "PENDING",
+  "total_elapsed_seconds": 5666.8647372999985,
+  "trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c"
+}

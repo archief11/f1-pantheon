@@ -1,0 +1,42 @@
+{
+  "acceptance_specification_sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+  "classification": "BITWISE_IDENTICAL_POSTERIOR",
+  "modular_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "payloads": {
+    "attribute_differences.json": {
+      "bytes": 5518,
+      "sha256": "bd8a4590c021af2b4a7022a268a1532437ecb6497e6d96d863bf7ded21ba1317"
+    },
+    "datatree_array_comparison.json": {
+      "bytes": 40484,
+      "sha256": "411cd3c399bead5374a9cc077cc3694049f8e0f6e229ca8768fb1c32e64f56fe"
+    },
+    "diagnostic_array_comparison.json": {
+      "bytes": 8292,
+      "sha256": "380cc9b9ed7331b0bf1d6d4ee2aa1416c7248611c308eb5f589bbbb431610517"
+    },
+    "posterior_chain_comparison.csv": {
+      "bytes": 1879,
+      "sha256": "31a6c52feffda5912bb2b1097af3703163f536f1bf06d85e3cc39a9d841a69b2"
+    },
+    "posterior_coordinate_comparison.csv": {
+      "bytes": 140574,
+      "sha256": "11a22460a0087db5f834194fc7ca6e291d3c3799c69bfd7f6140c92a21970654"
+    },
+    "posterior_differing_coordinates.csv": {
+      "bytes": 122,
+      "sha256": "dcf353afde524130e7895f4b0d3d8a17b5c1b72407efec03320c32e5431004aa"
+    },
+    "posterior_variable_comparison.json": {
+      "bytes": 11526,
+      "sha256": "9c480b6776b7b6f5754724e9f2ead37e29e1e113b970a6f832dc4be832b8718c"
+    },
+    "reproduction_summary.json": {
+      "bytes": 1392,
+      "sha256": "f6e80e1e14d208e82847ecb8e072cc6b343c8d3d73327bd3f1417e240094e3a5"
+    }
+  },
+  "phase": "5.8F.3d.1a",
+  "snapshot_hash": "eadad3c999d3"
+}

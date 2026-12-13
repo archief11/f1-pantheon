@@ -1,0 +1,43 @@
+{
+  "checkpoint_source_sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+  "checkpoint_tests": 179,
+  "collected_tests": 242,
+  "collection_seconds": 26.000125999999,
+  "deselected_tests": 0,
+  "elapsed_seconds": 116.5323747000075,
+  "error_tests": 0,
+  "execution_seconds": 85.87240570000722,
+  "failed_tests": 0,
+  "forbidden_call_counters": {
+    "nutpie_compile": 0,
+    "nutpie_sample": 0,
+    "pymc_sample": 0
+  },
+  "frozen_benchmark_payloads": 33,
+  "gates": {
+    "G3c_A_source_fingerprints": "PASS",
+    "G3c_B_frozen_payloads": "PASS",
+    "G3c_C_collection": "PASS",
+    "G3c_D_regression_execution": "PASS",
+    "G3c_E_no_excluded_tests": "PASS",
+    "G3c_F_no_sampling_or_compilation": "PASS",
+    "G3c_G_repository_integrity": "PASS",
+    "G3c_H_external_evidence_integrity": "PASS",
+    "G3c_I_git_integrity": "PASS"
+  },
+  "git_state_unchanged": true,
+  "modular_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "passed_tests": 242,
+  "phase": "5.8G.3c",
+  "previous_accepted_tests": 206,
+  "protected_external_files": 37,
+  "protected_repository_files": 112,
+  "regression_acceptance": "PASS",
+  "regression_acceptance_manifest_sha256": "1d8bee02c95ae5930955cb67c1eab7cbf0d4545c1244c873e1140f9e58e6413f",
+  "regression_source_sha256": "c6f750384316fe2831e0db2cdecd8299480d0f035503d5b824a9ba89472cbe76",
+  "skipped_tests": 0,
+  "snapshot_tests": 63,
+  "xfailed_tests": 0,
+  "xpassed_tests": 0
+}

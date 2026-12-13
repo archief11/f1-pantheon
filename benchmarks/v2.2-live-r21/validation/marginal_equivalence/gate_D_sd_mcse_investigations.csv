@@ -1,0 +1,7 @@
+gate,parameter_block,metric,coordinates,mean_signed_z,count_absolute_z_gt_3,observed_absolute_mean_signed_z_gt,threshold_absolute_mean_signed_z_gt,triggered_absolute_mean_signed_z_gt,observed_fraction_absolute_z_gt_3_gt,threshold_fraction_absolute_z_gt_3_gt,triggered_fraction_absolute_z_gt_3_gt,observed_maximum_absolute_z_gt,threshold_maximum_absolute_z_gt,triggered_maximum_absolute_z_gt,observed_median_absolute_z_gt,threshold_median_absolute_z_gt,triggered_median_absolute_z_gt,observed_p95_absolute_z_gt,threshold_p95_absolute_z_gt,triggered_p95_absolute_z_gt,investigation_required
+D,global_scalars,sd_mcse_z,10,0,0,0,0.5,False,0,0.01,False,0,5,False,0,1,False,0,2.5,False,False
+D,theta_z,sd_mcse_z,259,0,0,0,0.5,False,0,0.01,False,0,5,False,0,1,False,0,2.5,False,False
+D,drift_z,sd_mcse_z,985,0,0,0,0.5,False,0,0.01,False,0,5,False,0,1,False,0,2.5,False,False
+D,car_z,sd_mcse_z,555,0,0,0,0.5,False,0,0.01,False,0,5,False,0,1,False,0,2.5,False,False
+D,alpha_dy,sd_mcse_z,1244,0,0,0,0.5,False,0,0.01,False,0,5,False,0,1,False,0,2.5,False,False
+D,car_csy,sd_mcse_z,555,0,0,0,0.5,False,0,0.01,False,0,5,False,0,1,False,0,2.5,False,False

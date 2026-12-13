@@ -1,0 +1,97 @@
+{
+  "acceptance_specification_sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+  "modular_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "payloads": {
+    "global_correlations_comparison.csv": {
+      "bytes": 4579,
+      "sha256": "e259a3c71cc649373f0b5f9e3b2b7cf2e9461a3c53fa78a1c819599fddb0c2cf"
+    },
+    "live_constructor_ranks_comparison.csv": {
+      "bytes": 7078,
+      "sha256": "a7044208f02a671564c14938b6fa28852f3b59b6624c32a1ba624814d857566c"
+    },
+    "live_constructor_superiority_comparison.csv": {
+      "bytes": 3022,
+      "sha256": "61b4b106999e90180aec12e985ecf78f7956a57c05bbdf44c26d41d21db7e176"
+    },
+    "live_driver_ranks_comparison.csv": {
+      "bytes": 37579,
+      "sha256": "bae7a151bd04dc844306315fb07fe14f79eb7c1ff07abe36486eb3ba8c32880e"
+    },
+    "live_driver_superiority_comparison.csv": {
+      "bytes": 24520,
+      "sha256": "b62d75a3f3a65a62bae82bdccb85cf82a6a62955be50f571515c9c489e6eb78d"
+    },
+    "modular_global_correlations.csv": {
+      "bytes": 2470,
+      "sha256": "41c34d5ec74ac2af22861545425cb4a4cbcbe51b50629badd4ae8ff05bf4de53"
+    },
+    "modular_live_constructor_ranks.csv": {
+      "bytes": 2118,
+      "sha256": "c73e33003ad3011eff05e589a7a6b351f30dffe473803f2732bb4c102798b9c2"
+    },
+    "modular_live_constructor_superiority.csv": {
+      "bytes": 1539,
+      "sha256": "614e9d427deac48fa6147ede9f527de2f569a3907d84b6698ce7bee2008d04b5"
+    },
+    "modular_live_driver_ranks.csv": {
+      "bytes": 11867,
+      "sha256": "35520bea347d4f52996393d8417a55c4362a717956f1084e5e49a2a0e78c4ced"
+    },
+    "modular_live_driver_superiority.csv": {
+      "bytes": 13289,
+      "sha256": "e116d9c0e7819bc1908bd22cf4122f894dc229308d42c73ab0317dc91c2739c4"
+    },
+    "original_global_correlations.csv": {
+      "bytes": 2470,
+      "sha256": "41c34d5ec74ac2af22861545425cb4a4cbcbe51b50629badd4ae8ff05bf4de53"
+    },
+    "original_live_constructor_ranks.csv": {
+      "bytes": 2118,
+      "sha256": "c73e33003ad3011eff05e589a7a6b351f30dffe473803f2732bb4c102798b9c2"
+    },
+    "original_live_constructor_superiority.csv": {
+      "bytes": 1539,
+      "sha256": "614e9d427deac48fa6147ede9f527de2f569a3907d84b6698ce7bee2008d04b5"
+    },
+    "original_live_driver_ranks.csv": {
+      "bytes": 11867,
+      "sha256": "35520bea347d4f52996393d8417a55c4362a717956f1084e5e49a2a0e78c4ced"
+    },
+    "original_live_driver_superiority.csv": {
+      "bytes": 13289,
+      "sha256": "e116d9c0e7819bc1908bd22cf4122f894dc229308d42c73ab0317dc91c2739c4"
+    },
+    "scientific_descriptive_checks.csv": {
+      "bytes": 2317,
+      "sha256": "1bab02229ad1836324dc33618a774fe8e6dbe5c4827e92559999249b2f190a56"
+    },
+    "scientific_equivalence_summary.json": {
+      "bytes": 1549,
+      "sha256": "8ddbf39cd00d243ce22ad674f25c5cfa9bf1aa0bf6b7943454a63589166f85a4"
+    },
+    "scientific_hard_checks.csv": {
+      "bytes": 726,
+      "sha256": "f1559ab82a7cd27c72a4db2afcee5ef2a828fce13ff13609a2f141a6272defca"
+    },
+    "scientific_hard_failures.csv": {
+      "bytes": 47,
+      "sha256": "bf06aafff1e751219da0774bb59eb2f93c5be595a958801f52d2c79843bc4b96"
+    },
+    "scientific_rank_tie_audit.csv": {
+      "bytes": 202,
+      "sha256": "6185174f00afa197d1a0c56c55a74d8b3d4ad8d48b8f8dd64bf27982c3ee126f"
+    }
+  },
+  "phase": "5.8F.3d.3c",
+  "previous_acceptance_records": {
+    "convergence": "47531e10a3f0d0245cca990589abf2b8371017a51ce2421fa841232474180eab",
+    "direct_reproduction": "c0271ccc64fd1ae2b9f6e46129b29d509c3425e1b70be8d225db51e8b97c7d56",
+    "marginal_equivalence": "00c965b2e5e287903cb201b6497724a2cd81390b46bba940d0d626d84a1a6a19",
+    "production_engineering": "c61a5a78be784c3a4a8ebda1c87391fe199078b94f499101a3b4c5bdae3b4c4e",
+    "scientific_contrasts": "2ed8ae10aaaa341af31a6c7a902f25e813901f3e3b9422d7381f226acf4aa805",
+    "semantic_alignment": "d37687c4309e7dff43a73f3c1b13940e15e4668d3d89a1a778dec664fbe552d2"
+  },
+  "snapshot_hash": "eadad3c999d3"
+}

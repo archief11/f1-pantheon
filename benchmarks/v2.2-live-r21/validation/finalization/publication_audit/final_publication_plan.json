@@ -1,0 +1,280 @@
+{
+  "additional_final_acceptance_records_pending": true,
+  "baseline_commit": "6a0977432674b5df560b7451118fff9197c2afd3",
+  "category_totals": {
+    "documentation_audit": {
+      "bytes": 232169,
+      "files": 6
+    },
+    "documentation_implementation": {
+      "bytes": 87671,
+      "files": 8
+    },
+    "documentation_verification": {
+      "bytes": 25438,
+      "files": 5
+    },
+    "full_collection": {
+      "bytes": 4233171,
+      "files": 7
+    },
+    "full_regression": {
+      "bytes": 15500700,
+      "files": 9
+    },
+    "publication": {
+      "bytes": 28631,
+      "files": 3
+    }
+  },
+  "destination_root": "C:\\Users\\archi\\Documents\\Sports Analysis\\F1\\f1-pantheon\\benchmarks\\v2.2-live-r21\\validation",
+  "existing_evidence_additions": 40,
+  "historical_metadata_snapshot_bytes": 28137,
+  "historical_metadata_snapshot_files": 2,
+  "historical_metadata_snapshots": {
+    "finalization/pre_finalization/acceptance_summary.json": {
+      "bytes": 1594,
+      "sha256": "2e7df2c3eb80b6e7637a3def18d1feafcef0f5ce6643c32041eb8f324500f1ac",
+      "source": "C:\\Users\\archi\\Documents\\Sports Analysis\\F1\\f1-pantheon\\benchmarks\\v2.2-live-r21\\validation\\acceptance_summary.json"
+    },
+    "finalization/pre_finalization/validation_manifest.json": {
+      "bytes": 26543,
+      "sha256": "42694e80ec79ad026b081e534ad4fed3c79cfcd970f17cee190abb2f96c4758c",
+      "source": "C:\\Users\\archi\\Documents\\Sports Analysis\\F1\\f1-pantheon\\benchmarks\\v2.2-live-r21\\validation\\validation_manifest.json"
+    }
+  },
+  "historical_source_files": {
+    "finalization/documentation_audit/documentation_audit_acceptance.json": {
+      "bytes": 1979,
+      "category": "documentation_audit",
+      "sha256": "271b1fd5300b360e5285fa3e3a2df1c37f8fdb433ecf4f2295df878a3912bf90",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1a_documentation_audit_lnxwb9uc\\documentation_audit_acceptance.json"
+    },
+    "finalization/documentation_audit/documentation_audit_manifest.json": {
+      "bytes": 798,
+      "category": "documentation_audit",
+      "sha256": "bf6e0827bffc944a922efd4466786aed68c947bbdc7bc08faf45fe157c8c2de2",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1a_documentation_audit_lnxwb9uc\\documentation_audit_manifest.json"
+    },
+    "finalization/documentation_audit/documentation_claim_sources.json": {
+      "bytes": 32909,
+      "category": "documentation_audit",
+      "sha256": "1423dda8a01df6f8beea9a7702d8fa039853686a22fcf9681a9db98c124d4230",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1a_documentation_audit_lnxwb9uc\\documentation_claim_sources.json"
+    },
+    "finalization/documentation_audit/documentation_inventory.json": {
+      "bytes": 21061,
+      "category": "documentation_audit",
+      "sha256": "0a755cfad45289f3219cc23b2fa1c2eef1767994189825aee3923d93baa3df6a",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1a_documentation_audit_lnxwb9uc\\documentation_inventory.json"
+    },
+    "finalization/documentation_audit/inference_api_audit.json": {
+      "bytes": 79866,
+      "category": "documentation_audit",
+      "sha256": "1d3fd8894923d9180a3feaf5e776f4967d6adb0084e080d32b8eafadc7be6eb0",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1a_documentation_audit_lnxwb9uc\\inference_api_audit.json"
+    },
+    "finalization/documentation_audit/test_discovery_audit.json": {
+      "bytes": 95556,
+      "category": "documentation_audit",
+      "sha256": "9a5973b726354970887ed95d492fd1d037aa30028108c061dbadfcc504a16259",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1a_documentation_audit_lnxwb9uc\\test_discovery_audit.json"
+    },
+    "finalization/documentation_implementation/README_before.md": {
+      "bytes": 15298,
+      "category": "documentation_implementation",
+      "sha256": "6838fbd790d0979a4c43633647a51d3a5d453dc05349d577b34e23995c43729b",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1b_R1_documentation_v3j6aokr\\README_before.md"
+    },
+    "finalization/documentation_implementation/documentation_implementation_acceptance.json": {
+      "bytes": 2444,
+      "category": "documentation_implementation",
+      "sha256": "e6506aec93aefc11468beccba20eabeb78665542359da80b5b31add5a02fa5d7",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1b_R1_documentation_v3j6aokr\\documentation_implementation_acceptance.json"
+    },
+    "finalization/documentation_implementation/documentation_implementation_manifest.json": {
+      "bytes": 1108,
+      "category": "documentation_implementation",
+      "sha256": "94060413ed42dbba17238df8fd2980f1066c8fde702a3ed062850fb3a760782c",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1b_R1_documentation_v3j6aokr\\documentation_implementation_manifest.json"
+    },
+    "finalization/documentation_implementation/proposed/README.md": {
+      "bytes": 16202,
+      "category": "documentation_implementation",
+      "sha256": "b4bc6f00cd692dd012ac5c930c773154c7a8894aed5039c6b5b7e6164cbaef6b",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1b_R1_documentation_v3j6aokr\\proposed\\README.md"
+    },
+    "finalization/documentation_implementation/proposed/docs/checkpoints.md": {
+      "bytes": 6326,
+      "category": "documentation_implementation",
+      "sha256": "387124ddcea19e27a5d6139d8cb4489080979acd3b444fe59e5aa3581d18c61d",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1b_R1_documentation_v3j6aokr\\proposed\\docs\\checkpoints.md"
+    },
+    "finalization/documentation_implementation/proposed/docs/inference.md": {
+      "bytes": 5463,
+      "category": "documentation_implementation",
+      "sha256": "4620863a93cf32fba220269644a097a068c7fab726b464f65097ac167cc0802b",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1b_R1_documentation_v3j6aokr\\proposed\\docs\\inference.md"
+    },
+    "finalization/documentation_implementation/proposed/docs/validation.md": {
+      "bytes": 5697,
+      "category": "documentation_implementation",
+      "sha256": "62925009344932a1f65ea16498903b0551a3cd47a6aa2b393e20568b1e567265",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1b_R1_documentation_v3j6aokr\\proposed\\docs\\validation.md"
+    },
+    "finalization/documentation_implementation/protected_repository_inventory.json": {
+      "bytes": 35133,
+      "category": "documentation_implementation",
+      "sha256": "eee57a6e1af7c3d7ab65265f95896bd77ff5897fc47b001868a1779744cc3c8e",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1b_R1_documentation_v3j6aokr\\protected_repository_inventory.json"
+    },
+    "finalization/documentation_verification/documentation_api_verification.json": {
+      "bytes": 5157,
+      "category": "documentation_verification",
+      "sha256": "5451d74c0b9b0b7d3028bd0729318530bd5818b31cff797fda8a9fed2348e5d8",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1c_R1_documentation_verification_e9bz0_u3\\documentation_api_verification.json"
+    },
+    "finalization/documentation_verification/documentation_claim_verification.json": {
+      "bytes": 6892,
+      "category": "documentation_verification",
+      "sha256": "40efbfc723fa08f878138d7f615b6ebcc57c80c9c18647c3d8427974f2cb9e7b",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1c_R1_documentation_verification_e9bz0_u3\\documentation_claim_verification.json"
+    },
+    "finalization/documentation_verification/documentation_link_verification.json": {
+      "bytes": 7479,
+      "category": "documentation_verification",
+      "sha256": "f49c6a07062870761d34931bd310077f6e96f1e2e6a82f87944f030c79b8ec60",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1c_R1_documentation_verification_e9bz0_u3\\documentation_link_verification.json"
+    },
+    "finalization/documentation_verification/documentation_verification_acceptance.json": {
+      "bytes": 5212,
+      "category": "documentation_verification",
+      "sha256": "c94fe447b9741ef49a4d584ec71b0ab1178a16605cdf4325bdce97ed69b27223",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1c_R1_documentation_verification_e9bz0_u3\\documentation_verification_acceptance.json"
+    },
+    "finalization/documentation_verification/documentation_verification_manifest.json": {
+      "bytes": 698,
+      "category": "documentation_verification",
+      "sha256": "d1e316ceaeae2c5553fb38a3980a382a400cf6726f7b070fa319b105c01f4b50",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H1c_R1_documentation_verification_e9bz0_u3\\documentation_verification_manifest.json"
+    },
+    "finalization/full_collection/collected_test_inventory.json": {
+      "bytes": 1764722,
+      "category": "full_collection",
+      "sha256": "c278123d7f0b56e9048aeca35ff2cba3651a7ac0a1e577893a67a70bef1bce87",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2a_full_collection_bll2545z\\collected_test_inventory.json"
+    },
+    "finalization/full_collection/collection.log": {
+      "bytes": 819695,
+      "category": "full_collection",
+      "sha256": "2d9f5a77adbac3db4208e5461336988f0c25db85d7411fbd82adfe17cbf3a248",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2a_full_collection_bll2545z\\collection.log"
+    },
+    "finalization/full_collection/collection_result.json": {
+      "bytes": 1555455,
+      "category": "full_collection",
+      "sha256": "102cdb82186722502591893f46c5c3430fc82cd300f0341361ad7ade778f69e7",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2a_full_collection_bll2545z\\collection_result.json"
+    },
+    "finalization/full_collection/full_collection_acceptance.json": {
+      "bytes": 3498,
+      "category": "full_collection",
+      "sha256": "20496ff72019ba4da1a76c16cdc48983ebed94e64fb5e0a822f48d3f2df6dd9b",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2a_full_collection_bll2545z\\full_collection_acceptance.json"
+    },
+    "finalization/full_collection/full_collection_manifest.json": {
+      "bytes": 937,
+      "category": "full_collection",
+      "sha256": "7890eecfbfc1ec3702cc1beac40c3194a69583d7b473b2900f8865d7695f5e5f",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2a_full_collection_bll2545z\\full_collection_manifest.json"
+    },
+    "finalization/full_collection/guarded_full_collection.py": {
+      "bytes": 4146,
+      "category": "full_collection",
+      "sha256": "137b12414f3dd16c93db8c72521228e03913562cca6a1fc7a1a1c18854e63540",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2a_full_collection_bll2545z\\guarded_full_collection.py"
+    },
+    "finalization/full_collection/protected_collection_inventory.json": {
+      "bytes": 84718,
+      "category": "full_collection",
+      "sha256": "f014c6fcebefa38763ebd7665e39f38cc4d07bcd5e14e9e448646739207508eb",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2a_full_collection_bll2545z\\protected_collection_inventory.json"
+    },
+    "finalization/full_regression/executed_test_inventory.json": {
+      "bytes": 4508179,
+      "category": "full_regression",
+      "sha256": "83ba512b391c4707f4f899193a20af5706ae6ea5d99cabc8109aef283e220edc",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2b_R1_full_regression_tmpuwg7v\\executed_test_inventory.json"
+    },
+    "finalization/full_regression/execution.log": {
+      "bytes": 11283,
+      "category": "full_regression",
+      "sha256": "41beabafc4c5e099eb0d389db13a13fcd1f8865cd69f37c247c82857fec1cbe2",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2b_R1_full_regression_tmpuwg7v\\execution.log"
+    },
+    "finalization/full_regression/execution_result.json": {
+      "bytes": 9684830,
+      "category": "full_regression",
+      "sha256": "5c562cb2b4abf5499a83c0cf5e0b895aa7694fca5ab2b88a53b4b63b73c0e372",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2b_R1_full_regression_tmpuwg7v\\execution_result.json"
+    },
+    "finalization/full_regression/full_regression.xml": {
+      "bytes": 1172996,
+      "category": "full_regression",
+      "sha256": "dfc375c5cae4b2e6dee390d4a0d29d70859971717fa8986f7d677a6e1a6ca310",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2b_R1_full_regression_tmpuwg7v\\full_regression.xml"
+    },
+    "finalization/full_regression/full_regression_acceptance.json": {
+      "bytes": 5185,
+      "category": "full_regression",
+      "sha256": "234a8cc3022a29aac97ddea00716dad1b0123fbd52d1710f4279098d3860c682",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2b_R1_full_regression_tmpuwg7v\\full_regression_acceptance.json"
+    },
+    "finalization/full_regression/full_regression_manifest.json": {
+      "bytes": 1227,
+      "category": "full_regression",
+      "sha256": "5a8e35c74f33e20472967a9930c8babbdf7d543a4879bb28a6e721c740a3a24e",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2b_R1_full_regression_tmpuwg7v\\full_regression_manifest.json"
+    },
+    "finalization/full_regression/guarded_full_regression.py": {
+      "bytes": 6862,
+      "category": "full_regression",
+      "sha256": "5af7b39c0898121b61e28054a5795a86c5d2a0c968ee83e60e3d7b0992d3b5df",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2b_R1_full_regression_tmpuwg7v\\guarded_full_regression.py"
+    },
+    "finalization/full_regression/protected_execution_inventory.json": {
+      "bytes": 89754,
+      "category": "full_regression",
+      "sha256": "c7259c6c7f5596e1e24af29643c3783ba10bb220f63a9927d46eaa36df81513f",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2b_R1_full_regression_tmpuwg7v\\protected_execution_inventory.json"
+    },
+    "finalization/full_regression/regression_warning_report.json": {
+      "bytes": 20384,
+      "category": "full_regression",
+      "sha256": "07782d8b49654c1a384f50670560fada7a26befd4f59dd3b745458e806415c00",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58H2b_R1_full_regression_tmpuwg7v\\regression_warning_report.json"
+    },
+    "finalization/publication/durable_publication_acceptance.json": {
+      "bytes": 2279,
+      "category": "publication",
+      "sha256": "cc18cc59815d9e332108105f543f4b3bf1c223716a501f38856841be4253164b",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58G5c2_publication_mgpgq9p4\\durable_publication_acceptance.json"
+    },
+    "finalization/publication/durable_publication_manifest.json": {
+      "bytes": 360,
+      "category": "publication",
+      "sha256": "c0eef407491e2ce91864714a5512698e0f713e4f3e8792dd646e0b656d091abf",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58G5c2_publication_mgpgq9p4\\durable_publication_manifest.json"
+    },
+    "finalization/publication/published_validation_inventory.json": {
+      "bytes": 25992,
+      "category": "publication",
+      "sha256": "16cbefc40e9309ef01e76970deefbf5f46a1e834080176a72eaa978608e7d9dc",
+      "source": "C:\\Users\\archi\\AppData\\Local\\Temp\\pantheon_58G5c2_publication_mgpgq9p4\\published_validation_inventory.json"
+    }
+  },
+  "phase": "5.8H.3a",
+  "publication_performed": false,
+  "source_evidence_bytes": 20107780,
+  "source_evidence_files": 38
+}

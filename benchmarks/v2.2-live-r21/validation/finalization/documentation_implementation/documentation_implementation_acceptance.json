@@ -1,0 +1,63 @@
+{
+  "acceptance_criteria_unchanged": true,
+  "appended_readme_line_endings": "CRLF",
+  "attempt": "R1",
+  "baseline_commit": "6a0977432674b5df560b7451118fff9197c2afd3",
+  "correction": "Preserve all existing README bytes and select the dominant line-ending convention only for the appended documentation section.",
+  "documentation_acceptance": "PENDING",
+  "documentation_audit_sha256": "271b1fd5300b360e5285fa3e3a2df1c37f8fdb433ecf4f2295df878a3912bf90",
+  "documentation_files": {
+    "README.md": {
+      "bytes": 16202,
+      "sha256": "b4bc6f00cd692dd012ac5c930c773154c7a8894aed5039c6b5b7e6164cbaef6b"
+    },
+    "docs/checkpoints.md": {
+      "bytes": 6326,
+      "sha256": "387124ddcea19e27a5d6139d8cb4489080979acd3b444fe59e5aa3581d18c61d"
+    },
+    "docs/inference.md": {
+      "bytes": 5463,
+      "sha256": "4620863a93cf32fba220269644a097a068c7fab726b464f65097ac167cc0802b"
+    },
+    "docs/validation.md": {
+      "bytes": 5697,
+      "sha256": "62925009344932a1f65ea16498903b0551a3cd47a6aa2b393e20568b1e567265"
+    }
+  },
+  "documentation_implementation": "PASS",
+  "durable_validation_files": 152,
+  "elapsed_seconds": 2.426829900010489,
+  "external_archive_files": 4,
+  "external_archive_unchanged": true,
+  "final_phase_acceptance": "PENDING",
+  "full_repository_regression": "PENDING",
+  "gates": {
+    "H1b_A_accepted_baseline": "PASS",
+    "H1b_B_evidence_integrity": "PASS",
+    "H1b_C_documentation_claims": "PASS",
+    "H1b_D_documentation_preparation": "PASS",
+    "H1b_E_links_and_scope": "PASS",
+    "H1b_F_staged_documentation": "PASS",
+    "H1b_G_publication": "PASS",
+    "H1b_H_exact_change_scope": "PASS"
+  },
+  "git_commit_created": false,
+  "git_staging_performed": false,
+  "original_readme_bytes": 15298,
+  "original_readme_crlf_endings": 450,
+  "original_readme_prefix_preserved": true,
+  "original_readme_sha256": "6838fbd790d0979a4c43633647a51d3a5d453dc05349d577b34e23995c43729b",
+  "original_readme_standalone_cr_characters": 0,
+  "original_readme_standalone_lf_endings": 1,
+  "phase": "5.8H.1b",
+  "previous_attempt": "MIXED_README_LINE_ENDING_FAILURE",
+  "production_notebook_migrated": false,
+  "project_configuration_unchanged": true,
+  "protected_other_git_visible_files": 251,
+  "pytest_execution_performed": false,
+  "readme_append_reversible": true,
+  "readme_appended_bytes": 904,
+  "sampling_performed": false,
+  "scientific_acceptance_unchanged": true,
+  "validation_evidence_unchanged": true
+}

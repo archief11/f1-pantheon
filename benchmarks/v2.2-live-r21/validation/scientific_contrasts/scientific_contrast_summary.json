@@ -1,0 +1,41 @@
+{
+  "acceptance_specification_sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+  "active_mcse_investigations": 0,
+  "all_coordinate_level_differences_zero": true,
+  "contrast_acceptance": "PASS",
+  "contrast_families": {
+    "constructor_evolution": 484,
+    "constructor_within_season": 3307,
+    "driver_evolution": 985,
+    "driver_within_season": 17416
+  },
+  "coordinate_level_comparisons": 244112,
+  "draw_level_comparisons": 88768000,
+  "gate_E": "PENDING",
+  "hard_acceptance_checks": 80,
+  "hard_acceptance_failures": 0,
+  "maximum_absolute_differences": {
+    "mean_effect_size": 0.0,
+    "mean_mcse_normalized_difference": 0.0,
+    "relative_sd_difference": 0.0,
+    "sd_mcse_normalized_difference": 0.0,
+    "standardized_q_0.025_difference": 0.0,
+    "standardized_q_0.050_difference": 0.0,
+    "standardized_q_0.250_difference": 0.0,
+    "standardized_q_0.500_difference": 0.0,
+    "standardized_q_0.750_difference": 0.0,
+    "standardized_q_0.950_difference": 0.0,
+    "standardized_q_0.975_difference": 0.0
+  },
+  "mcse_investigation_checks": 40,
+  "mcse_triggers_are_hard_failures": false,
+  "modular_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "original_modular_statistics_bitwise_exact": true,
+  "original_reference_bitwise_exact": true,
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "phase": "5.8F.3d.3b",
+  "posthoc_threshold_relaxation": false,
+  "snapshot_hash": "eadad3c999d3",
+  "thresholds_loaded_from_frozen_specification": true,
+  "total_contrasts": 22192
+}

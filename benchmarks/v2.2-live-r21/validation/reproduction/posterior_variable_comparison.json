@@ -1,0 +1,402 @@
+[
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "3be973b7949db94882e17a1f99ed17e754a19492cb65ac19f4e72538dd330961",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "3be973b7949db94882e17a1f99ed17e754a19492cb65ac19f4e72538dd330961",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000
+    ],
+    "values": 4000,
+    "variable": "sigma_driver_base"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "7f75ee6a315015bc5e1c75831540dfb96be26536aec2b83fd1ad529d3bd9b346",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "7f75ee6a315015bc5e1c75831540dfb96be26536aec2b83fd1ad529d3bd9b346",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000
+    ],
+    "values": 4000,
+    "variable": "sigma_driver_drift"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "88c029c49ee25ab4e4d15dc028169349d90321b45c66d78ba1a196a5cf466d76",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "88c029c49ee25ab4e4d15dc028169349d90321b45c66d78ba1a196a5cf466d76",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000
+    ],
+    "values": 4000,
+    "variable": "sigma_car"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "0a892f444ac03e382da6b6ec2b7dc458f264670c142cba6b6e9ddfd871db80a5",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "0a892f444ac03e382da6b6ec2b7dc458f264670c142cba6b6e9ddfd871db80a5",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000
+    ],
+    "values": 4000,
+    "variable": "gamma_tenure"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "0ed912c2bfb3a58205085e8a469366a9825d027fa3605f8c99ecadb16495d25b",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "0ed912c2bfb3a58205085e8a469366a9825d027fa3605f8c99ecadb16495d25b",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000
+    ],
+    "values": 4000,
+    "variable": "sigma_pace_contrast"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "d23ce1e436a33eade69e0f0b77f8234a62f96897c2beb31a1bab230a54d8f36f",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "d23ce1e436a33eade69e0f0b77f8234a62f96897c2beb31a1bab230a54d8f36f",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000
+    ],
+    "values": 4000,
+    "variable": "sigma_pace_level"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "1c846a88dfd7dec377b1dc1d871b81b6f5bd84b561cde48d9ccd69619306cd76",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "1c846a88dfd7dec377b1dc1d871b81b6f5bd84b561cde48d9ccd69619306cd76",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000
+    ],
+    "values": 4000,
+    "variable": "sigma_q_contrast"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "efc5f5fdba42a5d5dbe6ab63ab4f54ceb0dbf62f3e7e2f0b173b92cba775f23d",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "efc5f5fdba42a5d5dbe6ab63ab4f54ceb0dbf62f3e7e2f0b173b92cba775f23d",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000
+    ],
+    "values": 4000,
+    "variable": "sigma_q_level"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "de8d03e4e4b76ffcfa41de19229b2ac9a6efd41c5a58f1c7d4833a6d13c544fd",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "de8d03e4e4b76ffcfa41de19229b2ac9a6efd41c5a58f1c7d4833a6d13c544fd",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000
+    ],
+    "values": 4000,
+    "variable": "tau_hist_quali"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "8f2828bc762a0c5b86e2671b5100987f13411f51c165018638f74c909102c415",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "8f2828bc762a0c5b86e2671b5100987f13411f51c165018638f74c909102c415",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000
+    ],
+    "values": 4000,
+    "variable": "tau_hist_race"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw",
+      "theta_z_dim_0"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "c2011904d6bfbdf0faed26ce8743e3008d83fb6be342ee30e785f7e22986c1d0",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "c2011904d6bfbdf0faed26ce8743e3008d83fb6be342ee30e785f7e22986c1d0",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000,
+      259
+    ],
+    "values": 1036000,
+    "variable": "theta_z"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw",
+      "drift_z_dim_0"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "190b433edc93371aa55f9e628769a1d909b828a5b3bb42391c33a181d8af291c",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "190b433edc93371aa55f9e628769a1d909b828a5b3bb42391c33a181d8af291c",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000,
+      985
+    ],
+    "values": 3940000,
+    "variable": "drift_z"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw",
+      "alpha_dy_dim_0"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "25817dd06404afaa4c0b5b837c19fb6c4e9adea40eb863f134ac33cf69c54652",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "25817dd06404afaa4c0b5b837c19fb6c4e9adea40eb863f134ac33cf69c54652",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000,
+      1244
+    ],
+    "values": 4976000,
+    "variable": "alpha_dy"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw",
+      "car_z_dim_0"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "b8284247e4673c2d9b1711d582cca8c4812e2d6e3507e1b059b6e19c82113491",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "b8284247e4673c2d9b1711d582cca8c4812e2d6e3507e1b059b6e19c82113491",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000,
+      555
+    ],
+    "values": 2220000,
+    "variable": "car_z"
+  },
+  {
+    "bitwise_equal": true,
+    "bitwise_mismatches": 0,
+    "comparison_type": "numeric",
+    "dimensions": [
+      "chain",
+      "draw",
+      "car_csy_dim_0"
+    ],
+    "group": "/posterior",
+    "max_absolute_difference_finite_pairs": 0.0,
+    "missing_mask_mismatches": 0,
+    "modular_array_sha256": "fc3bffa3fd4054fe4718c25555107724c0b0aea1b861c44b08340ddaa89a6ed5",
+    "modular_dtype": "float64",
+    "numeric_mismatches": 0,
+    "numerically_equal": true,
+    "original_array_sha256": "fc3bffa3fd4054fe4718c25555107724c0b0aea1b861c44b08340ddaa89a6ed5",
+    "original_dtype": "float64",
+    "rmse_finite_pairs": 0.0,
+    "same_dtype": true,
+    "shape": [
+      4,
+      1000,
+      555
+    ],
+    "values": 2220000,
+    "variable": "car_csy"
+  }
+]

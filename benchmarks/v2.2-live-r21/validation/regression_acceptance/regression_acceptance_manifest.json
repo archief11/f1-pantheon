@@ -1,0 +1,38 @@
+{
+  "checkpoint_source_sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+  "payloads": {
+    "collect_result.json": {
+      "bytes": 22398,
+      "sha256": "525b86d1c0b2e92cfeb4437953bc8109d33a7c92b2bb339b257afba1b7407659"
+    },
+    "collection.log": {
+      "bytes": 20318,
+      "sha256": "36d2c4eb80d384c9d8afc19b0fefe8cd17cbca8abb90812dd0324ac33954ef8a"
+    },
+    "execute_result.json": {
+      "bytes": 164200,
+      "sha256": "fc04dd883aff76d7bf006298ee422431aaefb6956033b55a2835e9726c005bd6"
+    },
+    "execution.log": {
+      "bytes": 24758,
+      "sha256": "f13a6df7c039851594d2edb9756831b9d49207409846021cb240e864e43c2340"
+    },
+    "guarded_inference_pytest.py": {
+      "bytes": 2850,
+      "sha256": "56fedb81fd14c22a6b5b306540cef85ee869a74cf75d31e99fa4ca3490ebaf91"
+    },
+    "inference_regression.xml": {
+      "bytes": 30207,
+      "sha256": "ab4ba5f705371595c2ea5d76ff35289e5f95a86f90ef02f3927f5ca312e21ce1"
+    },
+    "regression_execution_report.json": {
+      "bytes": 1459,
+      "sha256": "a7fac91299112be3b0bea7c478dce7a1565c491afda01477a8b93b3db828f122"
+    }
+  },
+  "phase": "5.8G.3c",
+  "regression_implementation_report_sha256": "f28bab5bfdaff4db933b880c19c5d464103cac6e80cae48340d4d2a12413f36d",
+  "regression_source_sha256": "c6f750384316fe2831e0db2cdecd8299480d0f035503d5b824a9ba89472cbe76",
+  "runtime_smoke_acceptance_sha256": "af91b072586788500b8b3a4bb47c31695f5ee603a32b503b76e1268781d14fb2",
+  "scientific_equivalence_acceptance_sha256": "aaec41104042dcd141bd59e900b6d9e327baa58268b0bb2e4d9da88689f7d355"
+}

@@ -1,0 +1,34 @@
+{
+  "checkpoint_source_sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+  "payloads": {
+    "downgrade_checks/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_manifest.json": {
+      "bytes": 2839,
+      "sha256": "b9f05bd5245722e190f0fdd852deaa8bc117ccacf13cb1ba356c646e65f953e8"
+    },
+    "expected_schema3_manifest.json": {
+      "bytes": 2617,
+      "sha256": "9b81e454ec49ace88249947961546354cd65f1e11364f4d02045e35e68bffe95"
+    },
+    "production_array_comparisons.json": {
+      "bytes": 86903,
+      "sha256": "29dfc633b20b22eb26a1126161c624e114012890905b7aa6f7ba8a2ed1082bf4"
+    },
+    "production_compatibility_report.json": {
+      "bytes": 4906,
+      "sha256": "dde3fc9dadc90a405cf7fcf6fdef7e9b828abd4b9ca89b159cd9cbce272e2457"
+    },
+    "schema3_checkpoint/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_manifest.json": {
+      "bytes": 2952,
+      "sha256": "06c61034c01bbb07aca72d7f61b0f6316949f91984152bca33bf2ca38ad37709"
+    },
+    "schema3_checkpoint/joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_nutpie_jax_1000x1000_4chain.nc": {
+      "bytes": 116626371,
+      "sha256": "bb7cd1790a48ee1e400fcb57401dcf5f7da732658edea02c338990fe4e3d4321"
+    }
+  },
+  "phase": "5.8G.4",
+  "regression_acceptance_sha256": "8f8077cedc03e08f241b0016a946aa3254a40e62fa571c07f197a0f6c282528e",
+  "regression_source_sha256": "c6f750384316fe2831e0db2cdecd8299480d0f035503d5b824a9ba89472cbe76",
+  "runtime_smoke_acceptance_sha256": "af91b072586788500b8b3a4bb47c31695f5ee603a32b503b76e1268781d14fb2",
+  "scientific_equivalence_acceptance_sha256": "aaec41104042dcd141bd59e900b6d9e327baa58268b0bb2e4d9da88689f7d355"
+}

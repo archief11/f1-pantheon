@@ -1,0 +1,209 @@
+{
+  "attempt": "R1",
+  "documented_api_calls": [
+    {
+      "document": "docs/inference.md",
+      "example": 1,
+      "function": "SamplingConfig",
+      "status": "PASS"
+    },
+    {
+      "document": "docs/inference.md",
+      "example": 2,
+      "function": "build_live_snapshot",
+      "status": "PASS"
+    },
+    {
+      "document": "docs/inference.md",
+      "example": 3,
+      "function": "sample_posterior",
+      "status": "PASS"
+    },
+    {
+      "document": "docs/inference.md",
+      "example": 4,
+      "function": "build_checkpoint_paths",
+      "status": "PASS"
+    },
+    {
+      "document": "docs/inference.md",
+      "example": 4,
+      "function": "build_checkpoint_manifest",
+      "status": "PASS"
+    },
+    {
+      "document": "docs/inference.md",
+      "example": 5,
+      "function": "load_checkpoint",
+      "status": "PASS"
+    },
+    {
+      "document": "docs/inference.md",
+      "example": 6,
+      "function": "save_checkpoint",
+      "status": "PASS"
+    },
+    {
+      "document": "docs/checkpoints.md",
+      "example": 1,
+      "function": "load_checkpoint",
+      "status": "PASS"
+    }
+  ],
+  "documented_snapshot_members": [
+    "completed_races",
+    "latest_round",
+    "race_ids",
+    "snapshot_hash",
+    "snapshot_tag",
+    "year"
+  ],
+  "examples_executed": false,
+  "inference_source_files": 5,
+  "pantheon_imports_performed": false,
+  "phase": "5.8H.1c",
+  "public_api_checks": [
+    {
+      "kind": "ClassDef",
+      "line": 47,
+      "module": "pantheon.inference.settings",
+      "status": "PASS",
+      "symbol": "SamplingConfig"
+    },
+    {
+      "kind": "ClassDef",
+      "line": 43,
+      "module": "pantheon.inference.snapshot",
+      "status": "PASS",
+      "symbol": "LiveSnapshot"
+    },
+    {
+      "kind": "FunctionDef",
+      "line": 260,
+      "module": "pantheon.inference.snapshot",
+      "status": "PASS",
+      "symbol": "build_live_snapshot"
+    },
+    {
+      "kind": "FunctionDef",
+      "line": 139,
+      "module": "pantheon.inference.snapshot",
+      "status": "PASS",
+      "symbol": "compute_snapshot_hash"
+    },
+    {
+      "kind": "FunctionDef",
+      "line": 13,
+      "module": "pantheon.inference.sampling",
+      "status": "PASS",
+      "symbol": "sample_posterior"
+    },
+    {
+      "kind": "ClassDef",
+      "line": 81,
+      "module": "pantheon.inference.checkpoint",
+      "status": "PASS",
+      "symbol": "CheckpointPaths"
+    },
+    {
+      "kind": "ClassDef",
+      "line": 76,
+      "module": "pantheon.inference.checkpoint",
+      "status": "PASS",
+      "symbol": "CheckpointError"
+    },
+    {
+      "kind": "FunctionDef",
+      "line": 163,
+      "module": "pantheon.inference.checkpoint",
+      "status": "PASS",
+      "symbol": "build_checkpoint_paths"
+    },
+    {
+      "kind": "FunctionDef",
+      "line": 248,
+      "module": "pantheon.inference.checkpoint",
+      "status": "PASS",
+      "symbol": "build_checkpoint_manifest"
+    },
+    {
+      "kind": "FunctionDef",
+      "line": 454,
+      "module": "pantheon.inference.checkpoint",
+      "status": "PASS",
+      "symbol": "validate_checkpoint_manifest"
+    },
+    {
+      "kind": "FunctionDef",
+      "line": 342,
+      "module": "pantheon.inference.checkpoint",
+      "status": "PASS",
+      "symbol": "validate_posterior"
+    },
+    {
+      "kind": "FunctionDef",
+      "line": 978,
+      "module": "pantheon.inference.checkpoint",
+      "status": "PASS",
+      "symbol": "save_checkpoint"
+    },
+    {
+      "kind": "FunctionDef",
+      "line": 1096,
+      "module": "pantheon.inference.checkpoint",
+      "status": "PASS",
+      "symbol": "load_checkpoint"
+    }
+  ],
+  "python_examples": [
+    {
+      "document": "docs/inference.md",
+      "example": 1,
+      "source_sha256": "f105d4e599e48fe343a4c179d1ea4b7b547d9139a12e162150d04e1e6f290369"
+    },
+    {
+      "document": "docs/inference.md",
+      "example": 2,
+      "source_sha256": "9b1ec4bac2426584c1bc56c22e4612be294b6acec59ff5ca5340b44dd456b4db"
+    },
+    {
+      "document": "docs/inference.md",
+      "example": 3,
+      "source_sha256": "bf009e2be3a85d39c7122fbcf6f8e7719e17843ccb6bb98862db0fc350769895"
+    },
+    {
+      "document": "docs/inference.md",
+      "example": 4,
+      "source_sha256": "0d861ac0f4a2754a2aed05f62b929210dbac517ae7341cbc8f666ca35a000137"
+    },
+    {
+      "document": "docs/inference.md",
+      "example": 5,
+      "source_sha256": "5e7e83462cfe094bdafd58bf9a0e7c087f6dd6be76cfcdc8c6f601701327510e"
+    },
+    {
+      "document": "docs/inference.md",
+      "example": 6,
+      "source_sha256": "b7b06c71996647610918bf2d43bdb2efd6685608c8566ad1f873abd4b3ecd0bd"
+    },
+    {
+      "document": "docs/checkpoints.md",
+      "example": 1,
+      "source_sha256": "37c1aa1c9257a88066131d257c464a0d86577af9edf396c4bc41205049b62ac6"
+    }
+  ],
+  "runtime_semantics_retested": false,
+  "sampling_configuration_defaults": {
+    "backend": "jax",
+    "chains": 4,
+    "cores": null,
+    "draws": 1000,
+    "gradient_backend": "pytensor",
+    "progressbar": true,
+    "random_seed": 42,
+    "sampler": "nutpie",
+    "target_accept": 0.92,
+    "tune": 1000
+  },
+  "verification_mode": "static_ast_inspection"
+}

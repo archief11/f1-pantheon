@@ -1,0 +1,25 @@
+{
+  "payloads": {
+    "documentation_audit_acceptance.json": {
+      "bytes": 1979,
+      "sha256": "271b1fd5300b360e5285fa3e3a2df1c37f8fdb433ecf4f2295df878a3912bf90"
+    },
+    "documentation_claim_sources.json": {
+      "bytes": 32909,
+      "sha256": "1423dda8a01df6f8beea9a7702d8fa039853686a22fcf9681a9db98c124d4230"
+    },
+    "documentation_inventory.json": {
+      "bytes": 21061,
+      "sha256": "0a755cfad45289f3219cc23b2fa1c2eef1767994189825aee3923d93baa3df6a"
+    },
+    "inference_api_audit.json": {
+      "bytes": 79866,
+      "sha256": "1d3fd8894923d9180a3feaf5e776f4967d6adb0084e080d32b8eafadc7be6eb0"
+    },
+    "test_discovery_audit.json": {
+      "bytes": 95556,
+      "sha256": "9a5973b726354970887ed95d492fd1d037aa30028108c061dbadfcc504a16259"
+    }
+  },
+  "phase": "5.8H.1a"
+}

@@ -1,0 +1,157 @@
+{
+  "active_test_modules": 41,
+  "additional_posterior_deserialization_performed": false,
+  "additional_production_sampling_performed": false,
+  "additional_pytest_execution_performed": false,
+  "archive_is_independent_backup": false,
+  "baseline_commit": "6a0977432674b5df560b7451118fff9197c2afd3",
+  "baseline_tests_passed": 8589,
+  "benchmark": "v2.2-live-r21",
+  "checkpoint_schema": 3,
+  "checkpoint_tests_passed": 179,
+  "documentation_acceptance": "PASS",
+  "durable_consolidation": "PASS",
+  "external_archive_files": 4,
+  "final_acceptance_publication": "PASS",
+  "final_phase_acceptance": "PASS",
+  "forbidden_execution_counters": {
+    "nutpie.compile_pymc_model": 0,
+    "nutpie.sample": 0,
+    "pymc.sample": 0
+  },
+  "frozen_benchmark_payloads": 33,
+  "full_collection_acceptance": "PASS",
+  "full_repository_regression": "PASS",
+  "full_repository_tests_passed": 8831,
+  "git_checkpoint": "PENDING",
+  "git_commit_created": false,
+  "git_staging_performed": false,
+  "historical_evidence_links": {
+    "external_artifacts.json": {
+      "bytes": 1995,
+      "sha256": "6a502b3c2ce0b43af10137331d6be2d488c3a646b4c41febfa4537e04bc91cc1"
+    },
+    "finalization/documentation_verification/documentation_verification_acceptance.json": {
+      "bytes": 5212,
+      "sha256": "c94fe447b9741ef49a4d584ec71b0ab1178a16605cdf4325bdce97ed69b27223"
+    },
+    "finalization/durable_publication_receipt/finalization_publication_acceptance.json": {
+      "bytes": 3498,
+      "sha256": "80d0be3d0f5cbc4ff8921549a3aac2eb0bb994634895d467e65907c532d18d72"
+    },
+    "finalization/durable_publication_receipt/finalization_publication_manifest.json": {
+      "bytes": 527,
+      "sha256": "c62d4fce88edd74310cd66416a706b8eb7d3b0db22f591d88662ec4adf0802ba"
+    },
+    "finalization/finalization_acceptance.json": {
+      "bytes": 3522,
+      "sha256": "cc7a86a2aeef3560cbd607b7714a4eb37f51156482bf974a4749b2ece4aa7224"
+    },
+    "finalization/full_regression/full_regression_acceptance.json": {
+      "bytes": 5185,
+      "sha256": "234a8cc3022a29aac97ddea00716dad1b0123fbd52d1710f4279098d3860c682"
+    },
+    "finalization/independent_final_verification/independent_final_verification_acceptance.json": {
+      "bytes": 5979,
+      "sha256": "9aeaaf38a2bda42f450498807ec002bd2ef0bbae79c4e1174563a14a00676e2c"
+    },
+    "finalization/independent_final_verification/independent_final_verification_manifest.json": {
+      "bytes": 881,
+      "sha256": "61afee4cc37660721b27b5a1467f57f77b582b697480a9407aa22d8a64f0f2a7"
+    },
+    "finalization/pre_independent_acceptance/acceptance_summary.json": {
+      "bytes": 2527,
+      "sha256": "d44964cfbf5dafd526e1f7a809456baf6fb89c7cd66b12020ca7f18b698e3a18"
+    },
+    "finalization/pre_independent_acceptance/validation_manifest.json": {
+      "bytes": 35249,
+      "sha256": "c210499ab8f4e32835fe3626d9335a13e7cafdfcbaa29429d337e8d53e8333fd"
+    },
+    "production_compatibility/production_compatibility_acceptance.json": {
+      "bytes": 5020,
+      "sha256": "03ec4f725e4702354c71e7d75b81a653d047154a6b29936239b4f6050080aaa9"
+    },
+    "scientific_equivalence/scientific_equivalence_manifest.json": {
+      "bytes": 4179,
+      "sha256": "6d1cc0d3d61b734f500665a4c294a9acd6274a8fcc49f1001426a2ee14a9ac88"
+    }
+  },
+  "independent_final_verification": "PASS",
+  "independent_final_verification_gates": {
+    "H3c1_A_publication_receipts": "PASS",
+    "H3c1_B_durable_root_manifest": "PASS",
+    "H3c1_C_historical_root_resolution": "PASS",
+    "H3c1_D_published_source_evidence": "PASS",
+    "H3c1_E_scientific_engineering_acceptance": "PASS",
+    "H3c1_F_documentation_collection": "PASS",
+    "H3c1_G_full_regression": "PASS",
+    "H3c1_H_protected_artifacts": "PASS",
+    "H3c1_I_git_preservation": "PASS",
+    "H3c1_J_final_publication_plan": "PASS",
+    "H3c1_K_read_only_preservation": "PASS",
+    "H3c1_L_independent_verification_evidence": "PASS"
+  },
+  "independent_verification_recovery": {
+    "acceptance_criteria_relaxed": false,
+    "correction": "Verify exact historical gate mapping rather than integer count",
+    "historical_acceptance_evidence_modified": false,
+    "historical_summary_mappings_verified": 3,
+    "negative_rejection_checks_verified": 4,
+    "original_G4_acceptance_verified": true,
+    "posterior_summaries_verified": 3,
+    "previous_attempt": "5.8H.3c.1",
+    "previous_failure": "Production compatibility acceptance mismatch",
+    "production_comparisons_verified": 6,
+    "production_compatibility_gates_verified": 11
+  },
+  "junit_testcases_passed": 8831,
+  "new_validation_files": 13,
+  "notebook_execution_performed": false,
+  "original_checkpoint_files": 4,
+  "passed_phase_reports": 26493,
+  "permanent_inference_regressions": {
+    "acceptance": "PASS",
+    "collected": 242,
+    "passed": 242
+  },
+  "phase": "5.8",
+  "previous_validation_files": 197,
+  "production_compatibility": {
+    "acceptance": "PASS",
+    "gates": {
+      "G4_A_accepted_fingerprints": "PASS",
+      "G4_B_legacy_permission_required": "PASS",
+      "G4_C_legacy_compatibility": "PASS",
+      "G4_D_schema2_compatibility": "PASS",
+      "G4_E_historical_loader_equivalence": "PASS",
+      "G4_F_schema3_production_roundtrip": "PASS",
+      "G4_G_exact_payload_preservation": "PASS",
+      "G4_H_embedded_storage_metadata": "PASS",
+      "G4_I_production_downgrade_rejection": "PASS",
+      "G4_J_integrity_preserved": "PASS",
+      "G4_K_no_guarded_execution": "PASS"
+    }
+  },
+  "production_compatibility_comparisons_verified": 6,
+  "production_compatibility_negative_checks_verified": 4,
+  "production_notebook_migrated": false,
+  "publication_phase": "5.8H.3c.2",
+  "regression_warning_count": 46,
+  "removed_validation_files": 0,
+  "repository_manifest_payloads": 209,
+  "repository_validation_files": 210,
+  "runtime_smoke_acceptance": "PASS",
+  "scientific_acceptance": "PASS",
+  "scientific_acceptance_criteria_unchanged": true,
+  "scientific_gates": {
+    "gate_A": "PASS",
+    "gate_B": "PASS",
+    "gate_C": "PASS",
+    "gate_D": "PASS",
+    "gate_E": "PASS"
+  },
+  "snapshot_tests_passed": 63,
+  "unchanged_validation_files": 195,
+  "updated_validation_files": 2,
+  "verification_scope": "Final publication of previously accepted scientific, engineering, documentation, regression and independent verification evidence. No scientific methodology changes or additional scientific calculations are introduced. The production notebook remains unmigrated. The Git checkpoint is a subsequent operation."
+}

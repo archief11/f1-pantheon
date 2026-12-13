@@ -1,0 +1,92 @@
+{
+  "checkpoint_engine": "h5netcdf",
+  "elapsed_seconds": 5.309660099999746,
+  "forbidden_execution_counters": {
+    "nutpie_compile": 0,
+    "nutpie_sample": 0,
+    "pymc_sample": 0
+  },
+  "negative_checks": [
+    {
+      "case": "R7:numeric_only:schema=2",
+      "exception": "CheckpointError",
+      "message": "Checkpoint storage schema mismatch: schema-3 attributes in an older checkpoint."
+    },
+    {
+      "case": "R8:numeric_only:schema=1",
+      "exception": "CheckpointError",
+      "message": "Checkpoint storage schema mismatch: schema-3 attributes in an older checkpoint."
+    },
+    {
+      "case": "R9:numeric_only:schema=None",
+      "exception": "CheckpointError",
+      "message": "Checkpoint storage schema mismatch: schema-3 attributes in an older checkpoint."
+    },
+    {
+      "case": "R7:multiple_text:schema=2",
+      "exception": "CheckpointError",
+      "message": "Checkpoint storage schema mismatch: schema-3 attributes in an older checkpoint."
+    },
+    {
+      "case": "R8:multiple_text:schema=1",
+      "exception": "CheckpointError",
+      "message": "Checkpoint storage schema mismatch: schema-3 attributes in an older checkpoint."
+    },
+    {
+      "case": "R9:multiple_text:schema=None",
+      "exception": "CheckpointError",
+      "message": "Checkpoint storage schema mismatch: schema-3 attributes in an older checkpoint."
+    },
+    {
+      "case": "R10:swapped_external_masks",
+      "exception": "CheckpointError",
+      "message": "Embedded and manifest textual encoding metadata disagree."
+    },
+    {
+      "case": "R11:__pantheon_checkpoint_schema",
+      "exception": "CheckpointError",
+      "message": "Reserved checkpoint storage attribute: __pantheon_checkpoint_schema"
+    },
+    {
+      "case": "R11:__pantheon_text_encoding",
+      "exception": "CheckpointError",
+      "message": "Reserved checkpoint storage attribute: __pantheon_text_encoding"
+    }
+  ],
+  "passed_gates": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+  ],
+  "phase": "5.8G.2b",
+  "roundtrip_comparisons": {
+    "multiple_text": {
+      "arrays": 25,
+      "groups": 5,
+      "numeric_values": 189,
+      "object_text_values": 12
+    },
+    "numeric_only": {
+      "arrays": 23,
+      "groups": 5,
+      "numeric_values": 189,
+      "object_text_values": 0
+    },
+    "single_text": {
+      "arrays": 24,
+      "groups": 5,
+      "numeric_values": 189,
+      "object_text_values": 6
+    }
+  },
+  "runtime_smoke_validation": "PASS",
+  "schema_version": 3
+}

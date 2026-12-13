@@ -1,0 +1,1871 @@
+{
+  "checkpoint_source_sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+  "fixture_helper_definition_count": 8,
+  "fixture_helper_inventory": [
+    {
+      "arguments": "",
+      "ast_sha256": "4e5b37069acf2d0443c2ca4cf29498146abe0bb1fe01946a1c00bf3019a2eaf7",
+      "decorators": [
+        "pytest.fixture"
+      ],
+      "end_line": 47,
+      "name": "snapshot",
+      "start_line": 41
+    },
+    {
+      "arguments": "",
+      "ast_sha256": "54594ff3d56cec825a8f3b44553e595381cb1fb08ae3324fa2e3ed587a0772ed",
+      "decorators": [
+        "pytest.fixture"
+      ],
+      "end_line": 58,
+      "name": "config",
+      "start_line": 51
+    },
+    {
+      "arguments": "tmp_path, snapshot, config",
+      "ast_sha256": "fb33ed3ebd08dbf5b8451379ae3362e35729e92fcbb371ed7e841fb0b6971451",
+      "decorators": [
+        "pytest.fixture"
+      ],
+      "end_line": 67,
+      "name": "paths",
+      "start_line": 62
+    },
+    {
+      "arguments": "snapshot, config",
+      "ast_sha256": "97702a7cad0e54984553779a897becd7b1bc006916363ce706f59b871219aa98",
+      "decorators": [
+        "pytest.fixture"
+      ],
+      "end_line": 127,
+      "name": "manifest",
+      "start_line": 71
+    },
+    {
+      "arguments": "manifest",
+      "ast_sha256": "341d347ff3c6267504a42005ac24aedcdbd59d09059ea4110d35d1b8c689ab9c",
+      "decorators": [
+        "pytest.fixture"
+      ],
+      "end_line": 192,
+      "name": "posterior",
+      "start_line": 131
+    },
+    {
+      "arguments": "tree, group, dataset",
+      "ast_sha256": "d79a8d9f51adacfe2953204d5981f14ee4bfe00feb62d733c41b99b2c8b15d87",
+      "decorators": [],
+      "end_line": 201,
+      "name": "replace_group",
+      "start_line": 195
+    },
+    {
+      "arguments": "posterior, values, name='divergence_message'",
+      "ast_sha256": "6847e2904550d609b451d28391cbce771e4c5fe41d9b40c82204523e88ec40b5",
+      "decorators": [],
+      "end_line": 812,
+      "name": "with_text_statistic",
+      "start_line": 801
+    },
+    {
+      "arguments": "original, restored",
+      "ast_sha256": "a7a412d3353175abb74d5f21cd760f4c0fab0294682438c6ac57052fb56713b3",
+      "decorators": [],
+      "end_line": 836,
+      "name": "assert_numeric_tree_exact",
+      "start_line": 815
+    }
+  ],
+  "phase": "5.8G.3a",
+  "regression_execution": "PENDING",
+  "regression_modifications": "PENDING",
+  "regression_source_lines": 1397,
+  "regression_source_sha256": "7cce2e24efc69f4f3d122fdc57d432af144f5f9129eccf49ffa41467d37f526e",
+  "runtime_diagnostic_inventory": [
+    {
+      "ast_sha256": "0ea2335b65e3d031aa4d0d1e4b9892b5c4d4c9026f09f9a70c0c04be7974ab06",
+      "end_line": 46,
+      "name": "sha",
+      "start_line": 44
+    },
+    {
+      "ast_sha256": "a6bcc2ce15b51aa75f03bf99071df9f0737d35abdb685c78a5f2960d7c7ae58a",
+      "end_line": 54,
+      "name": "paths_for",
+      "start_line": 49
+    },
+    {
+      "ast_sha256": "d91db2a65cec0dbbfad3db24821a366c9a1b531cdbbb5bfa904f0bbde8226a8d",
+      "end_line": 59,
+      "name": "stats_dataset",
+      "start_line": 57
+    },
+    {
+      "ast_sha256": "f856f4e59fdc3daab5a12a67f6cd5c52dc4987c6a85d01203d9b7adb8a0e1303",
+      "end_line": 68,
+      "name": "replace_stats",
+      "start_line": 62
+    },
+    {
+      "ast_sha256": "e238a9d73daf399542261c29baf5f72ea5efa57f71a65e5d13837ffdf01a52f3",
+      "end_line": 127,
+      "name": "with_text_statistics",
+      "start_line": 71
+    },
+    {
+      "ast_sha256": "b104106d67db7841ffa9d190138b2ebd6600af51783ffac98ad1f6b72d8717d1",
+      "end_line": 198,
+      "name": "assert_tree_exact",
+      "start_line": 130
+    },
+    {
+      "ast_sha256": "f844dec3fab4982846627317ecd31dfdb1945511c40e478bf59c29065d1d1dda",
+      "end_line": 211,
+      "name": "assert_no_storage_metadata",
+      "start_line": 201
+    },
+    {
+      "ast_sha256": "eb24100c995ebc27d681fc2a27b3386e33df415e13d08e1364ec9d8fecb7a6f7",
+      "end_line": 223,
+      "name": "write_manifest",
+      "start_line": 214
+    },
+    {
+      "ast_sha256": "7d9507b1a42e6d7576523c725813e0e9e3356a8d3cc98d3291690748bde39a69",
+      "end_line": 317,
+      "name": "inspect_raw_storage",
+      "start_line": 226
+    },
+    {
+      "ast_sha256": "3f00f91fe8624d988f23ae5a5bfc2fc6555ef8d3d4b3f78178aafabb5e1c0fd1",
+      "end_line": 741,
+      "name": "test_schema3_runtime_smoke",
+      "start_line": 320
+    }
+  ],
+  "runtime_gates_previously_accepted": 11,
+  "schema_marked_test_count": 15,
+  "schema_marked_tests": [
+    "test_frozen_manifest_construction",
+    "test_legacy_checkpoint_requires_permission",
+    "test_legacy_permission_does_not_bypass_identity",
+    "test_schema2_text_roundtrip",
+    "test_schema2_multiple_text_statistics",
+    "test_schema2_unsupported_text_content",
+    "test_schema2_reserved_mask_collision",
+    "test_schema2_reserved_manifest_metadata",
+    "test_schema2_malformed_encoding_metadata",
+    "test_schema2_missing_encoding_metadata",
+    "test_schema2_corrupted_encoded_tree",
+    "test_schema1_backward_compatibility",
+    "test_schema1_save_rejected",
+    "test_schema_version_strictly_validated",
+    "test_schema2_numeric_bitwise_roundtrip"
+  ],
+  "schema_source_locations": [
+    {
+      "line": 14,
+      "source": "    CHECKPOINT_SCHEMA_VERSION,"
+    },
+    {
+      "line": 73,
+      "source": "        \"schema_version\": CHECKPOINT_SCHEMA_VERSION,"
+    },
+    {
+      "line": 313,
+      "source": "        allow_legacy=True,"
+    },
+    {
+      "line": 480,
+      "source": "        (\"schema_version\", 999),"
+    },
+    {
+      "line": 749,
+      "source": "        \"schema_version\","
+    },
+    {
+      "line": 757,
+      "source": "        \"text_statistic_encoding\","
+    },
+    {
+      "line": 772,
+      "source": "        allow_legacy=True,"
+    },
+    {
+      "line": 785,
+      "source": "    legacy.pop(\"schema_version\")"
+    },
+    {
+      "line": 792,
+      "source": "            allow_legacy=True,"
+    },
+    {
+      "line": 880,
+      "source": "def test_schema2_text_roundtrip("
+    },
+    {
+      "line": 893,
+      "source": "    assert saved[\"schema_version\"] == 2"
+    },
+    {
+      "line": 896,
+      "source": "    mapping = saved[\"text_statistic_encoding\"]"
+    },
+    {
+      "line": 973,
+      "source": "def test_schema2_multiple_text_statistics("
+    },
+    {
+      "line": 993,
+      "source": "    mapping = saved[\"text_statistic_encoding\"]"
+    },
+    {
+      "line": 1025,
+      "source": "def test_schema2_unsupported_text_content("
+    },
+    {
+      "line": 1043,
+      "source": "def test_schema2_reserved_mask_collision("
+    },
+    {
+      "line": 1049,
+      "source": "        \"__pantheon_text_missing_0\": ("
+    },
+    {
+      "line": 1074,
+      "source": "def test_schema2_reserved_manifest_metadata("
+    },
+    {
+      "line": 1078,
+      "source": "    revised[\"text_statistic_encoding\"] = {}"
+    },
+    {
+      "line": 1101,
+      "source": "        {\"divergence_message\": \"__pantheon_text_missing_999\"},"
+    },
+    {
+      "line": 1102,
+      "source": "        {\"unknown\": \"__pantheon_text_missing_0\"},"
+    },
+    {
+      "line": 1105,
+      "source": "            \"divergence_message\": \"__pantheon_text_missing_0\","
+    },
+    {
+      "line": 1106,
+      "source": "            \"energy\": \"__pantheon_text_missing_0\","
+    },
+    {
+      "line": 1110,
+      "source": "def test_schema2_malformed_encoding_metadata("
+    },
+    {
+      "line": 1124,
+      "source": "    saved[\"text_statistic_encoding\"] = metadata"
+    },
+    {
+      "line": 1138,
+      "source": "def test_schema2_missing_encoding_metadata("
+    },
+    {
+      "line": 1147,
+      "source": "    saved.pop(\"text_statistic_encoding\")"
+    },
+    {
+      "line": 1175,
+      "source": "def test_schema2_corrupted_encoded_tree("
+    },
+    {
+      "line": 1192,
+      "source": "        \"text_statistic_encoding\""
+    },
+    {
+      "line": 1221,
+      "source": "        stats[\"__pantheon_text_missing_extra\"] = ("
+    },
+    {
+      "line": 1267,
+      "source": "def test_schema1_backward_compatibility("
+    },
+    {
+      "line": 1282,
+      "source": "    old[\"schema_version\"] = 1"
+    },
+    {
+      "line": 1313,
+      "source": "def test_schema1_save_rejected("
+    },
+    {
+      "line": 1317,
+      "source": "    old[\"schema_version\"] = 1"
+    },
+    {
+      "line": 1336,
+      "source": "def test_schema_version_strictly_validated("
+    },
+    {
+      "line": 1340,
+      "source": "    revised[\"schema_version\"] = version"
+    },
+    {
+      "line": 1344,
+      "source": "        match=\"schema_version\","
+    },
+    {
+      "line": 1352,
+      "source": "def test_schema2_numeric_bitwise_roundtrip("
+    }
+  ],
+  "source_inventory": "PASS",
+  "storage_manipulation_inventory": [
+    {
+      "calls": [
+        {
+          "expression": "getattr(paths, member).write_bytes(b'existing')",
+          "line": 588,
+          "name": "write_bytes"
+        }
+      ],
+      "test": "test_incomplete_checkpoint"
+    },
+    {
+      "calls": [
+        {
+          "expression": "existing.write_bytes(b'existing')",
+          "line": 601,
+          "name": "write_bytes"
+        }
+      ],
+      "test": "test_save_refuses_incomplete_pair"
+    },
+    {
+      "calls": [
+        {
+          "expression": "paths.manifest.write_text('{invalid', encoding='utf-8')",
+          "line": 619,
+          "name": "write_text"
+        }
+      ],
+      "test": "test_corrupted_manifest"
+    },
+    {
+      "calls": [
+        {
+          "expression": "paths.manifest.write_bytes(b'other writer')",
+          "line": 702,
+          "name": "write_bytes"
+        }
+      ],
+      "test": "test_publication_collision_does_not_overwrite"
+    },
+    {
+      "calls": [
+        {
+          "expression": "paths.manifest.write_text(json.dumps(legacy), encoding='utf-8')",
+          "line": 761,
+          "name": "write_text"
+        }
+      ],
+      "test": "test_legacy_checkpoint_requires_permission"
+    },
+    {
+      "calls": [
+        {
+          "expression": "xr.open_datatree(paths.trace, engine='h5netcdf')",
+          "line": 902,
+          "name": "open_datatree"
+        }
+      ],
+      "test": "test_schema2_text_roundtrip"
+    },
+    {
+      "calls": [
+        {
+          "expression": "paths.manifest.write_text(json.dumps(saved), encoding='utf-8')",
+          "line": 1126,
+          "name": "write_text"
+        }
+      ],
+      "test": "test_schema2_malformed_encoding_metadata"
+    },
+    {
+      "calls": [
+        {
+          "expression": "paths.manifest.write_text(json.dumps(saved), encoding='utf-8')",
+          "line": 1149,
+          "name": "write_text"
+        }
+      ],
+      "test": "test_schema2_missing_encoding_metadata"
+    },
+    {
+      "calls": [
+        {
+          "expression": "xr.open_datatree(paths.trace, engine='h5netcdf')",
+          "line": 1195,
+          "name": "open_datatree"
+        },
+        {
+          "expression": "tree.to_netcdf(paths.trace, engine='h5netcdf')",
+          "line": 1242,
+          "name": "to_netcdf"
+        },
+        {
+          "expression": "hashlib.sha256(paths.trace.read_bytes())",
+          "line": 1251,
+          "name": "sha256"
+        },
+        {
+          "expression": "paths.manifest.write_text(json.dumps(saved), encoding='utf-8')",
+          "line": 1255,
+          "name": "write_text"
+        }
+      ],
+      "test": "test_schema2_corrupted_encoded_tree"
+    },
+    {
+      "calls": [
+        {
+          "expression": "posterior.to_netcdf(paths.trace, engine='h5netcdf')",
+          "line": 1276,
+          "name": "to_netcdf"
+        },
+        {
+          "expression": "hashlib.sha256(paths.trace.read_bytes())",
+          "line": 1287,
+          "name": "sha256"
+        },
+        {
+          "expression": "paths.manifest.write_text(json.dumps(old), encoding='utf-8')",
+          "line": 1292,
+          "name": "write_text"
+        }
+      ],
+      "test": "test_schema1_backward_compatibility"
+    }
+  ],
+  "test_definition_count": 48,
+  "test_inventory": [
+    {
+      "arguments": "tmp_path",
+      "ast_sha256": "9b3ac8291c4bdd6aed27add5e1bb1bdba5115a6973dbfe9f41badb0e8e3a3bed",
+      "decorators": [],
+      "end_line": 227,
+      "exception_assertions": [],
+      "name": "test_production_checkpoint_names",
+      "relevant_calls": [
+        {
+          "expression": "build_checkpoint_paths(snapshot, config=SamplingConfig(), directory=tmp_path)",
+          "line": 212,
+          "name": "build_checkpoint_paths"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 204
+    },
+    {
+      "arguments": "paths",
+      "ast_sha256": "c4ae69c6ead07a6400c48e3cc0c258612ec4e4e9714a9badc4fd11bc260ec335",
+      "decorators": [],
+      "end_line": 231,
+      "exception_assertions": [],
+      "name": "test_path_construction_has_no_io",
+      "relevant_calls": [],
+      "schema_markers": [],
+      "start_line": 230
+    },
+    {
+      "arguments": "tmp_path, snapshot, config, change",
+      "ast_sha256": "48c17fd166f4a97660cbb405751e272583ece1fc6fff9e8aef46c2cc869e1194",
+      "decorators": [
+        "pytest.mark.parametrize('change', [{'draws': 4}, {'tune': 3}, {'chains': 3}, {'random_seed': 124}, {'target_accept': 0.95}, {'cores': 1}])"
+      ],
+      "end_line": 259,
+      "exception_assertions": [],
+      "name": "test_sampling_run_paths_distinct",
+      "relevant_calls": [
+        {
+          "expression": "build_checkpoint_paths(snapshot, config=config, directory=tmp_path)",
+          "line": 248,
+          "name": "build_checkpoint_paths"
+        },
+        {
+          "expression": "build_checkpoint_paths(snapshot, config=replace(config, **change), directory=tmp_path)",
+          "line": 252,
+          "name": "build_checkpoint_paths"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 245
+    },
+    {
+      "arguments": "tmp_path, snapshot, config",
+      "ast_sha256": "af21601962c4fdeaac536d70379fe28a297bf35f6b7c77a55a34b34aa53c6759",
+      "decorators": [],
+      "end_line": 275,
+      "exception_assertions": [],
+      "name": "test_progress_display_does_not_change_identity",
+      "relevant_calls": [
+        {
+          "expression": "build_checkpoint_paths(snapshot, config=config, directory=tmp_path)",
+          "line": 265,
+          "name": "build_checkpoint_paths"
+        },
+        {
+          "expression": "build_checkpoint_paths(snapshot, config=replace(config, progressbar=True), directory=tmp_path)",
+          "line": 269,
+          "name": "build_checkpoint_paths"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 262
+    },
+    {
+      "arguments": "frozen_observations, frozen_index, frozen_config, snapshot_races",
+      "ast_sha256": "38df1f9b5e3ae8512800ad2c9317216320b758576a85ab9e912b8c539e9284ff",
+      "decorators": [],
+      "end_line": 324,
+      "exception_assertions": [],
+      "name": "test_frozen_manifest_construction",
+      "relevant_calls": [
+        {
+          "expression": "build_checkpoint_manifest(snapshot, frozen_observations, frozen_index, cfg=frozen_config, config=SamplingConfig())",
+          "line": 291,
+          "name": "build_checkpoint_manifest"
+        },
+        {
+          "expression": "validate_checkpoint_manifest(legacy, actual, allow_legacy=True)",
+          "line": 310,
+          "name": "validate_checkpoint_manifest"
+        }
+      ],
+      "schema_markers": [
+        "allow_legacy"
+      ],
+      "start_line": 278
+    },
+    {
+      "arguments": "frozen_observations, frozen_index, frozen_config, snapshot_races",
+      "ast_sha256": "53cfd63ed789d790c06bb3c8476e1b04801f4806e129e66e69580bc0d64c56f4",
+      "decorators": [],
+      "end_line": 349,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(ValueError, match='model inputs')",
+          "line": 342,
+          "name": "raises"
+        }
+      ],
+      "name": "test_manifest_rejects_incorrect_snapshot",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(ValueError, match='model inputs')",
+          "line": 342,
+          "name": "raises"
+        },
+        {
+          "expression": "build_checkpoint_manifest(revised, frozen_observations, frozen_index, cfg=frozen_config, config=SamplingConfig())",
+          "line": 343,
+          "name": "build_checkpoint_manifest"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 327
+    },
+    {
+      "arguments": "posterior, manifest",
+      "ast_sha256": "e0ab95ae53e51958d824dacb7c393c872961acf6d4e79ad50af63b1ae9cb5a53",
+      "decorators": [],
+      "end_line": 356,
+      "exception_assertions": [],
+      "name": "test_valid_posterior",
+      "relevant_calls": [
+        {
+          "expression": "validate_posterior(posterior, manifest=manifest)",
+          "line": 353,
+          "name": "validate_posterior"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 352
+    },
+    {
+      "arguments": "posterior, manifest, name",
+      "ast_sha256": "29bf89f120ad8dee7463454e699145478d1f82a5418da1355585edc62db0d76e",
+      "decorators": [
+        "pytest.mark.parametrize('name', REQUIRED_POSTERIOR_VARIABLES)"
+      ],
+      "end_line": 365,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='Missing posterior')",
+          "line": 364,
+          "name": "raises"
+        }
+      ],
+      "name": "test_missing_posterior_variable",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='Missing posterior')",
+          "line": 364,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_posterior(revised, manifest=manifest)",
+          "line": 365,
+          "name": "validate_posterior"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 360
+    },
+    {
+      "arguments": "posterior, manifest, name",
+      "ast_sha256": "4e4df5efc36d2e12b6b0b2e1fbb1cc76f4d4f257918091e5fcfc19a88fb35cca",
+      "decorators": [
+        "pytest.mark.parametrize('name', REQUIRED_POSTERIOR_VARIABLES)"
+      ],
+      "end_line": 377,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='non-finite')",
+          "line": 376,
+          "name": "raises"
+        }
+      ],
+      "name": "test_nonfinite_posterior_variable",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='non-finite')",
+          "line": 376,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_posterior(revised, manifest=manifest)",
+          "line": 377,
+          "name": "validate_posterior"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 369
+    },
+    {
+      "arguments": "posterior, manifest, name",
+      "ast_sha256": "c75f1dcf58a5aa9041b29bee791bab926af49072bb94eaae3edb8ee768e2c286",
+      "decorators": [
+        "pytest.mark.parametrize('name', tuple(VECTOR_STATE_COUNTS))"
+      ],
+      "end_line": 389,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='state count')",
+          "line": 388,
+          "name": "raises"
+        }
+      ],
+      "name": "test_incorrect_vector_size",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='state count')",
+          "line": 388,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_posterior(revised, manifest=manifest)",
+          "line": 389,
+          "name": "validate_posterior"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 381
+    },
+    {
+      "arguments": "posterior, manifest, group",
+      "ast_sha256": "5449b471aa113048d42a21c6ecba527d1de047c01dba0297f00f773e3dbae8bf",
+      "decorators": [
+        "pytest.mark.parametrize('group', ['posterior', 'sample_stats'])"
+      ],
+      "end_line": 401,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='Missing')",
+          "line": 400,
+          "name": "raises"
+        }
+      ],
+      "name": "test_missing_required_group",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='Missing')",
+          "line": 400,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_posterior(revised, manifest=manifest)",
+          "line": 401,
+          "name": "validate_posterior"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 393
+    },
+    {
+      "arguments": "posterior, manifest, dimension",
+      "ast_sha256": "51551a16252e6b0145225615f6695d0968de6100b39e4ca435ffa603a7607795",
+      "decorators": [
+        "pytest.mark.parametrize('dimension', ['chain', 'draw'])"
+      ],
+      "end_line": 412,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='count mismatch')",
+          "line": 411,
+          "name": "raises"
+        }
+      ],
+      "name": "test_wrong_sample_count",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='count mismatch')",
+          "line": 411,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_posterior(revised, manifest=manifest)",
+          "line": 412,
+          "name": "validate_posterior"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 405
+    },
+    {
+      "arguments": "posterior, manifest",
+      "ast_sha256": "b9c42df32ea6a740753fff713160a18b1e6ec53d2627a63a66acd922d4079d91",
+      "decorators": [],
+      "end_line": 422,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='diverging')",
+          "line": 421,
+          "name": "raises"
+        }
+      ],
+      "name": "test_missing_divergence_statistic",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='diverging')",
+          "line": 421,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_posterior(revised, manifest=manifest)",
+          "line": 422,
+          "name": "validate_posterior"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 415
+    },
+    {
+      "arguments": "posterior, manifest",
+      "ast_sha256": "dd6d2c33c2dbda90f601d224bfcd190badfe308038f7197137331a7f2604bca5",
+      "decorators": [],
+      "end_line": 436,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='diverging')",
+          "line": 435,
+          "name": "raises"
+        }
+      ],
+      "name": "test_invalid_divergence_statistic",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='diverging')",
+          "line": 435,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_posterior(revised, manifest=manifest)",
+          "line": 436,
+          "name": "validate_posterior"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 425
+    },
+    {
+      "arguments": "posterior, manifest",
+      "ast_sha256": "2511226899eee9e9a4b9dc7bd247338ae935c0cd362afc7d446b5bc24f78e0a6",
+      "decorators": [],
+      "end_line": 445,
+      "exception_assertions": [],
+      "name": "test_divergences_do_not_invalidate_structure",
+      "relevant_calls": [
+        {
+          "expression": "validate_posterior(revised, manifest=manifest)",
+          "line": 445,
+          "name": "validate_posterior"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 439
+    },
+    {
+      "arguments": "posterior, manifest",
+      "ast_sha256": "6d75bdb29d46d90099407d83fb1e5122a99763d7039415a3de09745ff3ddfe64",
+      "decorators": [],
+      "end_line": 457,
+      "exception_assertions": [],
+      "name": "test_extra_posterior_variable_allowed",
+      "relevant_calls": [
+        {
+          "expression": "validate_posterior(revised, manifest=manifest)",
+          "line": 457,
+          "name": "validate_posterior"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 448
+    },
+    {
+      "arguments": "posterior, manifest",
+      "ast_sha256": "60adf490b7442270628a4fbaad857d491288bc97ff0bc9000640745fa39026c6",
+      "decorators": [],
+      "end_line": 467,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='coordinates disagree')",
+          "line": 466,
+          "name": "raises"
+        }
+      ],
+      "name": "test_sample_coordinate_mismatch",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='coordinates disagree')",
+          "line": 466,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_posterior(revised, manifest=manifest)",
+          "line": 467,
+          "name": "validate_posterior"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 460
+    },
+    {
+      "arguments": "manifest, field, value",
+      "ast_sha256": "5c12c35e05685d07bc4a3bbda3fa1d3b10598ac3ba8c3daf5ac1e67272c43a2b",
+      "decorators": [
+        "pytest.mark.parametrize('field,value', [('snapshot_hash', '000000000000'), ('snapshot_tag', 'different'), ('ceiling_year', 2027), ('completed_2026_races', 3), ('latest_completed_round', 3), ('modelled_2026_race_ids', [1169, 1171]), ('driver_transitions', 4), ('schema_version', 999), ('checkpoint_engine', 'other')])"
+      ],
+      "end_line": 489,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='mismatch')",
+          "line": 488,
+          "name": "raises"
+        }
+      ],
+      "name": "test_manifest_incompatibility",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='mismatch')",
+          "line": 488,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_checkpoint_manifest(revised, manifest)",
+          "line": 489,
+          "name": "validate_checkpoint_manifest"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 484
+    },
+    {
+      "arguments": "manifest, field, key, value",
+      "ast_sha256": "415b1fd813afc44df4969494545721b9a1c9f4a26b85cdb920bde361f44fe398",
+      "decorators": [
+        "pytest.mark.parametrize('field,key,value', [('sampling', 'seed', 999), ('sampling', 'draws', 99), ('sampling', 'target_accept', 0.95), ('sampling_configuration', 'cores', 1), ('sampling_configuration', 'gradient_backend', 'other'), ('statistical_configuration', 'rho_driver', 0.9), ('likelihood_rows', 'pace_contrast', 999), ('state_counts', 'drivers', 999)])"
+      ],
+      "end_line": 512,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='mismatch')",
+          "line": 511,
+          "name": "raises"
+        }
+      ],
+      "name": "test_nested_manifest_incompatibility",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='mismatch')",
+          "line": 511,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_checkpoint_manifest(revised, manifest)",
+          "line": 512,
+          "name": "validate_checkpoint_manifest"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 505
+    },
+    {
+      "arguments": "manifest",
+      "ast_sha256": "3dc30f797abee8074a68aef1f3c5810ebece87850d225a984230d503913134ab",
+      "decorators": [],
+      "end_line": 519,
+      "exception_assertions": [],
+      "name": "test_manifest_progress_display_ignored",
+      "relevant_calls": [
+        {
+          "expression": "validate_checkpoint_manifest(revised, manifest)",
+          "line": 519,
+          "name": "validate_checkpoint_manifest"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 515
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "22705dc50f400e6b3784d368cfe710fb5d3fd18c8e67a7cb769470baee7ecd82",
+      "decorators": [],
+      "end_line": 569,
+      "exception_assertions": [],
+      "name": "test_roundtrip",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest, sampling_wall_minutes=0.25)",
+          "line": 525,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 537,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 522
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "33e0f3615a2b918b2dcda500f27fc267c7da8f9f15f00efa72bdae3ff864ff33",
+      "decorators": [],
+      "end_line": 582,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(FileExistsError)",
+          "line": 578,
+          "name": "raises"
+        }
+      ],
+      "name": "test_no_overwrite",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 573,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "pytest.raises(FileExistsError)",
+          "line": 578,
+          "name": "raises"
+        },
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 579,
+          "name": "save_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 572
+    },
+    {
+      "arguments": "paths, manifest, member",
+      "ast_sha256": "1208f0fe66aa5afd3bef37dd57fe62b204ed37f0895cd06cc58ba0788923ca07",
+      "decorators": [
+        "pytest.mark.parametrize('member', ['trace', 'manifest'])"
+      ],
+      "end_line": 591,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='Incomplete')",
+          "line": 590,
+          "name": "raises"
+        }
+      ],
+      "name": "test_incomplete_checkpoint",
+      "relevant_calls": [
+        {
+          "expression": "getattr(paths, member).write_bytes(b'existing')",
+          "line": 588,
+          "name": "write_bytes"
+        },
+        {
+          "expression": "pytest.raises(CheckpointError, match='Incomplete')",
+          "line": 590,
+          "name": "raises"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 591,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 586
+    },
+    {
+      "arguments": "posterior, paths, manifest, member",
+      "ast_sha256": "6866605db37a7a084f138cba0598368b0ebb15115928d7d9a8f639855bb14b31",
+      "decorators": [
+        "pytest.mark.parametrize('member', ['trace', 'manifest'])"
+      ],
+      "end_line": 606,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(FileExistsError)",
+          "line": 603,
+          "name": "raises"
+        }
+      ],
+      "name": "test_save_refuses_incomplete_pair",
+      "relevant_calls": [
+        {
+          "expression": "existing.write_bytes(b'existing')",
+          "line": 601,
+          "name": "write_bytes"
+        },
+        {
+          "expression": "pytest.raises(FileExistsError)",
+          "line": 603,
+          "name": "raises"
+        },
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 604,
+          "name": "save_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 595
+    },
+    {
+      "arguments": "paths, manifest",
+      "ast_sha256": "692ed85630210b09cc34f227afbc3589a880be18c655c2744dbfce06b75e46e1",
+      "decorators": [],
+      "end_line": 613,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(FileNotFoundError)",
+          "line": 610,
+          "name": "raises"
+        }
+      ],
+      "name": "test_missing_checkpoint",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(FileNotFoundError)",
+          "line": 610,
+          "name": "raises"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 611,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 609
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "75019ec91cfba8075d1ddec6d83d4153f3ad705b58222a7a83b65eecf05c6146",
+      "decorators": [],
+      "end_line": 622,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='Cannot read manifest')",
+          "line": 621,
+          "name": "raises"
+        }
+      ],
+      "name": "test_corrupted_manifest",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 617,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "paths.manifest.write_text('{invalid', encoding='utf-8')",
+          "line": 619,
+          "name": "write_text"
+        },
+        {
+          "expression": "pytest.raises(CheckpointError, match='Cannot read manifest')",
+          "line": 621,
+          "name": "raises"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 622,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 616
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "68b37120ef7a6e752de090a4e73ae09b0c8b2010667f1eb725b249abd2b4e2a6",
+      "decorators": [],
+      "end_line": 632,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='size mismatch')",
+          "line": 631,
+          "name": "raises"
+        }
+      ],
+      "name": "test_corrupted_trace_size",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 626,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "pytest.raises(CheckpointError, match='size mismatch')",
+          "line": 631,
+          "name": "raises"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 632,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 625
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "951af9fa9e4c198ba2484663c0c5db299980117b4e1280993d89e50372e54c90",
+      "decorators": [],
+      "end_line": 645,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='checksum mismatch')",
+          "line": 644,
+          "name": "raises"
+        }
+      ],
+      "name": "test_corrupted_trace_checksum",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 636,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "pytest.raises(CheckpointError, match='checksum mismatch')",
+          "line": 644,
+          "name": "raises"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 645,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 635
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "285e2feffc86a6dee346d278df3cec86ce240d6f5e275fca7f56afd635d9312f",
+      "decorators": [],
+      "end_line": 655,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='sampling')",
+          "line": 654,
+          "name": "raises"
+        }
+      ],
+      "name": "test_incompatible_load",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 649,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "pytest.raises(CheckpointError, match='sampling')",
+          "line": 654,
+          "name": "raises"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=expected)",
+          "line": 655,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 648
+    },
+    {
+      "arguments": "posterior, paths, manifest, monkeypatch",
+      "ast_sha256": "3445871e7b4905fdf1695ee910b20aeb4901f445082d20b7479aa8c479e7269e",
+      "decorators": [],
+      "end_line": 671,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(OSError, match='synthetic')",
+          "line": 666,
+          "name": "raises"
+        }
+      ],
+      "name": "test_serialization_failure_cleanup",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(OSError, match='synthetic')",
+          "line": 666,
+          "name": "raises"
+        },
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 667,
+          "name": "save_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 658
+    },
+    {
+      "arguments": "posterior, paths, manifest, monkeypatch",
+      "ast_sha256": "f1ad46722e0efef82098381a43fd205b4f7a482cca9da4017fcfdc52d1ba992c",
+      "decorators": [],
+      "end_line": 692,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(OSError, match='synthetic')",
+          "line": 687,
+          "name": "raises"
+        }
+      ],
+      "name": "test_manifest_publication_failure_cleanup",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(OSError, match='synthetic')",
+          "line": 687,
+          "name": "raises"
+        },
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 688,
+          "name": "save_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 674
+    },
+    {
+      "arguments": "posterior, paths, manifest, monkeypatch",
+      "ast_sha256": "d3ea0b3d4e2dc3360a8b85d351716783cef280a95e6d93734d3a32f73c1867f8",
+      "decorators": [],
+      "end_line": 712,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(FileExistsError)",
+          "line": 708,
+          "name": "raises"
+        }
+      ],
+      "name": "test_publication_collision_does_not_overwrite",
+      "relevant_calls": [
+        {
+          "expression": "paths.manifest.write_bytes(b'other writer')",
+          "line": 702,
+          "name": "write_bytes"
+        },
+        {
+          "expression": "pytest.raises(FileExistsError)",
+          "line": 708,
+          "name": "raises"
+        },
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 709,
+          "name": "save_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 695
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "740ffefb3f8e0abc06d1e4b57c0adb6a59dfb4bb4e31b7835eb20bb31d840f16",
+      "decorators": [],
+      "end_line": 722,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError)",
+          "line": 719,
+          "name": "raises"
+        }
+      ],
+      "name": "test_invalid_posterior_not_written",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError)",
+          "line": 719,
+          "name": "raises"
+        },
+        {
+          "expression": "save_checkpoint(revised, paths, manifest=manifest)",
+          "line": 720,
+          "name": "save_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 715
+    },
+    {
+      "arguments": "posterior, paths, manifest, value",
+      "ast_sha256": "090828551c76d9ae69f80bac60f5d2e0f6fc15982b95995df2f6ed1ac58e1129",
+      "decorators": [
+        "pytest.mark.parametrize('value', [-1, float('nan'), float('inf'), True, '1.0'])"
+      ],
+      "end_line": 738,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(ValueError, match='wall time')",
+          "line": 730,
+          "name": "raises"
+        }
+      ],
+      "name": "test_invalid_wall_time",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(ValueError, match='wall time')",
+          "line": 730,
+          "name": "raises"
+        },
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest, sampling_wall_minutes=value)",
+          "line": 731,
+          "name": "save_checkpoint"
+        }
+      ],
+      "schema_markers": [],
+      "start_line": 729
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "b0c351691a1817781c06f6f2fd433545eb73557a12819b791b102784f159daa6",
+      "decorators": [],
+      "end_line": 780,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='explicit permission')",
+          "line": 766,
+          "name": "raises"
+        }
+      ],
+      "name": "test_legacy_checkpoint_requires_permission",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 744,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "paths.manifest.write_text(json.dumps(legacy), encoding='utf-8')",
+          "line": 761,
+          "name": "write_text"
+        },
+        {
+          "expression": "pytest.raises(CheckpointError, match='explicit permission')",
+          "line": 766,
+          "name": "raises"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 767,
+          "name": "load_checkpoint"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest, allow_legacy=True)",
+          "line": 769,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "schema_version",
+        "allow_legacy",
+        "text_statistic_encoding"
+      ],
+      "start_line": 741
+    },
+    {
+      "arguments": "manifest",
+      "ast_sha256": "39c5d7af5d4487fa9b421b66d4d5cfe2fac399011df8d1ecc30dcf852f47bc78",
+      "decorators": [],
+      "end_line": 793,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='snapshot_hash')",
+          "line": 788,
+          "name": "raises"
+        }
+      ],
+      "name": "test_legacy_permission_does_not_bypass_identity",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='snapshot_hash')",
+          "line": 788,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_checkpoint_manifest(legacy, manifest, allow_legacy=True)",
+          "line": 789,
+          "name": "validate_checkpoint_manifest"
+        }
+      ],
+      "schema_markers": [
+        "schema_version",
+        "allow_legacy"
+      ],
+      "start_line": 783
+    },
+    {
+      "arguments": "posterior, paths, manifest, values, expected",
+      "ast_sha256": "e03fb0c31866abfc0f3ffc6718a8a4f867f54bf73cd8047dabc30cd89dbd2c41",
+      "decorators": [
+        "pytest.mark.parametrize('values,expected', [([None] * 6, [None] * 6), ([float('nan')] * 6, [None] * 6), (['message A', None, '', None, 'message B', ''], ['message A', None, '', None, 'message B', '']), (['message A', float('nan'), '', None, 'message B', ''], ['message A', None, '', None, 'message B', '']), (['', '', None, '', None, ''], ['', '', None, '', None, '']), (['A', 'B', 'C', 'D', 'E', 'F'], ['A', 'B', 'C', 'D', 'E', 'F']), (['', '', '', '', '', ''], ['', '', '', '', '', '']), (['Σ', 'λ', None, '日本', '', '🏎'], ['Σ', 'λ', None, '日本', '', '🏎']), (['line 1\\nline 2', ' spaces ', None, '', '\\t', 'A'], ['line 1\\nline 2', ' spaces ', None, '', '\\t', 'A'])])"
+      ],
+      "end_line": 970,
+      "exception_assertions": [],
+      "name": "test_schema2_text_roundtrip",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(revised, paths, manifest=manifest)",
+          "line": 887,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "xr.open_datatree(paths.trace, engine='h5netcdf')",
+          "line": 902,
+          "name": "open_datatree"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 922,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "schema_version",
+        "text_statistic_encoding",
+        "schema2"
+      ],
+      "start_line": 880
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "68d460f33b4a7f35ca3d6d632fe1d74e58073ce08de95d34c9df35acca5a9dbc",
+      "decorators": [],
+      "end_line": 1009,
+      "exception_assertions": [],
+      "name": "test_schema2_multiple_text_statistics",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(revised, paths, manifest=manifest)",
+          "line": 987,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 998,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "text_statistic_encoding",
+        "schema2"
+      ],
+      "start_line": 973
+    },
+    {
+      "arguments": "posterior, paths, manifest, value",
+      "ast_sha256": "06617225d2a49567dde87909f54acbfd530b13571f0f3dcd5a2eaed8e5844d06",
+      "decorators": [
+        "pytest.mark.parametrize('value', [42, 1.5, True, b'bytes', {'unsupported': 1}, float('inf'), 'embedded\\x00nul', '\\ud800'])"
+      ],
+      "end_line": 1040,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError)",
+          "line": 1033,
+          "name": "raises"
+        }
+      ],
+      "name": "test_schema2_unsupported_text_content",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError)",
+          "line": 1033,
+          "name": "raises"
+        },
+        {
+          "expression": "save_checkpoint(revised, paths, manifest=manifest)",
+          "line": 1034,
+          "name": "save_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "schema2"
+      ],
+      "start_line": 1025
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "b905e6934440780984776f0b5d7b91334c1c0e6c480e54de6c8b555e22b5ff5b",
+      "decorators": [],
+      "end_line": 1071,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='Reserved textual encoding')",
+          "line": 1061,
+          "name": "raises"
+        }
+      ],
+      "name": "test_schema2_reserved_mask_collision",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='Reserved textual encoding')",
+          "line": 1061,
+          "name": "raises"
+        },
+        {
+          "expression": "save_checkpoint(revised, paths, manifest=manifest)",
+          "line": 1065,
+          "name": "save_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "__pantheon_text_missing_",
+        "schema2"
+      ],
+      "start_line": 1043
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "bd200d057428257e0574131c6520fee189ce22c0579450d150db9803e438fd9d",
+      "decorators": [],
+      "end_line": 1090,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='reserved')",
+          "line": 1080,
+          "name": "raises"
+        }
+      ],
+      "name": "test_schema2_reserved_manifest_metadata",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='reserved')",
+          "line": 1080,
+          "name": "raises"
+        },
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=revised)",
+          "line": 1084,
+          "name": "save_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "text_statistic_encoding",
+        "schema2"
+      ],
+      "start_line": 1074
+    },
+    {
+      "arguments": "posterior, paths, manifest, metadata",
+      "ast_sha256": "48a26a7e1b61c8acffa0c2e192149c43ceb96df00cc9507c6b5c19ca9c4f166f",
+      "decorators": [
+        "pytest.mark.parametrize('metadata', [None, [], 'invalid', {}, {'divergence_message': 'missing_mask'}, {'divergence_message': '__pantheon_text_missing_999'}, {'unknown': '__pantheon_text_missing_0'}, {'divergence_message': 123}, {'divergence_message': '__pantheon_text_missing_0', 'energy': '__pantheon_text_missing_0'}])"
+      ],
+      "end_line": 1135,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError)",
+          "line": 1131,
+          "name": "raises"
+        }
+      ],
+      "name": "test_schema2_malformed_encoding_metadata",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(revised, paths, manifest=manifest)",
+          "line": 1118,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "paths.manifest.write_text(json.dumps(saved), encoding='utf-8')",
+          "line": 1126,
+          "name": "write_text"
+        },
+        {
+          "expression": "pytest.raises(CheckpointError)",
+          "line": 1131,
+          "name": "raises"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 1132,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "text_statistic_encoding",
+        "schema2"
+      ],
+      "start_line": 1110
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "cf3de65f7ea8520aa7718e5d85e7cc2ace3b29c77f02fec6eb503aad35e3f5f4",
+      "decorators": [],
+      "end_line": 1161,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='encoding metadata')",
+          "line": 1154,
+          "name": "raises"
+        }
+      ],
+      "name": "test_schema2_missing_encoding_metadata",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=manifest)",
+          "line": 1141,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "paths.manifest.write_text(json.dumps(saved), encoding='utf-8')",
+          "line": 1149,
+          "name": "write_text"
+        },
+        {
+          "expression": "pytest.raises(CheckpointError, match='encoding metadata')",
+          "line": 1154,
+          "name": "raises"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 1158,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "text_statistic_encoding",
+        "schema2"
+      ],
+      "start_line": 1138
+    },
+    {
+      "arguments": "posterior, paths, manifest, corruption",
+      "ast_sha256": "5ca1eef44848855b72c35000467b7ceb03c2c7d70979a3f5ef40130dbc16e791",
+      "decorators": [
+        "pytest.mark.parametrize('corruption', ['missing_mask', 'integer_mask', 'wrong_dimensions', 'unexpected_mask', 'invalid_text_dtype', 'nonempty_missing_payload'])"
+      ],
+      "end_line": 1264,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError)",
+          "line": 1260,
+          "name": "raises"
+        }
+      ],
+      "name": "test_schema2_corrupted_encoded_tree",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(revised, paths, manifest=manifest)",
+          "line": 1185,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "xr.open_datatree(paths.trace, engine='h5netcdf')",
+          "line": 1195,
+          "name": "open_datatree"
+        },
+        {
+          "expression": "tree.to_netcdf(paths.trace, engine='h5netcdf')",
+          "line": 1242,
+          "name": "to_netcdf"
+        },
+        {
+          "expression": "hashlib.sha256(paths.trace.read_bytes())",
+          "line": 1251,
+          "name": "sha256"
+        },
+        {
+          "expression": "paths.manifest.write_text(json.dumps(saved), encoding='utf-8')",
+          "line": 1255,
+          "name": "write_text"
+        },
+        {
+          "expression": "pytest.raises(CheckpointError)",
+          "line": 1260,
+          "name": "raises"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 1261,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "text_statistic_encoding",
+        "__pantheon_text_missing_",
+        "schema2"
+      ],
+      "start_line": 1175
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "d57a8b6235aec1c6d24aedc20c8f57b27ffb372284840be82b9ddfd14cd96772",
+      "decorators": [],
+      "end_line": 1310,
+      "exception_assertions": [],
+      "name": "test_schema1_backward_compatibility",
+      "relevant_calls": [
+        {
+          "expression": "posterior.to_netcdf(paths.trace, engine='h5netcdf')",
+          "line": 1276,
+          "name": "to_netcdf"
+        },
+        {
+          "expression": "hashlib.sha256(paths.trace.read_bytes())",
+          "line": 1287,
+          "name": "sha256"
+        },
+        {
+          "expression": "paths.manifest.write_text(json.dumps(old), encoding='utf-8')",
+          "line": 1292,
+          "name": "write_text"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 1297,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "schema_version",
+        "schema1"
+      ],
+      "start_line": 1267
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "647604883c27c4fb13bb165a068fbfcaba9ba8c6060182769adc81a9559258e6",
+      "decorators": [],
+      "end_line": 1329,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='current manifest schema')",
+          "line": 1319,
+          "name": "raises"
+        }
+      ],
+      "name": "test_schema1_save_rejected",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='current manifest schema')",
+          "line": 1319,
+          "name": "raises"
+        },
+        {
+          "expression": "save_checkpoint(posterior, paths, manifest=old)",
+          "line": 1323,
+          "name": "save_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "schema_version",
+        "schema1"
+      ],
+      "start_line": 1313
+    },
+    {
+      "arguments": "manifest, version",
+      "ast_sha256": "b77b5b51b0034721703de2ea0375edfd01d6870dba65b5b490a4a9bc7d1af818",
+      "decorators": [
+        "pytest.mark.parametrize('version', [0, 3, 999, True, False, 2.0, '2', None])"
+      ],
+      "end_line": 1349,
+      "exception_assertions": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='schema_version')",
+          "line": 1342,
+          "name": "raises"
+        }
+      ],
+      "name": "test_schema_version_strictly_validated",
+      "relevant_calls": [
+        {
+          "expression": "pytest.raises(CheckpointError, match='schema_version')",
+          "line": 1342,
+          "name": "raises"
+        },
+        {
+          "expression": "validate_checkpoint_manifest(revised, manifest)",
+          "line": 1346,
+          "name": "validate_checkpoint_manifest"
+        }
+      ],
+      "schema_markers": [
+        "schema_version"
+      ],
+      "start_line": 1336
+    },
+    {
+      "arguments": "posterior, paths, manifest",
+      "ast_sha256": "b45872dd41e66c973acd93f19a2b84f6a7020ad08413e888f990783296733ad3",
+      "decorators": [],
+      "end_line": 1397,
+      "exception_assertions": [],
+      "name": "test_schema2_numeric_bitwise_roundtrip",
+      "relevant_calls": [
+        {
+          "expression": "save_checkpoint(revised, paths, manifest=manifest)",
+          "line": 1386,
+          "name": "save_checkpoint"
+        },
+        {
+          "expression": "load_checkpoint(paths, expected_manifest=manifest)",
+          "line": 1392,
+          "name": "load_checkpoint"
+        }
+      ],
+      "schema_markers": [
+        "schema2"
+      ],
+      "start_line": 1352
+    }
+  ]
+}

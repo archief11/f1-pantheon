@@ -449,3 +449,25 @@ eadad3c999d3
 ## Status
 
 This is an independent statistical research project and is not affiliated with Formula One, the FIA or any Formula One team.
+
+## Modular inference
+
+Pantheon provides a modular inference layer for validated sampling
+configuration, live-snapshot identity, explicit posterior sampling
+and versioned checkpoint management.
+
+The implementation has passed scientific equivalence and checkpoint
+compatibility validation against the `v2.2-live-r21` benchmark.
+The production notebook has not yet been migrated to the modular
+inference interface.
+
+- [Modular inference API and workflow](docs/inference.md)
+- [Checkpoint storage and compatibility](docs/checkpoints.md)
+- [Scientific validation and retained evidence](docs/validation.md)
+
+New checkpoints use schema 3. Compatible schema-1 and schema-2
+checkpoints remain readable; unversioned legacy checkpoints require
+explicit permission.
+
+The active regression suite is located in `tests/`. Historical
+validation scripts are retained as evidence, not active tests.

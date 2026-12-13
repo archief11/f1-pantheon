@@ -1,0 +1,34 @@
+{
+  "attempt": "R1",
+  "payloads": {
+    "README_before.md": {
+      "bytes": 15298,
+      "sha256": "6838fbd790d0979a4c43633647a51d3a5d453dc05349d577b34e23995c43729b"
+    },
+    "documentation_implementation_acceptance.json": {
+      "bytes": 2444,
+      "sha256": "e6506aec93aefc11468beccba20eabeb78665542359da80b5b31add5a02fa5d7"
+    },
+    "proposed/README.md": {
+      "bytes": 16202,
+      "sha256": "b4bc6f00cd692dd012ac5c930c773154c7a8894aed5039c6b5b7e6164cbaef6b"
+    },
+    "proposed/docs/checkpoints.md": {
+      "bytes": 6326,
+      "sha256": "387124ddcea19e27a5d6139d8cb4489080979acd3b444fe59e5aa3581d18c61d"
+    },
+    "proposed/docs/inference.md": {
+      "bytes": 5463,
+      "sha256": "4620863a93cf32fba220269644a097a068c7fab726b464f65097ac167cc0802b"
+    },
+    "proposed/docs/validation.md": {
+      "bytes": 5697,
+      "sha256": "62925009344932a1f65ea16498903b0551a3cd47a6aa2b393e20568b1e567265"
+    },
+    "protected_repository_inventory.json": {
+      "bytes": 35133,
+      "sha256": "eee57a6e1af7c3d7ab65265f95896bd77ff5897fc47b001868a1779744cc3c8e"
+    }
+  },
+  "phase": "5.8H.1b"
+}

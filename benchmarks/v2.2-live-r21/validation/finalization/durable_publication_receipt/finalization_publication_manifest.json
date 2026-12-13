@@ -1,0 +1,17 @@
+{
+  "payloads": {
+    "finalization_publication_acceptance.json": {
+      "bytes": 3498,
+      "sha256": "80d0be3d0f5cbc4ff8921549a3aac2eb0bb994634895d467e65907c532d18d72"
+    },
+    "finalization_publication_protection.json": {
+      "bytes": 82273,
+      "sha256": "627c7b30850ecc2a243aa96ff962713fb4b83424bb58bcace242e23ce0eda227"
+    },
+    "published_finalization_inventory.json": {
+      "bytes": 66837,
+      "sha256": "7514fcfa81be1b2b55bd9822b7fe300c9a18098cf3af6d749c01568558aaa1f4"
+    }
+  },
+  "phase": "5.8H.3b"
+}

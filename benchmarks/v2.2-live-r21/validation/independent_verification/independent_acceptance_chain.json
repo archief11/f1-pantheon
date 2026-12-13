@@ -1,0 +1,70 @@
+{
+  "acceptance_specification_sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+  "checkpoint_source_sha256": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+  "engineering_acceptance_anchors": {
+    "checkpoint_implementation/checkpoint_schema2.py": "025343b079ab639d7db504a14d953e70d88f2811c85f19bcc7ea09fbd8011de9",
+    "checkpoint_implementation/checkpoint_schema3.py": "fa1a783b19321e1d9377815150503cbc353577fb03f8ebbb8a70f57c67cc96ef",
+    "checkpoint_implementation/implementation_report.json": "80f6e94fdc89271f8a065e9990a85fa456a5183785677d994e29f47ac61c110f",
+    "production/production_preflight.json": "8776138c33019d2d0a9e01f09582d5114f28310e1b1bd0344162838fd6157184",
+    "production_compatibility/production_compatibility_acceptance.json": "03ec4f725e4702354c71e7d75b81a653d047154a6b29936239b4f6050080aaa9",
+    "regression_acceptance/regression_acceptance.json": "8f8077cedc03e08f241b0016a946aa3254a40e62fa571c07f197a0f6c282528e",
+    "runtime_smoke/runtime_smoke_acceptance.json": "af91b072586788500b8b3a4bb47c31695f5ee603a32b503b76e1268781d14fb2",
+    "runtime_smoke/runtime_smoke_report.json": "3e4a627e548d35123c4c790b5d5ab11f2a1f741963b00c908e100080dd48ba46",
+    "runtime_smoke/test_schema3_runtime_smoke.py": "6dc9d36bb9d04cae5b07679a65c7733d4f900f0638c29739d7d67d3afdebf724"
+  },
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "phase": "5.8G.5c.1",
+  "previous_scientific_acceptance_links": {
+    "convergence": "47531e10a3f0d0245cca990589abf2b8371017a51ce2421fa841232474180eab",
+    "direct_reproduction": "c0271ccc64fd1ae2b9f6e46129b29d509c3425e1b70be8d225db51e8b97c7d56",
+    "marginal_equivalence": "00c965b2e5e287903cb201b6497724a2cd81390b46bba940d0d626d84a1a6a19",
+    "production_engineering": "c61a5a78be784c3a4a8ebda1c87391fe199078b94f499101a3b4c5bdae3b4c4e",
+    "scientific_contrasts": "2ed8ae10aaaa341af31a6c7a902f25e813901f3e3b9422d7381f226acf4aa805",
+    "semantic_alignment": "d37687c4309e7dff43a73f3c1b13940e15e4668d3d89a1a778dec664fbe552d2"
+  },
+  "production_compatibility_gates": {
+    "G4_A_accepted_fingerprints": "PASS",
+    "G4_B_legacy_permission_required": "PASS",
+    "G4_C_legacy_compatibility": "PASS",
+    "G4_D_schema2_compatibility": "PASS",
+    "G4_E_historical_loader_equivalence": "PASS",
+    "G4_F_schema3_production_roundtrip": "PASS",
+    "G4_G_exact_payload_preservation": "PASS",
+    "G4_H_embedded_storage_metadata": "PASS",
+    "G4_I_production_downgrade_rejection": "PASS",
+    "G4_J_integrity_preserved": "PASS",
+    "G4_K_no_guarded_execution": "PASS"
+  },
+  "regression_gates": {
+    "G3c_A_source_fingerprints": "PASS",
+    "G3c_B_frozen_payloads": "PASS",
+    "G3c_C_collection": "PASS",
+    "G3c_D_regression_execution": "PASS",
+    "G3c_E_no_excluded_tests": "PASS",
+    "G3c_F_no_sampling_or_compilation": "PASS",
+    "G3c_G_repository_integrity": "PASS",
+    "G3c_H_external_evidence_integrity": "PASS",
+    "G3c_I_git_integrity": "PASS"
+  },
+  "regression_source_sha256": "c6f750384316fe2831e0db2cdecd8299480d0f035503d5b824a9ba89472cbe76",
+  "runtime_smoke_gates": 11,
+  "schema2_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "schema3_trace_sha256": "bb7cd1790a48ee1e400fcb57401dcf5f7da732658edea02c338990fe4e3d4321",
+  "scientific_acceptance_anchors": {
+    "convergence/convergence_acceptance.json": "47531e10a3f0d0245cca990589abf2b8371017a51ce2421fa841232474180eab",
+    "marginal_equivalence/marginal_equivalence_acceptance.json": "00c965b2e5e287903cb201b6497724a2cd81390b46bba940d0d626d84a1a6a19",
+    "production/production_engineering_acceptance.json": "c61a5a78be784c3a4a8ebda1c87391fe199078b94f499101a3b4c5bdae3b4c4e",
+    "reproduction/reproduction_acceptance.json": "c0271ccc64fd1ae2b9f6e46129b29d509c3425e1b70be8d225db51e8b97c7d56",
+    "scientific_contrasts/scientific_contrast_acceptance.json": "2ed8ae10aaaa341af31a6c7a902f25e813901f3e3b9422d7381f226acf4aa805",
+    "scientific_equivalence/scientific_equivalence_acceptance.json": "aaec41104042dcd141bd59e900b6d9e327baa58268b0bb2e4d9da88689f7d355",
+    "scientific_reference/acceptance_specification.json": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+    "semantic_alignment/semantic_audit_acceptance.json": "d37687c4309e7dff43a73f3c1b13940e15e4668d3d89a1a778dec664fbe552d2"
+  },
+  "scientific_gates": {
+    "gate_A": "PASS",
+    "gate_B": "PASS",
+    "gate_C": "PASS",
+    "gate_D": "PASS",
+    "gate_E": "PASS"
+  }
+}

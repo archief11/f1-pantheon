@@ -1,0 +1,46 @@
+{
+  "acceptance_specification_sha256": "7253e53ae4cf2ec65c8eb9b545301f2ca190938b69a6d91ea5f354569ddf0ff1",
+  "gate_B_passed": true,
+  "modular_trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c",
+  "original_trace_sha256": "f13049214a9fe4448f73f24d7efdfd03951ef62b9b0a85e451b9557910fb7060",
+  "payloads": {
+    "comparative_convergence.json": {
+      "bytes": 3002,
+      "sha256": "728fd3b38fd9cfdcf57861b9f95f41b14fd25b507a54587fd4363b8f2e147065"
+    },
+    "modular_chain_summary.csv": {
+      "bytes": 498,
+      "sha256": "f5c356b3e1d38547a27596e15d56248bcaad6d69a277dae8de3dccc71b9ad2ab"
+    },
+    "modular_convergence_failures.csv": {
+      "bytes": 51,
+      "sha256": "2ed810913b3701dc3085f650d0310ab77229a63c8431678a810780feba665eea"
+    },
+    "modular_coordinate_summary.csv": {
+      "bytes": 1266070,
+      "sha256": "d43a0cbb5ca072498092771f9293c25303a0e3830a6b6d9507a6d6401ef06f66"
+    },
+    "modular_diagnostics.npz": {
+      "bytes": 452355,
+      "sha256": "f5796e6971559465fe05c9ba6eb26a0e2f2105184c3fa01334fcdbd1da574f18"
+    },
+    "modular_parameter_blocks.csv": {
+      "bytes": 1749,
+      "sha256": "76bc580e64bd6641ea6e881797e46b8c1ac3d8d30766a08943f7c16efa0c78e1"
+    },
+    "original_chain_summary.csv": {
+      "bytes": 498,
+      "sha256": "f5c356b3e1d38547a27596e15d56248bcaad6d69a277dae8de3dccc71b9ad2ab"
+    },
+    "original_coordinate_summary.csv": {
+      "bytes": 1266070,
+      "sha256": "d43a0cbb5ca072498092771f9293c25303a0e3830a6b6d9507a6d6401ef06f66"
+    },
+    "original_parameter_blocks.csv": {
+      "bytes": 1749,
+      "sha256": "76bc580e64bd6641ea6e881797e46b8c1ac3d8d30766a08943f7c16efa0c78e1"
+    }
+  },
+  "phase": "5.8F.3c",
+  "snapshot_hash": "eadad3c999d3"
+}

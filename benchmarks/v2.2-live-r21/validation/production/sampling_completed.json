@@ -1,0 +1,21 @@
+{
+  "engineering_acceptance": "pending",
+  "execution_counters": {
+    "nutpie_compile": 1,
+    "nutpie_sample": 1,
+    "pymc_sample": 1
+  },
+  "manifest": "joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_manifest.json",
+  "manifest_sha256": "34d4aa16a9ef3488d6f9856976c5820871f032768d5c21e2752e774e97e0c642",
+  "sampling_completed": true,
+  "scientific_acceptance": "pending",
+  "timings": {
+    "checkpoint_save_seconds": 2.3640895999997156,
+    "modular_sampling_seconds": 5594.4281274000095,
+    "nutpie_compile_seconds": 3.6965883999946527,
+    "nutpie_sample_seconds": 5588.489487999992,
+    "pymc_sample_seconds": 5594.4190091000055
+  },
+  "trace": "joint_driver_car_v2_1_1982_2026_LIVE_through_r21_21gp_eadad3c999d3_nutpie_jax_1000x1000_4chain.nc",
+  "trace_sha256": "08c40b8c1257688d322f9e80c1e8a5e292f81017c141109a70203a203c1fd00c"
+}

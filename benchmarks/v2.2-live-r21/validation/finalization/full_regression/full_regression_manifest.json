@@ -1,0 +1,37 @@
+{
+  "payloads": {
+    "executed_test_inventory.json": {
+      "bytes": 4508179,
+      "sha256": "83ba512b391c4707f4f899193a20af5706ae6ea5d99cabc8109aef283e220edc"
+    },
+    "execution.log": {
+      "bytes": 11283,
+      "sha256": "41beabafc4c5e099eb0d389db13a13fcd1f8865cd69f37c247c82857fec1cbe2"
+    },
+    "execution_result.json": {
+      "bytes": 9684830,
+      "sha256": "5c562cb2b4abf5499a83c0cf5e0b895aa7694fca5ab2b88a53b4b63b73c0e372"
+    },
+    "full_regression.xml": {
+      "bytes": 1172996,
+      "sha256": "dfc375c5cae4b2e6dee390d4a0d29d70859971717fa8986f7d677a6e1a6ca310"
+    },
+    "full_regression_acceptance.json": {
+      "bytes": 5185,
+      "sha256": "234a8cc3022a29aac97ddea00716dad1b0123fbd52d1710f4279098d3860c682"
+    },
+    "guarded_full_regression.py": {
+      "bytes": 6862,
+      "sha256": "5af7b39c0898121b61e28054a5795a86c5d2a0c968ee83e60e3d7b0992d3b5df"
+    },
+    "protected_execution_inventory.json": {
+      "bytes": 89754,
+      "sha256": "c7259c6c7f5596e1e24af29643c3783ba10bb220f63a9927d46eaa36df81513f"
+    },
+    "regression_warning_report.json": {
+      "bytes": 20384,
+      "sha256": "07782d8b49654c1a384f50670560fada7a26befd4f59dd3b745458e806415c00"
+    }
+  },
+  "phase": "5.8H.2b"
+}
